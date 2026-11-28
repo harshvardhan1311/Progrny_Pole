@@ -4,17 +4,11 @@ import { Badge, Card, EmptyState, Field, Modal, PageHeader, ResourceView, Simple
 import { TrendChart } from '../components/charts'
 import { useApp } from '../context/AppContext'
 import { useAuth } from '../context/AuthContext'
-import { api } from '../lib/api'
+import { api, mediaUrl } from '../lib/api'
 import { useResource } from '../lib/useResource'
 import { fmt } from '../lib/utils'
 
 const CLASS_LABELS = ['Early Blight', 'Late Blight', 'Rust', 'Powdery Mildew', 'Healthy', 'Other']
-
-function mediaUrl(path?: string | null) {
-  if (!path) return ''
-  const name = String(path).split(/[\\/]/).pop()
-  return name ? `/media/${encodeURIComponent(name)}` : ''
-}
 
 export function CropHealth() {
   const { toast, fields, status } = useApp()

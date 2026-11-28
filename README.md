@@ -141,9 +141,9 @@ docker compose --profile backup run --rm backup
 
 Docker configuration was authored but not executed in the development environment because the Docker CLI was unavailable. Validate it on the target host before production use.
 
-## Online deployment (Render)
+## Free online deployment
 
-`render.yaml` is a Blueprint that creates PostgreSQL, the API and the frontend on Render. See `DEPLOY.md` for the deploy steps, first login, smoke checks and production hardening notes. The frontend runs behind nginx so all API, media, docs and WebSocket paths stay on the same origin.
+`DEPLOY.md` documents a free stack: the React frontend on Firebase Hosting (`*.web.app`), the FastAPI backend on a free Render web service, and a free Neon Postgres database. `render.yaml` is the API-only Blueprint; `firebase.json` is the Hosting config. The app is a decision/recording surface, not a safety controller.
 
 ## Verification
 

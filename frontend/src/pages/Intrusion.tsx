@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Camera, Check, ShieldAlert } from 'lucide-react'
 import { Badge, Card, EmptyState, Field, PageHeader, ResourceView, SourceTag } from '../components/ui'
 import { useApp } from '../context/AppContext'
-import { api } from '../lib/api'
+import { api, mediaUrl } from '../lib/api'
 import { useResource } from '../lib/useResource'
 import { fmt } from '../lib/utils'
 
@@ -66,7 +66,7 @@ export function Intrusion() {
                 {filtered.map((event: any) => <article key={event.id} className="overflow-hidden rounded-2xl border border-line">
                   <div className="grid h-36 place-items-center bg-canvas text-muted">
                     {event.photo_path
-                      ? <img src={`/media/${encodeURIComponent(String(event.photo_path).split(/[\\/]/).pop() ?? '')}`} alt={`Intrusion ${event.id}`} className="h-full w-full object-cover" />
+                      ? <img src={mediaUrl(event.photo_path)} alt={`Intrusion ${event.id}`} className="h-full w-full object-cover" />
                       : <span className="flex flex-col items-center gap-1 text-xs"><Camera className="h-5 w-5" /> No photograph attached</span>}
                   </div>
                   <div className="space-y-2 p-3 text-xs">

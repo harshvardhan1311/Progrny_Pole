@@ -1,4 +1,15 @@
-const BASE = import.meta.env.VITE_API_BASE_URL ?? ''
+function cleanBaseUrl(value: string): string {
+  const trimmed = value.trim().replace(/\/+$/, '')
+  // Vite replaces import.meta.env.* at build time; an unconfigured production
+  // build can otherwise end up with the literal text "undefined" in the URL.
+  return trimmed === 'undefined' ? '' : trimmed
+}
+
+const BASE = cleanBaseUrl(
+  String(
+    import.meta.env.VITE_API_BASE_URL ?? (import.meta.env.DEV ? '' : 'http://localhost:8000'),
+  ),
+)
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
@@ -63,4 +74,10 @@ export function socketUrl(): string {
   const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:'
   const host = BASE || location.host
   return `${BASE ? protocol + '//' + host.replace(/^https?:/, '') : ''}/ws?token=${encodeURIComponent(tokenStore.get() ?? '')}`
+}
+
+export function mediaUrl(path?: string | null): string {
+  if (!path) return ''
+  const name = String(path).split(/[\\/]/).pop()
+  return name ? `${BASE}/media/${encodeURIComponent(name)}` : ''
 }

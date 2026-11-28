@@ -1,6 +1,7 @@
 """Environment configuration. All integrations are optional until configured."""
 from pathlib import Path
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -31,6 +32,14 @@ class Settings(BaseSettings):
     rate_limit_per_minute: int = 300
     rate_limit_exempt_paths: str = "/health,/docs,/redoc,/openapi.json"
     trust_proxy_headers: bool = False
+
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def normalize_postgres_scheme(cls, value: str) -> str:
+        # Many hosts hand out postgres:// URLs; SQLAlchemy 2 needs postgresql://.
+        if isinstance(value, str) and value.startswith("postgres://"):
+            return "postgresql://" + value[len("postgres://") :]
+        return value
 
     @property
     def origins(self) -> list[str]:
