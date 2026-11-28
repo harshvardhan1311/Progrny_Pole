@@ -67,9 +67,13 @@ Set these on the FastAPI card or in the app's environment settings:
 Do not set a second web process or increase uvicorn workers; the app keeps live
 state in one process.
 
-The repository root contains `startup-app.sh`. Uppcoder starts it from the app
-folder. It moves into `backend/`, installs `requirements.txt`, creates the
-upload/backup folders, and starts:
+Uppcoder starts `uvicorn main:app` from the app folder. The repository-root
+`main.py` imports the FastAPI object from `backend/app/main.py`, so the app works
+even when the host does not expose a start-command field.
+
+The repository root also contains `startup-app.sh` for hosts that can run a
+custom start command. It moves into `backend/`, installs `requirements.txt`,
+creates the upload/backup folders, and starts:
 
 ```bash
 python -m uvicorn app.main:app --host 0.0.0.0 --port "$PORT" --workers 1
