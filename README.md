@@ -143,7 +143,7 @@ Docker configuration was authored but not executed in the development environmen
 
 ## Free online deployment
 
-`DEPLOY.md` documents a free stack: the React frontend on Firebase Hosting (`*.web.app`), the FastAPI backend on a free Render web service, and a free Neon Postgres database. `render.yaml` is the API-only Blueprint; `firebase.json` is the Hosting config. The app is a decision/recording surface, not a safety controller.
+`DEPLOY.md` documents a free, no-credit-card stack: the React frontend on Firebase Hosting (`*.web.app`) and the FastAPI backend with PostgreSQL on Uppcoder Spark. `startup-app.sh` starts the API from the repo root; `firebase.json` is the Hosting config. The app is a decision/recording surface, not a safety controller.
 
 ## Verification
 
@@ -157,7 +157,7 @@ cd frontend
 npm run build
 ```
 
-Current results: `15 passed` backend tests; frontend TypeScript check and Vite production build pass. A local Playwright smoke pass also rendered all 14 routes with zero console/page/request errors and completed 9/9 interaction checks (login helpers, notification filters/ack/recipient, irrigation CONFIRM and PLC safety block, crop upload/analysis/verification, device key lifecycle, settings rules/baseline, analytics exports and role gating). The smoke run used an isolated SQLite database, `DEMO_MODE=true` and a raised test-only rate limit; Docker deployment still needs validation on a host with Docker CLI.
+Current results: `19 passed` backend tests; frontend TypeScript check and Vite production build pass. A local Playwright smoke pass also rendered all 14 routes with zero console/page/request errors and completed 9/9 interaction checks (login helpers, notification filters/ack/recipient, irrigation CONFIRM and PLC safety block, crop upload/analysis/verification, device key lifecycle, settings rules/baseline, analytics exports and role gating). The smoke run used an isolated SQLite database, `DEMO_MODE=true` and a raised test-only rate limit; Docker deployment still needs validation on a host with Docker CLI.
 
 The Field Operations Console redesign has a separate visual verification pass. The visual detector returns `[]`, and the browser audit confirms 14 navigation links, 4 numbered priority sections, 3 ranked advisories, one primary action on the first advisory, no hard-coded `source="demo"` labels, no topbar tagline or clock, mobile width 390px with no horizontal overflow, a reachable advisory slide-over, and zero console/page/request errors on recapture. Rail-text contrast is 4.57:1 and demo-strip contrast is 5.10:1. The assistant smoke answer stays rule-grounded: “this is a rule hold, not a safety interlock.” The finish review closed after two correction rounds with all code findings resolved and no regressions; TYPE, MATERIAL and the ceiling score remain uncertifiable because no approved comp or QUALITY BAR card was supplied and screenshot vision was unavailable in the review harness.
 
