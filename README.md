@@ -143,7 +143,15 @@ Docker configuration was authored but not executed in the development environmen
 
 ## Free online deployment
 
-`DEPLOY.md` documents a free, no-credit-card stack: the React frontend on Firebase Hosting (`*.web.app`) and the FastAPI backend with PostgreSQL on Uppcoder Spark. `startup-app.sh` starts the API from the repo root; `firebase.json` is the Hosting config. The app is a decision/recording surface, not a safety controller.
+`DEPLOY.md` documents the live, free, no-credit-card stack: the React frontend on Firebase Hosting and the FastAPI backend with private PostgreSQL 16 on Uppcoder Spark. There is no Render service in this deployment. The app remains a decision/recording surface, not a safety controller.
+
+| Surface | Live URL |
+| --- | --- |
+| Frontend | <https://progeny-platform-20261128.web.app> |
+| API base | <https://k5b98eih-fastapi-progeny-api.apps-4.websson.cloud> |
+| API docs | <https://k5b98eih-fastapi-progeny-api.apps-4.websson.cloud/docs> |
+
+The repository-root `main.py` imports the FastAPI app for hosts that run `uvicorn main:app`. `startup-app.sh` is available for hosts that expose a custom start command, and `firebase.json` is the Hosting config. Uppcoder intercepts `/health` and returns its own plain `OK`; use `/docs`, login, or an authenticated API call to verify the PROGENY API on that host.
 
 ## Verification
 
@@ -158,6 +166,8 @@ npm run build
 ```
 
 Current results: `19 passed` backend tests; frontend TypeScript check and Vite production build pass. A local Playwright smoke pass also rendered all 14 routes with zero console/page/request errors and completed 9/9 interaction checks (login helpers, notification filters/ack/recipient, irrigation CONFIRM and PLC safety block, crop upload/analysis/verification, device key lifecycle, settings rules/baseline, analytics exports and role gating). The smoke run used an isolated SQLite database, `DEMO_MODE=true` and a raised test-only rate limit; Docker deployment still needs validation on a host with Docker CLI.
+
+The live Firebase/Uppcoder deployment was smoke-checked on 2026-11-28. It passed SPA deep links (`/`, `/analytics`, `/map`, `/mission-recorder`), production-bundle API URL verification, CORS for the Firebase origin, demo login, authenticated REST reads, WebSocket event delivery, and an image upload followed by retrieval from `/media`.
 
 The Field Operations Console redesign has a separate visual verification pass. The visual detector returns `[]`, and the browser audit confirms 14 navigation links, 4 numbered priority sections, 3 ranked advisories, one primary action on the first advisory, no hard-coded `source="demo"` labels, no topbar tagline or clock, mobile width 390px with no horizontal overflow, a reachable advisory slide-over, and zero console/page/request errors on recapture. Rail-text contrast is 4.57:1 and demo-strip contrast is 5.10:1. The assistant smoke answer stays rule-grounded: “this is a rule hold, not a safety interlock.” The finish review closed after two correction rounds with all code findings resolved and no regressions; TYPE, MATERIAL and the ceiling score remain uncertifiable because no approved comp or QUALITY BAR card was supplied and screenshot vision was unavailable in the review harness.
 
