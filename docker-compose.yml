@@ -43,6 +43,10 @@ services:
     restart: unless-stopped
     depends_on:
       - backend
+    environment:
+      PORT: "80"
+      BACKEND_SCHEME: http
+      BACKEND_UPSTREAM: backend:8000
     ports:
       - "8080:80"
 

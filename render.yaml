@@ -1,0 +1,77 @@
+# Render Blueprint for Project PROGENY.
+# Deploy: Render Dashboard -> New -> Blueprint -> connect this repo -> Apply.
+# The frontend is an nginx web service (not a static site) so /api, /media,
+# /docs and /ws stay on the same origin and WebSocket upgrades keep working.
+services:
+  - type: web
+    name: progeny-api
+    runtime: docker
+    region: oregon
+    plan: 0.5c-512mb
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: APP_NAME
+        value: "Project PROGENY"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: progeny-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DEMO_MODE
+        value: "true"
+      - key: DEMO_INTERVAL_SECONDS
+        value: "15"
+      - key: TOKEN_TTL_HOURS
+        value: "12"
+      - key: UPLOAD_DIR
+        value: /app/data/uploads
+      - key: BACKUP_DIR
+        value: /app/data/backups
+      - key: CORS_ORIGINS
+        value: https://progeny-app.onrender.com
+      - key: TRUST_PROXY_HEADERS
+        value: "true"
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "300"
+      - key: RATE_LIMIT_EXEMPT_PATHS
+        value: /health,/docs,/redoc,/openapi.json
+      - key: OFFLINE_NODE_SECONDS
+        value: "900"
+    disk:
+      name: progeny-data
+      mountPath: /app/data
+      sizeGB: 1
+
+  - type: web
+    name: progeny-app
+    runtime: docker
+    region: oregon
+    plan: 0.5c-512mb
+    dockerfilePath: ./frontend/Dockerfile
+    dockerContext: ./frontend
+    healthCheckPath: /
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: BACKEND_SCHEME
+        value: https
+      - key: BACKEND_UPSTREAM
+        fromService:
+          name: progeny-api
+          type: web
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
+      - key: NGINX_ENVSUBST_FILTER
+        value: "^(PORT|BACKEND_SCHEME|BACKEND_UPSTREAM)$"
+
+databases:
+  - name: progeny-db
+    region: oregon
+    plan: 0.5c-1g
+    databaseName: progeny
+    user: progeny
+    postgresMajorVersion: "16"
