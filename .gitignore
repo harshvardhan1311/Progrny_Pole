@@ -12,6 +12,7 @@ htmlcov/
 .env.*
 !.env.example
 !frontend/.env.production
+.firebase/
 
 # Local data and generated artifacts
 *.db

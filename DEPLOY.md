@@ -4,6 +4,10 @@ This hosts the app at a Firebase Hosting `*.web.app` URL, with the FastAPI backe
 on Render's free web service and a free Neon Postgres database. All three are free
 to start and require no paid plan.
 
+The frontend is already deployed at <https://progeny-platform-20261128.web.app>
+using Firebase project `progeny-platform-20261128`. The API is not live yet; create
+the Neon database and apply the Render Blueprint below before trying to log in.
+
 ```text
 Browser ──> Firebase Hosting (static React app)   https://<project>.web.app
          └─> Render free web service (FastAPI)     https://progeny-api.onrender.com
