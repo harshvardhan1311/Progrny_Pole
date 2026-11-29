@@ -19,3 +19,7 @@ export function modeForRole(role: Role | undefined): Mode {
 export function allowedPath(mode: Mode, path: string): boolean {
   return (mode === 'farmer' ? FARMER_PATHS : TECHNICIAN_PATHS).has(path)
 }
+
+export function isKnownPath(path: string): boolean {
+  return FARMER_PATHS.has(path) || TECHNICIAN_PATHS.has(path)
+}

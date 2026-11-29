@@ -22,9 +22,17 @@ export function Overview() {
   const cropHealth = useResource<any>('/api/crop-health', [], 30000)
   const weather = useResource<any>('/api/weather?hours=24', [], 30000)
 
+  const advisoryIncomplete = Boolean(
+    recommendations.error || cropHealth.error || summary.error || alerts.error || weather.error,
+  )
   const advisories = buildAdvisories({
     irrigation: recommendations.data, cropHealth: cropHealth.data, summary: summary.data,
     alerts: alerts.data, weather: weather.data,
+    irrigationError: Boolean(recommendations.error),
+    cropHealthError: Boolean(cropHealth.error),
+    summaryError: Boolean(summary.error),
+    alertsError: Boolean(alerts.error),
+    weatherError: Boolean(weather.error),
   }, mode)
 
   return (
@@ -35,9 +43,17 @@ export function Overview() {
         subtitle="A short operating view: what needs attention, what the field is reporting, and what was authorised. Full records stay in their own modules."
         actions={<>
           <SourceTag source={status?.source} />
-          <button className="text-link" onClick={() => { summary.reload(); moisture.reload(); irrigation.reload(); alerts.reload(); refresh() }}>Refresh</button>
+          <button className="text-link" onClick={() => { summary.reload(); moisture.reload(); irrigation.reload(); alerts.reload(); recommendations.reload(); cropHealth.reload(); weather.reload(); refresh() }}>Refresh</button>
         </>}
       />
+
+      {advisoryIncomplete && <div className="mb-4 flex items-start gap-2 rounded-2xl border border-tertiary/40 bg-tertiary-container p-3 text-sm text-on-tertiary-container" role="status">
+        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+        <div>
+          <p className="font-semibold">Advisories incomplete: one or more records could not be loaded.</p>
+          <p className="mt-1 text-xs">Rule checks from unavailable sources are not included. Use Refresh to retry every advisory source before acting on the all-clear state.</p>
+        </div>
+      </div>}
 
       <ResourceView state={summary}>{(data) => <>
         <PrioritySection index="01" title="Attention now" note="Ranked by rule state, not by recency">
@@ -57,7 +73,7 @@ export function Overview() {
                     </button>)}
               </div>
             </article>)}
-            {advisories.length === 0 && <Card><p className="font-semibold text-deep">No threshold requires action.</p><p className="mt-1 text-sm text-muted">Rule outputs remain available in their modules. Continue monitoring as new records arrive.</p></Card>}
+            {advisories.length === 0 && <Card><p className="font-semibold text-deep">No threshold requires action from loaded records.</p><p className="mt-1 text-sm text-muted">Rule outputs remain available in their modules. Continue monitoring as new records arrive.</p></Card>}
           </div>
         </PrioritySection>
 

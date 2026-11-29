@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { MapPin } from 'lucide-react'
 import { FieldMap } from '../components/FieldMap'
 import { TrendChart } from '../components/charts'
@@ -8,16 +8,19 @@ import { useResource } from '../lib/useResource'
 import { fmt } from '../lib/utils'
 
 export function FieldIdentity() {
-  const { fields, status } = useApp()
-  const [fieldId, setFieldId] = useState(fields[0]?.id ?? 1)
-  const profile = useResource<any>(`/api/fields/${fieldId}/profile`, [fieldId], 15000)
+  const { fields, selectedField, status } = useApp()
+  const [fieldId, setFieldId] = useState(() => String(selectedField || fields[0]?.id || ''))
+  useEffect(() => {
+    if (!fieldId && fields.length > 0) setFieldId(String(fields[0].id))
+  }, [fieldId, fields])
+  const profile = useResource<any>(fieldId ? `/api/fields/${fieldId}/profile` : null, [fieldId], 15000)
 
   return (
     <div>
       <PageHeader title="Digital Field Identity"
         visual="/images/saffron-rajmash-intercrop.webp"
         subtitle="A persistent 360-degree profile for every plot: soil history, crops, irrigation, production, protection events and natural inputs."
-        actions={<><SourceTag source={status?.source} /><select className="input w-60" value={fieldId} onChange={(e) => setFieldId(Number(e.target.value))}>
+        actions={<><SourceTag source={status?.source} /><select aria-label="Select field profile" className="input w-60" value={fieldId} onChange={(e) => setFieldId(e.target.value)}>
           {fields.map((field) => <option key={field.id} value={field.id}>{field.name} · {field.code}</option>)}
         </select></>} />
 

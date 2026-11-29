@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { Leaf, Lock, ShieldCheck } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
@@ -18,10 +18,6 @@ export function Login() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
-
-  useEffect(() => {
-    if (ready && user) navigate('/', { replace: true })
-  }, [ready, user, navigate])
 
   if (ready && user) return <Navigate to="/" replace />
 

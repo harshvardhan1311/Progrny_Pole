@@ -27,7 +27,7 @@ export function Soil() {
         visual="/images/wheat-plants-closeup.webp"
         subtitle="Soil moisture and indicative pH history with verification records. pH and moisture alone cannot determine nutrient concentrations."
         actions={<><SourceTag source={status?.source} />
-          <select className="input w-52" value={fieldId} onChange={(e) => setFieldId(e.target.value)}>
+          <select aria-label="Select field" className="input w-52" value={fieldId} onChange={(e) => setFieldId(e.target.value)}>
             {fields.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
           </select></>} />
 

@@ -20,12 +20,15 @@ export function Irrigation() {
   const faults = useResource<any>('/api/irrigation/faults', [], 15000)
   const [command, setCommand] = useState<{ zone_id: number; action: 'start' | 'stop' } | null>(null)
   const [confirmation, setConfirmation] = useState('')
+  const [sending, setSending] = useState(false)
   const [duration, setDuration] = useState(30)
   const [zoneForm, setZoneForm] = useState({ ...INITIAL_ZONE_FORM })
   const [showZone, setShowZone] = useState(false)
 
   const sendCommand = async () => {
     if (!command) return
+    if (sending) return
+    setSending(true)
     try {
       const result = await api.post('/api/irrigation/command', {
         zone_id: command.zone_id, action: command.action,
@@ -35,6 +38,7 @@ export function Irrigation() {
       toast(`${command.action === 'start' ? 'Start' : 'Stop'} request processed: ${result.delivery.transport}`, result.delivery.transport === 'demo_only' ? 'info' : 'success')
       setCommand(null); setConfirmation(''); state.reload(); history.reload(); refresh()
     } catch (error) { toast((error as Error).message, 'error') }
+    finally { setSending(false) }
   }
 
   const createZone = async (event: FormEvent) => {
@@ -192,7 +196,7 @@ export function Irrigation() {
           <p className="flex items-start gap-2 rounded-2xl bg-tertiary-container p-3 text-sm text-on-tertiary-container"><AlertOctagon className="mt-0.5 h-4 w-4 shrink-0" /> The PLC independently validates safety. A start request can still be refused by the PLC.</p>
           <Field label={`Requested duration: ${duration} min`}><input className="input" type="range" min="1" max="120" value={duration} onChange={(e) => setDuration(Number(e.target.value))} /></Field>
           <Field label="Type CONFIRM to proceed"><input className="input" value={confirmation} onChange={(e) => setConfirmation(e.target.value)} placeholder="CONFIRM" /></Field>
-          <div className="flex justify-end gap-2"><button className="btn-outline" onClick={() => setCommand(null)}>Cancel</button><button className="btn-primary" disabled={confirmation !== 'CONFIRM'} onClick={sendCommand}>Send request</button></div>
+          <div className="flex justify-end gap-2"><button className="btn-outline" disabled={sending} onClick={() => setCommand(null)}>Cancel</button><button className="btn-primary" disabled={sending || confirmation !== 'CONFIRM'} onClick={sendCommand}>{sending ? 'Sending…' : 'Send request'}</button></div>
         </div>
       </Modal>
 

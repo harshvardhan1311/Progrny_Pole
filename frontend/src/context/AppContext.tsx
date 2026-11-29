@@ -65,18 +65,26 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [user, version])
 
   const socketRef = useRef<WebSocket | null>(null)
+  const reconnectDelayRef = useRef(1000)
   useEffect(() => {
     if (!tokenStore.get()) return
     let active = true
     let timer = 0
+    reconnectDelayRef.current = 1000
     const connect = () => {
       if (!active) return
       const socket = new WebSocket(socketUrl())
       socketRef.current = socket
-      socket.onopen = () => setSocketState('CONNECTED')
+      socket.onopen = () => {
+        reconnectDelayRef.current = 1000
+        setSocketState('CONNECTED')
+      }
       socket.onclose = () => {
         setSocketState('DISCONNECTED')
-        if (active) timer = window.setTimeout(connect, 5000)
+        if (active) {
+          timer = window.setTimeout(connect, reconnectDelayRef.current)
+          reconnectDelayRef.current = Math.min(reconnectDelayRef.current * 2, 30000)
+        }
       }
       socket.onerror = () => socket.close()
       socket.onmessage = (event) => {

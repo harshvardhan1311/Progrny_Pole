@@ -1,0 +1,102 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+const read = (relativePath) => readFileSync(join(root, relativePath), 'utf8')
+
+test('App does not force a fixed splash delay', () => {
+  const source = read('src/App.tsx')
+  assert.doesNotMatch(source, /const \[booting, setBooting\]/)
+  assert.doesNotMatch(source, /setTimeout\(\(\) => setBooting\(false\), 1100\)/)
+})
+
+test('App lazy-loads route modules', () => {
+  const source = read('src/App.tsx')
+  assert.match(source, /from 'react'/)
+  assert.match(source, /\blazy\(/)
+  assert.match(source, /<Suspense/)
+})
+
+test('App shows a real NotFound page instead of silently redirecting unknown routes', () => {
+  const source = read('src/App.tsx')
+  assert.match(source, /NotFound/)
+  assert.doesNotMatch(source, /<Route path="\*" element=\{<Navigate to="\/" replace \/\} \}/)
+})
+
+test('root render is wrapped in an error boundary', () => {
+  const source = read('src/main.tsx')
+  assert.match(source, /ErrorBoundary/)
+})
+
+test('text inputs restore a visible focus outline', () => {
+  const source = read('src/index.css')
+  assert.match(source, /\.input:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--color-primary\)/)
+})
+
+test('header selects in Weather, Soil and FieldIdentity have accessible names', () => {
+  for (const file of [
+    'src/pages/Weather.tsx',
+    'src/pages/Soil.tsx',
+    'src/pages/FieldIdentity.tsx',
+  ]) {
+    const source = read(file)
+    assert.match(source, /<select[^>]*aria-label=/, `${file} must label its select`)
+  }
+})
+
+test('Overview reports incomplete advisories when source requests fail', () => {
+  const source = read('src/pages/Overview.tsx')
+  assert.match(source, /advisoryIncomplete/)
+  assert.match(source, /advisories incomplete/i)
+})
+
+test('Overview refresh reloads every advisory source', () => {
+  const source = read('src/pages/Overview.tsx')
+  for (const name of ['summary', 'moisture', 'irrigation', 'alerts', 'recommendations', 'cropHealth', 'weather']) {
+    assert.match(source, new RegExp(`${name}\\.reload\\(\\)`))
+  }
+})
+
+test('irrigation command button prevents duplicate in-flight requests', () => {
+  const source = read('src/pages/Irrigation.tsx')
+  assert.match(source, /const \[sending, setSending\]/)
+  assert.match(source, /if \(sending\) return/)
+  assert.match(source, /disabled=\{sending \|\| confirmation !== 'CONFIRM'\}/)
+})
+
+test('FieldIdentity does not lock onto a hardcoded field before data loads', () => {
+  const source = read('src/pages/FieldIdentity.tsx')
+  assert.doesNotMatch(source, /useState\(fields\[0\]\?\.id \?\? 1\)/)
+})
+
+test('Login has a single signed-in redirect mechanism', () => {
+  const source = read('src/pages/Login.tsx')
+  const hasEffectRedirect = /useEffect\(\(\) => \{\s*if \(ready && user\) navigate\('\/'/s.test(source)
+  const hasRenderRedirect = /if \(ready && user\) return <Navigate/.test(source)
+  assert.equal(hasEffectRedirect && hasRenderRedirect, false)
+})
+
+test('WebSocket reconnect uses bounded exponential backoff', () => {
+  const source = read('src/context/AppContext.tsx')
+  assert.match(source, /reconnectDelayRef/)
+  assert.doesNotMatch(source, /setTimeout\(connect, 5000\)/)
+})
+
+test('Jeevamrit chart title says threshold rather than measured CO2', () => {
+  const source = read('src/pages/Jeevamrit.tsx')
+  assert.match(source, /Configured readiness threshold by batch/)
+})
+
+test('vendor chunks are split from the app bundle', () => {
+  const source = read('vite.config.ts')
+  assert.match(source, /manualChunks/)
+  assert.match(source, /recharts/)
+  assert.match(source, /leaflet/)
+})
+
+test('unused AdvisoryRail component is removed', () => {
+  assert.equal(existsSync(join(root, 'src/components/AdvisoryRail.tsx')), false)
+})

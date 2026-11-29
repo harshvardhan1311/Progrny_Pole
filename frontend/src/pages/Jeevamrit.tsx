@@ -104,7 +104,7 @@ export function Jeevamrit() {
         </div>
 
         <div className="mt-4 grid gap-4 xl:grid-cols-2">
-          <Card><h2 className="section-title mb-2">Batch comparison (latest CO₂)</h2>
+          <Card><h2 className="section-title mb-2">Configured readiness threshold by batch</h2>
             <BarPanel data={data.items.map((item: any) => ({ batch: item.batch_id, ppm: item.decision_rule?.co2_ready_ppm ?? 1200 }))} xKey="batch" yKey="ppm" unit="ppm" color="var(--color-leaf)" />
             <p className="mt-1 text-xs text-muted">Bars show the configured experimental threshold, not measured values from every batch.</p>
           </Card>

@@ -28,7 +28,7 @@ export function Weather() {
     <div>
       <PageHeader title="Weather & Environmental Intelligence"
         subtitle="Local field observations are the source for actual conditions. External forecasts are labelled separately and remain unconfigured until a provider is connected."
-        actions={<><SourceTag source={status?.source} /><select className="input w-40" value={hours} onChange={(e) => setHours(e.target.value)}>
+        actions={<><SourceTag source={status?.source} /><select aria-label="Weather history range" className="input w-40" value={hours} onChange={(e) => setHours(e.target.value)}>
           <option value="72">Last 72 hours</option><option value="168">Last 7 days</option><option value="720">Last 30 days</option>
         </select></>} />
 

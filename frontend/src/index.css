@@ -219,6 +219,7 @@
   }
   .input::placeholder { color: var(--color-muted); opacity: 0.85; }
   .input:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-container); }
+  .input:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
   .input:disabled { opacity: 0.5; cursor: not-allowed; }
   select.input { padding-right: 32px; }
   .search-input { border-radius: 999px; background: var(--color-surface-container-low); }
