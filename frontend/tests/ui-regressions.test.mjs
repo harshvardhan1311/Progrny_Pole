@@ -139,3 +139,9 @@ test('remaining user-facing copy does not advertise demo mode', () => {
   ]
   for (const [file, pattern] of checks) assert.doesNotMatch(read(file), pattern, file)
 })
+
+test('base background uses the requested gradient', () => {
+  const source = read('src/index.css')
+  assert.match(source, /--emerald-gradient:\s*linear-gradient\(135deg,\s*#A9BA9D 0%,\s*#8FBC8B 55%,\s*#9ACD32 100%\)/)
+  assert.match(source, /body \{[^}]*background:\s*var\(--emerald-gradient\)/s)
+})
