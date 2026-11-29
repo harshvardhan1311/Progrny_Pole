@@ -86,7 +86,7 @@ export function Analytics() {
           </Card>
           <Card><h2 className="section-title mb-2">Data provenance</h2>
             <ul className="space-y-2 text-sm"><li className="flex justify-between"><span>Source</span><SourceTag source={data.source} /></li>
-              <li className="flex justify-between"><span>Database</span><span className="mono">{data.source === 'demo' ? 'SQLite demo' : 'Configured database'}</span></li>
+              <li className="flex justify-between"><span>Database</span><span className="mono">{data.source === 'demo' ? 'Local database' : 'Configured database'}</span></li>
               <li className="flex justify-between"><span>Telemetry schema</span><span className="mono">1.0</span></li></ul>
           </Card>
         </div>

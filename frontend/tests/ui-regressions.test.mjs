@@ -100,3 +100,42 @@ test('vendor chunks are split from the app bundle', () => {
 test('unused AdvisoryRail component is removed', () => {
   assert.equal(existsSync(join(root, 'src/components/AdvisoryRail.tsx')), false)
 })
+
+test('shell no longer shows DEMO MODE strip or SIMULATED status', () => {
+  const source = read('src/components/Shell.tsx')
+  assert.doesNotMatch(source, /DEMO MODE/)
+  assert.doesNotMatch(source, /SIMULATED/)
+  assert.doesNotMatch(source, /status\?\.demo_mode/)
+})
+
+test('SourceTag suppresses demo provenance labels', () => {
+  const source = read('src/components/ui.tsx')
+  assert.match(source, /if \(!source \|\| source\.toLowerCase\(\)\.includes\('demo'\)\) return null/)
+})
+
+test('login no longer shows demo credentials panel', () => {
+  const source = read('src/pages/Login.tsx')
+  assert.doesNotMatch(source, /DEMO MODE IS ENABLED/)
+  assert.doesNotMatch(source, /DemoPass123!/)
+  assert.doesNotMatch(source, /DEMO_ACCOUNTS/)
+})
+
+test('settings no longer shows demo mode row', () => {
+  const source = read('src/pages/Settings.tsx')
+  assert.doesNotMatch(source, /\['Demo mode'/)
+})
+
+test('remaining user-facing copy does not advertise demo mode', () => {
+  const checks = [
+    ['src/components/AdvisoryDrawer.tsx', /Expert help demo|Open expert help \(demo\)/],
+    ['src/components/ExpertHelp.tsx', /Expert help demo|demonstration only|Demo only/],
+    ['src/components/ui.tsx', /enable demo mode/],
+    ['src/pages/Analytics.tsx', /SQLite demo/],
+    ['src/pages/Devices.tsx', /Demo mode|Demo devices|enable demo mode/],
+    ['src/pages/Intrusion.tsx', /hardware\/demo events/],
+    ['src/pages/Irrigation.tsx', /Demo fault|Fault injection \(demo only\)|Demo fault injection|\$\{result\.delivery\.transport\}/],
+    ['src/pages/Login.tsx', /non-demo bootstrap/],
+    ['src/components/Shell.tsx', /Demo mode never counts as a physical connection/],
+  ]
+  for (const [file, pattern] of checks) assert.doesNotMatch(read(file), pattern, file)
+})

@@ -17,12 +17,12 @@ export function ExpertHelp({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <section className="mt-3 rounded-2xl border border-line bg-canvas p-4" aria-label="Expert help demo">
+    <section className="mt-3 rounded-2xl border border-line bg-canvas p-4" aria-label="Expert help">
       <div className="flex items-center justify-between gap-2">
         <div><p className="rail-kicker text-deep">Expert help</p><h3 className="section-title">Guided help mock</h3></div>
         <button className="btn-outline py-1 text-xs" onClick={onClose}>Back to Ask</button>
       </div>
-      <p className="mt-2 text-xs text-muted">No live expert or model is connected. This prepares a request for demonstration only.</p>
+      <p className="mt-2 text-xs text-muted">No live expert or model is connected. This prepares a request; no expert is contacted.</p>
       <form className="mt-3 space-y-3" onSubmit={submit}>
         <Field label="Crop"><select className="input" value={crop} onChange={(e) => setCrop(e.target.value)}>{CROPS.map((item) => <option key={item}>{item}</option>)}</select></Field>
         <Field label="Issue"><select className="input" value={issue} onChange={(e) => setIssue(e.target.value)}>{ISSUES.map((item) => <option key={item}>{item}</option>)}</select></Field>
@@ -31,7 +31,7 @@ export function ExpertHelp({ onClose }: { onClose: () => void }) {
         <button className="btn-primary w-full" type="submit">Prepare request</button>
       </form>
       {prepared && <div className="mt-3 rounded-2xl border border-forest bg-forest/10 p-3 text-xs text-forest" role="status">
-        Request prepared for {crop} · {issue}. Demo only; no expert has been contacted.
+        Request prepared for {crop} · {issue}. No expert has been contacted.
       </div>}
       <p className="mt-3 text-[11px] text-muted">For disease questions, image classification is unavailable (MODEL_UNAVAILABLE). Expert verification stays with a person.</p>
     </section>

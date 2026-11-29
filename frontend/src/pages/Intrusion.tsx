@@ -61,7 +61,7 @@ export function Intrusion() {
         <div className="grid gap-4 xl:grid-cols-3">
           <Card className="xl:col-span-2">
             <h2 className="section-title mb-3">Event gallery</h2>
-            {filtered.length === 0 ? <EmptyState title="No matching events" message="Adjust the filters or wait for hardware/demo events." /> : (
+            {filtered.length === 0 ? <EmptyState title="No matching events" message="Adjust the filters or wait for new events." /> : (
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {filtered.map((event: any) => <article key={event.id} className="overflow-hidden rounded-2xl border border-line">
                   <div className="grid h-36 place-items-center bg-canvas text-muted">

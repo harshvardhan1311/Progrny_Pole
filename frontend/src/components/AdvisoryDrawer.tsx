@@ -90,7 +90,7 @@ export function AdvisoryDrawer({ open, mode, onClose, onCountChange, pendingQues
   useEffect(() => {
     if (!open) return
     if (expertOpen && !wasExpertOpen.current) {
-      panelRef.current?.querySelector<HTMLElement>('[aria-label="Expert help demo"] select')?.focus()
+      panelRef.current?.querySelector<HTMLElement>('[aria-label="Expert help"] select')?.focus()
     }
     if (!expertOpen && wasExpertOpen.current) expertButtonRef.current?.focus()
     wasExpertOpen.current = expertOpen
@@ -186,7 +186,7 @@ export function AdvisoryDrawer({ open, mode, onClose, onCountChange, pendingQues
       </div> : <div id="ask-panel" aria-labelledby="ask-tab" tabIndex={0} role="tabpanel" aria-label="Ask">
         <div className="assistant-note"><strong>Help assistant.</strong> Rule-based, no model connected. Answers come from stored records and configured rules.</div>
         {expertOpen ? <ExpertHelp onClose={() => setExpertOpen(false)} /> : <>
-          <button ref={expertButtonRef} className="btn-outline mt-3 w-full" onClick={() => { setExpertOpen(true) }}>Need a person? Open expert help (demo)</button>
+          <button ref={expertButtonRef} className="btn-outline mt-3 w-full" onClick={() => { setExpertOpen(true) }}>Need a person? Open expert help</button>
           <div className="assistant-log" aria-live="polite">
             {messages.map((message) => <div key={message.id} className={`assistant-msg ${message.role === 'user' ? 'is-user' : 'is-system'}`}>
               {message.text}

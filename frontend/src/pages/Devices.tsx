@@ -140,7 +140,7 @@ export function Devices() {
               {modbus?.error && <p className="mt-1 text-xs text-error-strong">{String(modbus.error)}</p>}
             </li>
           </ul>
-          <p className="mt-3 text-xs text-muted">Adapter credentials and broker addresses are environment configuration, not dashboard fields. Demo mode never counts as a physical connection.</p>
+          <p className="mt-3 text-xs text-muted">Adapter credentials and broker addresses are environment configuration, not dashboard fields. A configured connection does not prove a physical device.</p>
         </Card>
 
         <Card className="xl:col-span-2">
@@ -226,8 +226,8 @@ export function Devices() {
             <li>Telemetry from a registered device with an issued key must include <span className="mono">X-Device-Key</span>.</li>
             <li>A device key does not grant dashboard access and cannot issue irrigation commands.</li>
           </ul>
-          <div className="mt-4 rounded-2xl border border-tertiary/40 bg-tertiary-container p-3 text-xs text-on-tertiary-container">Demo devices are labelled DEMO when demo mode is enabled. Registration creates an AWAITING_CONFIGURATION record; it does not prove a physical device exists.</div>
-          {healthItems.length === 0 && <div className="mt-3"><EmptyState title="No health data" message="Register devices or enable demo mode." /></div>}
+          <div className="mt-4 rounded-2xl border border-tertiary/40 bg-tertiary-container p-3 text-xs text-on-tertiary-container">Registration creates an AWAITING_CONFIGURATION record; it does not prove a physical device exists.</div>
+          {healthItems.length === 0 && <div className="mt-3"><EmptyState title="No health data" message="Register devices or await configuration." /></div>}
         </Card>
       </div>
 

@@ -6,7 +6,7 @@ import { useApp } from '../context/AppContext'
 import { useAuth } from '../context/AuthContext'
 import { FARMER_GROUPS, FARMER_NAV, TECHNICIAN_GROUPS, TECHNICIAN_NAV } from '../lib/nav'
 import { allowedPath, modeForRole } from '../lib/role'
-import { Badge, SourceTag } from './ui'
+import { Badge } from './ui'
 
 export function Shell({ children }: { children: ReactNode }) {
   const { status, farms, fields, selectedFarm, setSelectedFarm, selectedField, setSelectedField, alerts, toasts, socketState } = useApp()
@@ -75,20 +75,12 @@ export function Shell({ children }: { children: ReactNode }) {
 
   const plcConnected = Object.values(status?.connections ?? {}).some((adapter: any) => adapter.connected)
   const hubConnected = socketState === 'CONNECTED'
-  const linkLabel = status?.demo_mode ? 'SIMULATED' : plcConnected ? 'HARDWARE LINK' : hubConnected ? 'HUB LINK — NO PLC' : 'AWAITING CONFIGURATION'
-  const linkIdle = status?.demo_mode || !plcConnected
+  const linkLabel = plcConnected ? 'HARDWARE LINK' : hubConnected ? 'HUB LINK — NO PLC' : 'AWAITING CONFIGURATION'
+  const linkIdle = !plcConnected
   const unread = alerts.filter((alert) => alert.status === 'new').length
 
   return (
     <div className="app-shell">
-      {status?.demo_mode && (
-        <div className="demo-strip" role="region" aria-label="Demo status">
-          <span className="badge bg-primary text-on-primary">DEMO MODE</span>
-          <span>Simulated data only — no reading, pump state or hardware connection shown here is real.</span>
-          <SourceTag source={status.source} />
-        </div>
-      )}
-
       <div className="flex min-h-screen">
         {menuOpen && <div className="fixed inset-0 z-40 bg-deep/45 lg:hidden" aria-hidden="true" onClick={() => setMenuOpen(false)} />}
         <aside aria-label="Primary navigation" className={`nav-rail fixed inset-y-0 left-0 z-50 transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${menuOpen ? 'translate-x-0 visible' : '-translate-x-full invisible pointer-events-none lg:visible lg:pointer-events-auto'}`}>
@@ -167,7 +159,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
               <div className="ml-auto flex items-center gap-2">
                 <span className={`status-lamp hidden sm:inline-flex ${linkIdle ? 'is-idle' : ''}`}
-                  title="Hub connection state. Demo mode never counts as a physical connection.">
+                  title="Hub connection state. A hub link does not prove a PLC connection.">
                   <ShieldCheck className="h-3 w-3" aria-hidden />
                   {linkLabel}
                 </span>

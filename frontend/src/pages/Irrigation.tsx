@@ -35,7 +35,7 @@ export function Irrigation() {
         mode: 'manual', requested_duration_min: duration, confirmation,
         reason: 'Operator command from dashboard',
       })
-      toast(`${command.action === 'start' ? 'Start' : 'Stop'} request processed: ${result.delivery.transport}`, result.delivery.transport === 'demo_only' ? 'info' : 'success')
+      toast(`${command.action === 'start' ? 'Start' : 'Stop'} request processed.`, result.delivery.transport === 'demo_only' ? 'info' : 'success')
       setCommand(null); setConfirmation(''); state.reload(); history.reload(); refresh()
     } catch (error) { toast((error as Error).message, 'error') }
     finally { setSending(false) }
@@ -58,7 +58,7 @@ export function Irrigation() {
   const injectFault = async (code: string) => {
     try {
       await api.post('/api/irrigation/demo/fault', { code })
-      toast(`Demo fault ${code} ${code === 'clear' ? 'cleared' : 'injected'}.`, 'info')
+      toast(`Test fault ${code} ${code === 'clear' ? 'cleared' : 'injected'}.`, 'info')
       state.reload(); faults.reload(); recommendations.reload(); refresh()
     } catch (error) { toast((error as Error).message, 'error') }
   }
@@ -120,9 +120,9 @@ export function Irrigation() {
             </div>
           </Card>
           {canCommand && <Card>
-            <h2 className="section-title mb-3">Fault injection (demo only)</h2>
-            <p className="mb-3 text-xs text-muted">Inject simulated faults to verify that irrigation is blocked and alerts are raised. This does not touch real hardware.</p>
-            {!can('administrator') && <p className="mb-3 text-xs text-on-tertiary-container">Demo fault injection is administrator-only.</p>}
+            <h2 className="section-title mb-3">Test fault injection</h2>
+            <p className="mb-3 text-xs text-muted">Inject test faults to verify that irrigation is blocked and alerts are raised. This does not touch real hardware.</p>
+            {!can('administrator') && <p className="mb-3 text-xs text-on-tertiary-container">Test fault injection is administrator-only.</p>}
             <div className="flex flex-wrap gap-2">
               {['low_voltage', 'phase_loss', 'overload', 'dry_run', 'clear'].map((code) => <button key={code} disabled={!status?.demo_mode || !can('administrator')} className={code === 'clear' ? 'btn-outline' : 'btn-danger'} onClick={() => injectFault(code)}>{code === 'clear' ? 'Clear faults' : code.replace('_', ' ')}</button>)}
             </div>

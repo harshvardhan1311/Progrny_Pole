@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { Database, KeyRound, Lock, Server, ShieldCheck, Target } from 'lucide-react'
+import { Database, KeyRound, Lock, Server, Target } from 'lucide-react'
 import { Badge, Card, Field, PageHeader, ResourceView, SimpleTable, SourceTag } from '../components/ui'
 import { useApp } from '../context/AppContext'
 import { useAuth } from '../context/AuthContext'
@@ -171,7 +171,6 @@ export function Settings() {
             ['Database', status?.database ?? 'unknown', <Database className="h-4 w-4" />],
             ['Telemetry schema', status?.telemetry_schema ?? '—', <Server className="h-4 w-4" />],
             ['WebSocket', String(status && 'connections' in status ? 'AVAILABLE' : 'UNKNOWN'), <Server className="h-4 w-4" />],
-            ['Demo mode', status?.demo_mode ? 'ENABLED' : 'DISABLED', <ShieldCheck className="h-4 w-4" />],
           ].map(([label, value, icon]) => <div key={String(label)} className="rounded-2xl bg-canvas p-3">
             <div className="flex items-center justify-between"><p className="label">{label}</p><span className="text-leaf">{icon}</span></div>
             <p className="mono font-semibold">{String(value)}</p>

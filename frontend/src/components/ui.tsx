@@ -43,9 +43,8 @@ export function Badge({ value, label }: { value: unknown; label?: string }) {
 }
 
 export function SourceTag({ source }: { source?: string }) {
-  if (!source) return null
-  const demo = source.toLowerCase().includes('demo')
-  return <span className={demo ? 'badge-demo' : 'badge-neutral'} title="Data provenance">{sourceLabel(source)}</span>
+  if (!source || source.toLowerCase().includes('demo')) return null
+  return <span className="badge-neutral" title="Data provenance">{sourceLabel(source)}</span>
 }
 
 export function KpiCard({ title, value, unit, note, tone = 'neutral', icon }: {
@@ -166,7 +165,7 @@ export function ResourceView<T>({ state, children }: {
 }) {
   if (state.loading && !state.data) return <Loading />
   if (state.error) return <ErrorBox message={state.error} retry={state.reload} />
-  if (!state.data) return <EmptyState title="No data" message="Connect a source or enable demo mode." action={<button className="btn-outline" onClick={state.reload}>Retry</button>} />
+  if (!state.data) return <EmptyState title="No data" message="Connect a data source and try again." action={<button className="btn-outline" onClick={state.reload}>Retry</button>} />
   return <>{children(state.data)}</>
 }
 

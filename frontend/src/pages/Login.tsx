@@ -2,18 +2,10 @@ import { useState, type FormEvent } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { Leaf, Lock, ShieldCheck } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
-import { useResource } from '../lib/useResource'
-
-const DEMO_ACCOUNTS = [
-  { email: 'admin@progeny.local', role: 'administrator', note: 'Full configuration and device credentials' },
-  { email: 'operator@progeny.local', role: 'technical operator', note: 'Irrigation commands and verification' },
-  { email: 'farmer@progeny.local', role: 'farmer', note: 'Monitoring and record entry' },
-]
 
 export function Login() {
   const { user, ready, login } = useAuth()
   const navigate = useNavigate()
-  const health = useResource<any>('/health')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -74,17 +66,6 @@ export function Login() {
             <button className="btn-primary w-full" type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
           </form>
 
-          {health.data?.demo_mode && <div className="mt-7 rounded-2xl border border-tertiary/40 bg-tertiary-container p-4 text-xs text-on-tertiary-container">
-            <p className="font-bold">DEMO MODE IS ENABLED</p>
-            <p className="mt-1">All telemetry, irrigation history and health records in the app are simulated by the backend and labelled accordingly. Demo password: <span className="mono font-semibold">DemoPass123!</span></p>
-            <div className="mt-3 space-y-2">
-              {DEMO_ACCOUNTS.map((account) => <button key={account.email} className="flex w-full items-center justify-between gap-2 rounded-3xl border border-tertiary/40 bg-surface px-3 py-2 text-left hover:bg-primary-container" type="button" onClick={() => { setEmail(account.email); setPassword('DemoPass123!'); setError('') }}>
-                <span><span className="mono font-semibold">{account.email}</span><span className="block text-[10px] opacity-80">{account.note}</span></span>
-                <span className="badge-neutral">Use</span>
-              </button>)}
-            </div>
-          </div>}
-          <p className="mt-5 text-[11px] text-muted">The non-demo bootstrap administrator is <span className="mono">admin@progeny.local</span> with the password set during deployment. Change it after first login.</p>
         </div>
       </section>
     </main>
