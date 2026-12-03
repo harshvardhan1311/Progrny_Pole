@@ -145,3 +145,18 @@ test('base background uses the requested gradient', () => {
   assert.match(source, /--emerald-gradient:\s*linear-gradient\(135deg,\s*#A9BA9D 0%,\s*#8FBC8B 55%,\s*#9ACD32 100%\)/)
   assert.match(source, /body \{[^}]*background:\s*var\(--emerald-gradient\)/s)
 })
+
+test('hosting excludes asset paths from the SPA rewrite and caches assets immutably', () => {
+  const config = JSON.parse(read('../firebase.json'))
+  const hosting = config.hosting
+  assert.deepEqual(hosting.rewrites, [{ source: '!/assets/**', destination: '/index.html' }])
+
+  const cacheControl = (source) => hosting.headers
+    .find((rule) => rule.source === source)
+    ?.headers.find((header) => header.key === 'Cache-Control')?.value ?? ''
+
+  assert.match(cacheControl('**'), /no-cache, must-revalidate/)
+  assert.match(cacheControl('/assets/**'), /public, max-age=31536000, immutable/)
+  assert.ok(hosting.headers.findIndex((rule) => rule.source === '**')
+    < hosting.headers.findIndex((rule) => rule.source === '/assets/**'))
+})
