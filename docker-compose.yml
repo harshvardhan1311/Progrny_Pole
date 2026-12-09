@@ -1,0 +1,68 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-progeny}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-progeny}
+      POSTGRES_DB: ${POSTGRES_DB:-progeny}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-progeny} -d ${POSTGRES_DB:-progeny}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-progeny}:${POSTGRES_PASSWORD:-progeny}@db:5432/${POSTGRES_DB:-progeny}
+      DEMO_MODE: ${DEMO_MODE:-false}
+      TRUST_PROXY_HEADERS: ${TRUST_PROXY_HEADERS:-true}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./backups:/app/backups
+      - ./hardware:/app/hardware:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      PORT: "80"
+      BACKEND_SCHEME: http
+      BACKEND_UPSTREAM: backend:8000
+    ports:
+      - "8080:80"
+
+  backup:
+    build: ./backend
+    profiles: ["backup"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-progeny}:${POSTGRES_PASSWORD:-progeny}@db:5432/${POSTGRES_DB:-progeny}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./backups:/app/backups
+      - ./hardware:/app/hardware:ro
+    entrypoint: ["python", "scripts/backup.py", "--output-dir", "/app/backups"]
+
+volumes:
+  postgres_data:

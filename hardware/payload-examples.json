@@ -1,0 +1,61 @@
+{
+  "_warning": "All numeric values in this file are illustrative schema examples, not field readings or verified results.",
+  "telemetry": {
+    "schema_version": "1.0",
+    "device_id": "NODE-002",
+    "field_id": 2,
+    "timestamp": "2026-11-28T06:00:00Z",
+    "measurements": {
+      "soil_moisture": 27.4,
+      "soil_ph": 6.5,
+      "temperature": 24.1,
+      "humidity": 68.0,
+      "light_intensity": 18500,
+      "leaf_wetness_hours": 4.5
+    },
+    "battery_voltage": 3.91,
+    "rssi": -67
+  },
+  "irrigation_command": {
+    "zone_id": 1,
+    "action": "start",
+    "mode": "automatic",
+    "requested_duration_min": 30,
+    "confirmation": "CONFIRM",
+    "reason": "Moisture below configured threshold",
+    "requested_by": "operator@progeny.local"
+  },
+  "plc_state": {
+    "pump_state": "ON",
+    "mode": "automatic",
+    "voltage": 226.4,
+    "current": 4.12,
+    "phase_status": "OK",
+    "inlet_water": true,
+    "flow_rate": 18.6,
+    "pressure": 1.84,
+    "active_zone": 1,
+    "emergency_stop": false,
+    "manual_switch_active": false,
+    "timer_fallback": false,
+    "fault_flags": {}
+  },
+  "weather_observation": {
+    "field_id": 2,
+    "observed_at": "2026-11-28T06:00:00Z",
+    "temperature": 18.5,
+    "humidity": 89,
+    "rainfall_mm": 2.4,
+    "leaf_wetness_hours": 8,
+    "source": "manual"
+  },
+  "intrusion_event": {
+    "device_id": "CAM-001",
+    "field_id": 2,
+    "detected_at": "2026-11-28T05:42:00Z",
+    "species": "wild boar",
+    "confidence": 0.82,
+    "action_taken": "alert_only",
+    "source": "manual"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "command_register": {
+    "address": 40001,
+    "count": 1,
+    "scale": 1,
+    "description": "Write 1 to request pump start, 0 to request stop. PLC validates interlocks."
+  },
+  "voltage": {
+    "address": 40010,
+    "count": 1,
+    "scale": 0.1,
+    "description": "Supply voltage in 0.1 V counts."
+  },
+  "phase_status": {
+    "address": 40011,
+    "count": 1,
+    "scale": 1,
+    "description": "Phase health code agreed with the panel vendor."
+  },
+  "current": {
+    "address": 40012,
+    "count": 1,
+    "scale": 0.01,
+    "description": "Pump current in 0.01 A counts."
+  },
+  "inlet_water": {
+    "address": 40013,
+    "count": 1,
+    "scale": 1,
+    "description": "Dry-run permission: 1 when inlet water is available."
+  },
+  "flow_rate": {
+    "address": 40014,
+    "count": 1,
+    "scale": 0.1,
+    "description": "Flow meter in 0.1 L/min counts."
+  },
+  "pressure": {
+    "address": 40015,
+    "count": 1,
+    "scale": 0.01,
+    "description": "Line pressure in 0.01 bar counts."
+  },
+  "pump_state": {
+    "address": 40016,
+    "count": 1,
+    "scale": 1,
+    "description": "Pump state code: 0 off, 1 on."
+  },
+  "emergency_stop": {
+    "address": 40017,
+    "count": 1,
+    "scale": 1,
+    "description": "1 when emergency stop is active."
+  },
+  "manual_switch": {
+    "address": 40018,
+    "count": 1,
+    "scale": 1,
+    "description": "1 when the local manual switch has authority."
+  },
+  "timer_fallback": {
+    "address": 40019,
+    "count": 1,
+    "scale": 1,
+    "description": "1 when gateway/radio failure has activated timer fallback."
+  }
+}

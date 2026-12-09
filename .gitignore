@@ -1,1 +1,38 @@
+# Python
+**/__pycache__/
+**/*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+!frontend/.env.production
+.firebase/
+
+# Local data and generated artifacts
+*.db
+*.sqlite
+*.sqlite3
+backend/uploads/
+backend/backups/
+uploads/
+backups/
+
+# Node and frontend build
+node_modules/
+frontend/dist/
+npm-debug.log*
+yarn-error.log*
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+*.swp
+
+# Excluded from PROGENY (huge, contains a 654 MB zip)
 sahil/

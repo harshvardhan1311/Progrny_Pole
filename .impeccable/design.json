@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T00:00:00.000Z",
+  "title": "Design System: PROJECT PROGENY — Material 3 Field Workspace",
+  "extensions": {
+    "colorMeta": {
+      "primary": { "role": "primary", "displayName": "Primary Teal", "canonical": "#2A7B9B", "tonalRamp": ["#06212B", "#103C4D", "#1C5A76", "#2A7B9B", "#4E9AB7", "#79B6CB", "#B0D8E6", "#D7EDF6"] },
+      "primary-dark": { "role": "primary", "displayName": "Primary Dark", "canonical": "#1C5A76", "tonalRamp": ["#06212B", "#103C4D", "#174E66", "#1C5A76", "#397592", "#6699AF", "#9FC4D3", "#D7EDF6"] },
+      "primary-container": { "role": "primary", "displayName": "Primary Container", "canonical": "#D7EDF6", "tonalRamp": ["#4E8298", "#72A2B6", "#95BDD0", "#B7D6E5", "#D7EDF6", "#E6F4FA", "#F1F9FC", "#FAFDFE"] },
+      "secondary": { "role": "secondary", "displayName": "Secondary Green", "canonical": "#57C785", "tonalRamp": ["#0A3A22", "#145331", "#2E714D", "#57C785", "#7BD59E", "#A3E4BB", "#CBF1D8", "#DDF3E6"] },
+      "secondary-container": { "role": "secondary", "displayName": "Secondary Container", "canonical": "#DDF3E6", "tonalRamp": ["#4E8A69", "#70A984", "#93C7A5", "#B9DEC7", "#DDF3E6", "#E8F7EE", "#F1FBF5", "#FAFEFB"] },
+      "tertiary": { "role": "tertiary", "displayName": "Tertiary Yellow", "canonical": "#EDDD53", "tonalRamp": ["#514A00", "#736A00", "#A39400", "#C8B800", "#EDDD53", "#F1E67B", "#F6EFA9", "#FFF6C4"] },
+      "tertiary-container": { "role": "tertiary", "displayName": "Tertiary Container", "canonical": "#FFF6C4", "tonalRamp": ["#8E8100", "#B1A100", "#D3C000", "#EAD815", "#FFF6C4", "#FFF9D8", "#FFFBEA", "#FFFEF7"] },
+      "danger": { "role": "error", "displayName": "Fault Red", "canonical": "#D9534F", "tonalRamp": ["#6D2421", "#8B2F2B", "#A93B36", "#B33733", "#D9534F", "#E37B76", "#EEA9A5", "#F9DEDC"] },
+      "canvas": { "role": "neutral", "displayName": "Field Canvas", "canonical": "#F4F8F5", "tonalRamp": ["#7A827C", "#9DA69E", "#BEC7BF", "#D9E2DA", "#E8F0E9", "#F1F6F2", "#F4F8F5", "#FFFFFF"] },
+      "surface": { "role": "neutral", "displayName": "Surface", "canonical": "#FFFFFF", "tonalRamp": ["#9AA39B", "#BEC6BE", "#D9E0D8", "#E8EEE8", "#F3F7F3", "#F8FBF8", "#FCFDFC", "#FFFFFF"] },
+      "ink": { "role": "neutral", "displayName": "Ink Ledger", "canonical": "#172B23", "tonalRamp": ["#050E0A", "#0B1812", "#112219", "#172B23", "#2E4538", "#4C6258", "#879A8E", "#B9C5BC"] },
+      "muted": { "role": "neutral", "displayName": "On Surface Variant", "canonical": "#4C6258", "tonalRamp": ["#25372E", "#354A3F", "#42584C", "#4C6258", "#6C8174", "#8FA294", "#B5C2B8", "#DDE5DE"] },
+      "outline": { "role": "neutral", "displayName": "Outline Variant", "canonical": "#D3E2D8", "tonalRamp": ["#73887B", "#93A79A", "#B1C3B7", "#C7D7CD", "#D3E2D8", "#E3EDE6", "#F0F5F1", "#FAFCFA"] }
+    },
+    "gradient": {
+      "radial": "radial-gradient(circle at 16% 12%, #EDDD53 0%, transparent 34%), radial-gradient(circle at 84% 18%, #57C785 0%, transparent 38%), radial-gradient(circle at 48% 100%, #2A7B9B 0%, transparent 62%)",
+      "usage": "Boot surface and photographic scrims only; never behind dense records without a dark scrim."
+    },
+    "typographyMeta": {
+      "display": { "displayName": "M3 Display", "purpose": "Page titles; Roboto 400, tight tracking, no eyebrow label." },
+      "headline": { "displayName": "M3 Headline", "purpose": "Priority-section titles at 22px weight 500." },
+      "title": { "displayName": "M3 Title", "purpose": "Advisory and card headings at 14–18px weight 500–600." },
+      "body": { "displayName": "M3 Body", "purpose": "Operator prose, 15px on page headers and 13px in dense views." },
+      "label": { "displayName": "M3 Label", "purpose": "11px medium labels and two-line rail labels." },
+      "reading": { "displayName": "M3 Tabular Reading", "purpose": "Roboto tabular numerals for measurements; mono reserved for device IDs and codes." }
+    },
+    "contrast": [
+      { "pair": "white / primary", "ratio": "4.77:1", "result": "PASS" },
+      { "pair": "ink / secondary", "ratio": "7.29:1", "result": "PASS" },
+      { "pair": "ink / tertiary", "ratio": "11.16:1", "result": "PASS" },
+      { "pair": "ink / surface", "ratio": "14.93:1", "result": "PASS" },
+      { "pair": "muted / surface", "ratio": "6.57:1", "result": "PASS" },
+      { "pair": "muted / surface-container", "ratio": "6.01:1", "result": "PASS" }
+    ],
+    "shadows": [
+      { "name": "elevation-1", "value": "0 1px 2px rgba(12,58,72,0.08), 0 8px 24px rgba(12,58,72,0.06)", "purpose": "Resting cards, rails and photographed headers." },
+      { "name": "elevation-2", "value": "0 2px 6px rgba(12,58,72,0.12), 0 18px 40px rgba(12,58,72,0.11)", "purpose": "Loading card, popovers and raised surfaces." }
+    ],
+    "motion": [
+      { "name": "state-ease", "value": "160ms ease", "purpose": "Button, input, navigation and segmented state changes." },
+      { "name": "indeterminate-progress", "value": "m3-progress-rotate 1.35s linear infinite, m3-progress-arc 1.8s ease-in-out infinite", "purpose": "Loading ring; disabled under reduced motion." },
+      { "name": "reduced-motion", "value": "0.01ms !important", "purpose": "Honoured under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "attention", "value": "900px" },
+      { "name": "metrics", "value": "1100px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ],
+    "imagery": [
+      { "file": "apple-orchard-drip.jpg", "usage": "Login visual", "claimRole": "place only" },
+      { "file": "field-sensor-pole.jpg", "usage": "Overview header", "claimRole": "place only" },
+      { "file": "tractor-wheat-field.jpg", "usage": "Crop Management header and boot backdrop", "claimRole": "place only" },
+      { "file": "apple-leaf-inspection.webp", "usage": "Crop Health header", "claimRole": "place only" },
+      { "file": "solar-pump-house.webp", "usage": "Irrigation header", "claimRole": "place only" },
+      { "file": "perimeter-security-camera.webp", "usage": "Intrusion header", "claimRole": "place only" },
+      { "file": "jeevamrit-fermentation-lab.webp", "usage": "Jeevamrit header", "claimRole": "place only" },
+      { "file": "lora-field-gateway.webp", "usage": "Devices header", "claimRole": "place only" },
+      { "file": "wheat-plants-closeup.webp", "usage": "Soil header", "claimRole": "place only" },
+      { "file": "saffron-rajmash-intercrop.webp", "usage": "Digital Field Identity header", "claimRole": "place only" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Filled Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single dominant action, used for a ranked advisory or a confirmed request.",
+      "html": "<button class=\"ds-btn-primary\">Review request</button>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:40px; border:1px solid transparent; border-radius:999px; padding:8px 18px; background:var(--color-primary,#2A7B9B); color:var(--color-on-primary,#FFFFFF); font:600 13px Roboto,system-ui,sans-serif; box-shadow:var(--shadow-1); transition:background-color 160ms ease; } .ds-btn-primary:hover { background:var(--color-primary-dark,#1C5A76); } .ds-btn-primary:focus-visible { outline:3px solid var(--color-primary,#2A7B9B); outline-offset:2px; }"
+    },
+    {
+      "name": "Outlined Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action and utility control.",
+      "html": "<button class=\"ds-btn-outline\">Refresh</button>",
+      "css": ".ds-btn-outline { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:40px; border:1px solid var(--color-outline,#8FAF9E); border-radius:999px; padding:8px 18px; background:var(--color-surface,#FFFFFF); color:var(--color-primary,#2A7B9B); font:600 13px Roboto,system-ui,sans-serif; } .ds-btn-outline:hover { background:var(--color-primary-container,#D7EDF6); border-color:transparent; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Outlined Material field with a tonal focus halo.",
+      "html": "<label><span class=\"ds-label\">Zone</span><input class=\"ds-input\" type=\"text\" placeholder=\"Search modules…\" /></label>",
+      "css": ".ds-label { display:block; margin-bottom:6px; color:var(--color-muted,#4C6258); font:600 11px Roboto,system-ui,sans-serif; } .ds-input { width:100%; min-height:44px; border:1px solid var(--color-outline,#8FAF9E); border-radius:16px; background:var(--color-surface,#FFFFFF); color:var(--color-ink,#172B23); padding:10px 14px; font:400 13px Roboto,system-ui,sans-serif; outline:none; } .ds-input:focus { border-color:var(--color-primary,#2A7B9B); box-shadow:0 0 0 3px var(--color-primary-container,#D7EDF6); }"
+    },
+    {
+      "name": "Surface Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Tonal white surface with soft elevation and no survey ornament.",
+      "html": "<section class=\"ds-card\"><h3 class=\"ds-card-title\">Field context</h3><p class=\"ds-card-body\">Stored records only.</p></section>",
+      "css": ".ds-card { background:var(--color-surface,#FFFFFF); border:1px solid var(--color-outline-variant,#D3E2D8); border-radius:20px; padding:20px; box-shadow:var(--shadow-1); } .ds-card-title { color:var(--color-ink,#172B23); font:600 16px Roboto,system-ui,sans-serif; } .ds-card-body { margin-top:7px; color:var(--color-muted,#4C6258); font:400 13px/1.55 Roboto,system-ui,sans-serif; }"
+    },
+    {
+      "name": "Segmented Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Exclusive view selection inside a tonal container.",
+      "html": "<div class=\"ds-segmented\" role=\"tablist\"><button class=\"ds-segment is-active\" role=\"tab\" aria-selected=\"true\">Crops</button></div>",
+      "css": ".ds-segmented { display:inline-flex; gap:4px; border-radius:999px; background:var(--color-surface-container,#F1F6F2); padding:4px; } .ds-segment { min-height:36px; border-radius:999px; padding:7px 14px; color:var(--color-on-surface-variant,#4C6258); font:600 13px Roboto,system-ui,sans-serif; } .ds-segment.is-active { background:var(--color-surface,#FFFFFF); color:var(--color-on-primary-container,#102F3B); box-shadow:var(--shadow-1); }"
+    },
+    {
+      "name": "Navigation Rail Item",
+      "kind": "nav",
+      "refersTo": "nav-link-active",
+      "description": "88px Material 3 navigation rail with icon, two-line short label and a visually hidden full name.",
+      "html": "<nav class=\"ds-rail\"><a class=\"ds-rail-item ds-rail-item-active\" href=\"#\"><span class=\"ds-rail-indicator\"><svg></svg></span><span class=\"sr-only\">Live Field Monitoring</span><span class=\"ds-rail-label\">Live Field</span></a></nav>",
+      "css": ".ds-rail { width:88px; background:var(--color-surface-container-low,#F6FAF7); border-right:1px solid var(--color-outline-variant,#D3E2D8); } .ds-rail-item { display:flex; width:72px; min-height:72px; flex-direction:column; align-items:center; justify-content:center; gap:4px; border-radius:16px; color:var(--color-on-surface-variant,#4C6258); text-decoration:none; } .ds-rail-indicator { display:grid; height:32px; width:64px; place-items:center; border-radius:16px; } .ds-rail-label { max-width:68px; font:500 10px/1.15 Roboto,system-ui,sans-serif; text-align:center; } .ds-rail-item-active .ds-rail-indicator { background:var(--color-secondary-container,#DDF3E6); color:var(--color-on-secondary-container,#0E2B1B); }"
+    },
+    {
+      "name": "Priority Section Head",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Ordered priority block with a circular index and no ruled survey ticks.",
+      "html": "<section class=\"ds-priority\"><div class=\"ds-priority-head\"><span class=\"ds-priority-index\">1</span><h2 class=\"ds-priority-title\">Attention now</h2></div></section>",
+      "css": ".ds-priority { margin-top:34px; } .ds-priority-head { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:18px; } .ds-priority-index { display:inline-grid; height:30px; width:30px; place-items:center; border-radius:999px; background:var(--color-primary-container,#D7EDF6); color:var(--color-on-primary-container,#102F3B); font:700 12px Roboto,system-ui,sans-serif; } .ds-priority-title { color:var(--color-ink,#172B23); font:500 22px Roboto,system-ui,sans-serif; }"
+    },
+    {
+      "name": "Featured Attention Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "First ranked advisory in a primary container, with one primary action.",
+      "html": "<article class=\"ds-attention\"><p class=\"ds-attention-kind\">Attention now</p><h3 class=\"ds-attention-title\">Low Voltage</h3><p class=\"ds-attention-detail\">Review the fault before requesting water.</p></article>",
+      "css": ".ds-attention { display:flex; flex-direction:column; min-height:180px; border-radius:24px; background:var(--color-primary-container,#D7EDF6); padding:22px; box-shadow:var(--shadow-1); } .ds-attention-kind { color:var(--color-on-primary-container,#102F3B); font:600 11px Roboto,system-ui,sans-serif; } .ds-attention-title { margin-top:10px; color:var(--color-on-primary-container,#102F3B); font:500 22px Roboto,system-ui,sans-serif; } .ds-attention-detail { margin-top:8px; color:var(--color-on-primary-container,#102F3B); opacity:.82; font:400 13px/1.55 Roboto,system-ui,sans-serif; }"
+    },
+    {
+      "name": "Advisory Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Ranked advice with basis and source separated by a hairline rule.",
+      "html": "<article class=\"ds-advice\"><p class=\"ds-advice-kind\">Weather risk</p><h3 class=\"ds-advice-title\">Scout conditions favourable</h3><p class=\"ds-advice-evidence\">Basis: weather rule · Source: field record</p></article>",
+      "css": ".ds-advice { border:1px solid var(--color-outline-variant,#D3E2D8); border-radius:18px; background:var(--color-surface,#FFFFFF); padding:16px; box-shadow:var(--shadow-1); } .ds-advice-kind { color:var(--color-muted,#4C6258); font:600 10px Roboto,system-ui,sans-serif; } .ds-advice-title { margin-top:8px; color:var(--color-ink,#172B23); font:600 14px Roboto,system-ui,sans-serif; } .ds-advice-evidence { margin-top:10px; border-top:1px solid var(--color-outline-variant,#D3E2D8); padding-top:10px; color:var(--color-on-surface-variant,#4C6258); font:400 11px Roboto,system-ui,sans-serif; }"
+    },
+    {
+      "name": "Photographed Header",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Restrained user-supplied photograph under a radial brand scrim; sets place, never a claim.",
+      "html": "<header class=\"ds-hero\"><h1 class=\"ds-hero-title\">Field Command</h1><p class=\"ds-hero-subtitle\">What needs attention now.</p></header>",
+      "css": ".ds-hero { min-height:208px; padding:30px; border-radius:28px; background-image:var(--page-scrim),var(--page-visual); background-size:cover; background-position:center; box-shadow:var(--shadow-1); } .ds-hero-title { color:var(--color-on-primary,#FFFFFF); font:400 clamp(36px,4.4vw,54px)/1.08 Roboto,system-ui,sans-serif; letter-spacing:-.025em; } .ds-hero-subtitle { color:var(--color-on-primary,#FFFFFF); opacity:.84; font:400 15px/1.55 Roboto,system-ui,sans-serif; }"
+    },
+    {
+      "name": "Loading Screen",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Branded M3 boot surface with an indeterminate ring and staged status text.",
+      "html": "<div class=\"ds-loading\" role=\"status\" aria-live=\"polite\"><div class=\"ds-loading-card\"><svg class=\"ds-loading-ring\"></svg><h1>Sense. Transmit. Decide.</h1></div></div>",
+      "css": ".ds-loading { display:grid; min-height:100dvh; place-items:center; background:linear-gradient(rgba(8,38,46,.84),rgba(8,38,46,.94)),radial-gradient(circle at 16% 12%,#EDDD53,transparent 34%),radial-gradient(circle at 84% 18%,#57C785,transparent 38%),radial-gradient(circle at 48% 100%,#2A7B9B,transparent 62%); } .ds-loading-card { width:min(420px,100%); border-radius:32px; background:var(--color-surface-container-low,#F6FAF7); padding:34px 30px 28px; box-shadow:var(--shadow-2); text-align:center; } .ds-loading-ring { stroke:var(--color-primary,#2A7B9B); animation:m3-progress-rotate 1.35s linear infinite,m3-progress-arc 1.8s ease-in-out infinite; }"
+    },
+    {
+      "name": "Demo Strip",
+      "kind": "custom",
+      "refersTo": "button-primary",
+      "description": "Tonal yellow demo labelling; never a hardware or outcome claim.",
+      "html": "<div class=\"ds-demo\" role=\"region\" aria-label=\"Demo status\"><strong>DEMO MODE</strong><span>Simulated data only — no reading, pump state or hardware connection shown here is real.</span></div>",
+      "css": ".ds-demo { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; border-bottom:1px solid var(--color-tertiary,#EDDD53); background:var(--color-tertiary-container,#FFF6C4); padding:8px 16px; color:var(--color-on-tertiary-container,#2A2400); font:500 12px Roboto,system-ui,sans-serif; text-align:center; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Tonal Field Workspace",
+    "overview": "A calm Material 3 operator surface for the PROGENY command platform. An 88px navigation rail replaces the wide sidebar; Roboto's M3 scale replaces survey mono; 16–32px shapes and soft elevation replace ruled field-sheet ticks. The radial #EDDD53/#57C785/#2A7B9B palette is expressed as Material roles and used behind scrims on the boot screen and photographic headers.\n\nTen user-supplied images from assest/ establish place only and never carry evidence or claims. The page remains deliberately narrow in attention: one ranked decision, one field pulse, one auditable record, then targets and boundaries. Every advisory keeps its basis and source. Demo, PROJECT_TARGET, rule-only risk, MODEL_UNAVAILABLE and experimental Jeevamrit states stay visible and are never upgraded into verified outcomes.",
+    "keyCharacteristics": [
+      "Material 3 color roles derived from the radial teal, green and yellow brand palette.",
+      "Branded boot screen with indeterminate progress and a 1.1s minimum display.",
+      "Narrow icon-and-label navigation rail on desktop; full drawer on mobile.",
+      "Roboto type scale, tabular numerals reserved for measurements and mono for identifiers.",
+      "Twenty to 32px radii, 999px controls and two-level soft elevation.",
+      "Three JPGs and seven WebP atmospheric images under radial brand scrims."
+    ],
+    "rules": [
+      { "name": "The Image Sets Place Rule", "body": "Photographs establish agricultural context only. No claim, diagnosis, saving or hardware state is inferred from an image.", "section": "colors" },
+      { "name": "The Tonal Priority Rule", "body": "The first ranked advisory uses primary container; state colors appear only where meaning changes.", "section": "colors" },
+      { "name": "The Contrast-First Gradient Rule", "body": "The radial gradient stays behind scrims or on the boot surface; text uses verified semantic pairs.", "section": "colors" },
+      { "name": "The Roboto Reading Rule", "body": "Measurements use Roboto tabular numerals; mono is reserved for device IDs, codes and keys.", "section": "typography" },
+      { "name": "The Short Rail Label Rule", "body": "Desktop rail labels are short and two lines maximum; full names remain in a visually hidden span, search and topbar context.", "section": "layout" },
+      { "name": "The Shape Rule", "body": "Cards use 20–32px radii, controls use full pill shapes; no survey ticks or coloured side stripes.", "section": "shapes" },
+      { "name": "The Flat-By-Default Rule", "body": "A surface gains stronger shadow only when it physically leaves the page flow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the advisory rail present on every route.",
+      "Do give each advisory a basis line and a source line.",
+      "Do label demo data, targets and capability boundaries in the visible surface.",
+      "Do use the supplied images sparingly, under a radial brand scrim.",
+      "Do order overview sections attention → pulse → record → boundaries.",
+      "Do verify contrast before assigning a palette color to text."
+    ],
+    "donts": [
+      "Don't turn a photograph into evidence or a yield claim.",
+      "Don't place white text on the green or yellow role colors.",
+      "Don't show every tool at once; detailed controls belong in their own module.",
+      "Don't render an achieved saving, a diagnosis or a model answer the product cannot support.",
+      "Don't reintroduce survey ticks, mono readings or a dark rail."
+    ]
+  }
+}
