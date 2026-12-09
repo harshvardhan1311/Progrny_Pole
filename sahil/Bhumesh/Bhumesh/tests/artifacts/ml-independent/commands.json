@@ -1,0 +1,38 @@
+[
+  {
+    "stage": "selection",
+    "command": [
+      "C:\\Users\\sharm\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+      "-c",
+      "import sys;from pathlib import Path;sys.path.insert(0,'ml');out=Path('C:\\\\Users\\\\sharm\\\\Downloads\\\\Bhumesh\\\\tests\\\\artifacts\\\\ml-independent\\\\reproduced');import candidate_experiment as m;m.OUT=out;m.CANDIDATE_HEAD=out/'head.json';m.main()"
+    ],
+    "exit": 0
+  },
+  {
+    "stage": "evaluation",
+    "command": [
+      "C:\\Users\\sharm\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+      "-c",
+      "import sys;from pathlib import Path;sys.path.insert(0,'ml');out=Path('C:\\\\Users\\\\sharm\\\\Downloads\\\\Bhumesh\\\\tests\\\\artifacts\\\\ml-independent\\\\reproduced');import candidate_evaluate as m;m.OUT=out;m.CANDIDATE_HEAD=out/'head.json';m.main()"
+    ],
+    "exit": 0
+  },
+  {
+    "stage": "robustness",
+    "command": [
+      "C:\\Users\\sharm\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+      "-c",
+      "import sys;from pathlib import Path;sys.path.insert(0,'ml');out=Path('C:\\\\Users\\\\sharm\\\\Downloads\\\\Bhumesh\\\\tests\\\\artifacts\\\\ml-independent\\\\reproduced');import candidate_evaluate as e;e.OUT=out;e.CANDIDATE_HEAD=out/'head.json';import candidate_robustness as r;r.OUT=out;sys.argv=['audit','--threads','1'];r.main()"
+    ],
+    "exit": 0
+  },
+  {
+    "stage": "test-poison-selection",
+    "command": [
+      "C:\\Users\\sharm\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+      "-c",
+      "import sys;from pathlib import Path;sys.path.insert(0,'ml');out=Path('C:\\\\Users\\\\sharm\\\\Downloads\\\\Bhumesh\\\\tests\\\\artifacts\\\\ml-independent\\\\reproduced');import candidate_experiment as m;import numpy as np;original=m.load_frozen;f=original();head,x,y,idx,items,identity=f;x[idx['test']]=np.float32(12345);y[idx['test']]=(y[idx['test']]+1)%5;m.load_frozen=lambda:(head,x,y,idx,items,identity);m.OUT=out.parent/'test-poison';m.CANDIDATE_HEAD=m.OUT/'head.json';m.main()"
+    ],
+    "exit": 0
+  }
+]

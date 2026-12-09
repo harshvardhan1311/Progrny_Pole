@@ -1,0 +1,17 @@
+{
+  "file": "paddy-blight-1.jpg",
+  "trueClassCode": 4,
+  "predictedClassCode": 4,
+  "note": "Paddy bacterial blight \u2014 held-out test image, rice dataset \u2014 most confident correct example",
+  "confidence": 0.9999387264251709,
+  "belowAcceptFloor": false,
+  "selection": "Curated from held-out test examples for demonstration only; not a performance sample",
+  "sourcePath": "ml/data/rice/4/0157.jpg",
+  "sourceSha256": "a8d10621eb441c688f64acb0ce520ef92836c0b09bda00e572a1697b74e35114",
+  "url": "https://huggingface.co/datasets/Project-AgML/rice_leaf_bacterial_fungal",
+  "title": "Project-AgML/rice_leaf_bacterial_fungal",
+  "author": null,
+  "license": "CC-BY-4.0",
+  "attributionNote": "Individual photographer not supplied by dataset manifest",
+  "transformation": "RGB conversion and JPEG re-encoding quality 88; browser display/inference centre-crops and resizes"
+}

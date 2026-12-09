@@ -1,0 +1,42 @@
+[
+  {
+    "command": [
+      "C:\\Users\\sharm\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+      "tests/production_browser_test.py",
+      "--base-url",
+      "http://127.0.0.1:3001",
+      "--artifacts",
+      "C:\\Users\\sharm\\Downloads\\hydrogen\\Bhumesh\\tests\\artifacts\\independent\\production"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "C:\\Users\\sharm\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+      "tests/preprocessing_parity_test.py",
+      "--base-url",
+      "http://127.0.0.1:3001",
+      "--artifacts",
+      "C:\\Users\\sharm\\Downloads\\hydrogen\\Bhumesh\\tests\\artifacts\\independent\\parity"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "C:\\Users\\sharm\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+      "ml/review_fixes_test.py"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "C:\\Users\\sharm\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+      "tests/farmer_independent_browser_test.py",
+      "--base-url",
+      "http://127.0.0.1:3001",
+      "--artifacts",
+      "C:\\Users\\sharm\\Downloads\\hydrogen\\Bhumesh\\tests\\artifacts\\independent\\farmer"
+    ],
+    "exit": 0
+  }
+]

@@ -1,0 +1,1570 @@
+{
+  "identity": {
+    "baselineHeadSha256": "8637ea1dbaa72bdb7738b85fce98b9c9a2493583a2caeeb80b1bb2777e1b8c80",
+    "backboneSha256": "0e8ddb26731e6360489afa3f6c1bb62495ed48fdc21244aad9abb6aeea3879d7",
+    "splitSha256": "9415f2b301f8e25b22dae011d86dc2555b79a5eef9279dc41dfa8751b65a10f3",
+    "splitFileSha256": "23fe15e123f2d4f00d36e0e799fa0e2acee77910199468466c7a8d15fafe21ae",
+    "cacheSignature": "7e91377b413c8de59df23ada1395750c628188220cbe01f75159649a927499a3",
+    "cacheFileSha256": "e38deef77b0c9d96bec5547750330ba5d2ccac262b412404e508afc50bf770a7",
+    "sourceManifestSha256": "6324a23027552d9fd99a553208ce8d3e1f1d5af4a029254aa43d55ccabbc211e",
+    "nUnique": 1057,
+    "splitSeed": 7,
+    "splitSizes": {
+      "train": 741,
+      "val": 158,
+      "test": 158
+    },
+    "protectedFiles": {
+      "public/models/head.json": "8637ea1dbaa72bdb7738b85fce98b9c9a2493583a2caeeb80b1bb2777e1b8c80",
+      "public/models/mobilenetv2-features.onnx": "0e8ddb26731e6360489afa3f6c1bb62495ed48fdc21244aad9abb6aeea3879d7",
+      "ml/data/features.npz": "e38deef77b0c9d96bec5547750330ba5d2ccac262b412404e508afc50bf770a7",
+      "ml/data/split-manifest.json": "23fe15e123f2d4f00d36e0e799fa0e2acee77910199468466c7a8d15fafe21ae",
+      "ml/report.json": "3307e1d0c88979c787afe617309ee8da08ac7aade26c43090ad9d08305d27ed9",
+      "ml/MODEL_CARD.md": "991d63dd8d8cedd866253bb543193d75a0070d5172a0c94cd250d434943b6b26"
+    }
+  },
+  "candidateHeadSha256": "8bb4412a68a4fefd0019869575a8fc4203b723fa2b847c2dcfdce7b7668c15a6",
+  "weightsBiasDigest": "99e31012009f634d7d87a9101a3b0098b730ebde7b6370466ec4d6eb6f699d71",
+  "policyAudit": {
+    "baseline": "original exported full browser policy",
+    "candidate": "rounded independent candidate format; predicted code !=6 AND confidence>=floor AND OOD<=threshold",
+    "selection": "validation-only frozen before this process; no test-based adjustments",
+    "precision": "float32 logits and cosine exactly like baseline evaluator; float64 diagonal arithmetic",
+    "baselineBrowserUnmodified": true
+  },
+  "splits": {
+    "val": {
+      "baseline": {
+        "n": 158,
+        "accuracy": 0.9113924050632911,
+        "macroF1": 0.917746492136736,
+        "ece": 0.048327113631405405,
+        "nll": 0.24687764048576355,
+        "coverage": 0.7341772151898734,
+        "nAccepted": 116,
+        "acceptedAccuracy": 0.9396551724137931,
+        "oodRiceFlagCount": 0,
+        "oodRiceFlagRate": 0.0,
+        "abstentionCountsOverlapping": {
+          "notLeafPrediction": 29,
+          "lowConfidence": 13,
+          "ood": 4
+        }
+      },
+      "candidate": {
+        "n": 158,
+        "accuracy": 0.9113924050632911,
+        "macroF1": 0.917746492136736,
+        "ece": 0.030805147146876835,
+        "nll": 0.24850857257843018,
+        "coverage": 0.7151898734177216,
+        "nAccepted": 113,
+        "acceptedAccuracy": 0.9380530973451328,
+        "oodRiceFlagCount": 3,
+        "oodRiceFlagRate": 0.023255813953488372,
+        "abstentionCountsOverlapping": {
+          "notLeafPrediction": 29,
+          "lowConfidence": 14,
+          "ood": 32
+        }
+      }
+    },
+    "test": {
+      "baseline": {
+        "n": 158,
+        "accuracy": 0.9240506329113924,
+        "macroF1": 0.9287134502923976,
+        "ece": 0.05819067623041853,
+        "nll": 0.21338477730751038,
+        "coverage": 0.7784810126582279,
+        "nAccepted": 123,
+        "acceptedAccuracy": 0.926829268292683,
+        "oodRiceFlagCount": 0,
+        "oodRiceFlagRate": 0.0,
+        "abstentionCountsOverlapping": {
+          "notLeafPrediction": 29,
+          "lowConfidence": 6,
+          "ood": 2
+        }
+      },
+      "candidate": {
+        "n": 158,
+        "accuracy": 0.9240506329113924,
+        "macroF1": 0.9287134502923976,
+        "ece": 0.04402706215653235,
+        "nll": 0.2137342095375061,
+        "coverage": 0.7468354430379747,
+        "nAccepted": 118,
+        "acceptedAccuracy": 0.9322033898305084,
+        "oodRiceFlagCount": 3,
+        "oodRiceFlagRate": 0.023255813953488372,
+        "abstentionCountsOverlapping": {
+          "notLeafPrediction": 29,
+          "lowConfidence": 8,
+          "ood": 32
+        }
+      }
+    }
+  },
+  "reliability": {
+    "val": {
+      "baseline": [
+        {
+          "lowerExclusive": 0.0,
+          "upperInclusive": 0.06666666666666667,
+          "n": 0,
+          "meanConfidence": null,
+          "accuracy": null,
+          "eceContribution": 0.0
+        },
+        {
+          "lowerExclusive": 0.06666666666666667,
+          "upperInclusive": 0.13333333333333333,
+          "n": 0,
+          "meanConfidence": null,
+          "accuracy": null,
+          "eceContribution": 0.0
+        },
+        {
+          "lowerExclusive": 0.13333333333333333,
+          "upperInclusive": 0.2,
+          "n": 0,
+          "meanConfidence": null,
+          "accuracy": null,
+          "eceContribution": 0.0
+        },
+        {
+          "lowerExclusive": 0.2,
+          "upperInclusive": 0.26666666666666666,
+          "n": 0,
+          "meanConfidence": null,
+          "accuracy": null,
+          "eceContribution": 0.0
+        },
+        {
+          "lowerExclusive": 0.26666666666666666,
+          "upperInclusive": 0.3333333333333333,
+          "n": 0,
+          "meanConfidence": null,
+          "accuracy": null,
+          "eceContribution": 0.0
+        },
+        {
+          "lowerExclusive": 0.3333333333333333,
+          "upperInclusive": 0.4,
+          "n": 0,
+          "meanConfidence": null,
+          "accuracy": null,
+          "eceContribution": 0.0
+        },
+        {
+          "lowerExclusive": 0.4,
+          "upperInclusive": 0.4666666666666667,
+          "n": 4,
+          "meanConfidence": 0.44093263149261475,
+          "accuracy": 0.5,
+          "eceContribution": 0.0014953764179084874
+        },
+        {
+          "lowerExclusive": 0.4666666666666667,
+          "upperInclusive": 0.5333333333333333,
+          "n": 1,
+          "meanConfidence": 0.5256313681602478,
+          "accuracy": 1.0,
+          "eceContribution": 0.003002333112909824
+        },
+        {
+          "lowerExclusive": 0.5333333333333333,
+          "upperInclusive": 0.6,
+          "n": 4,
+          "meanConfidence": 0.562624454498291,
+          "accuracy": 0.25,
+          "eceContribution": 0.007914543151855469
+        },
+        {
+          "lowerExclusive": 0.6,
+          "upperInclusive": 0.6666666666666666,
+          "n": 6,
+          "meanConfidence": 0.6269237399101257,
+          "accuracy": 0.5,
+          "eceContribution": 0.004819888857346547
+        },
+        {
+          "lowerExclusive": 0.6666666666666666,
+          "upperInclusive": 0.7333333333333333,
+          "n": 5,
+          "meanConfidence": 0.6868698000907898,
+          "accuracy": 1.0,
+          "eceContribution": 0.009909183541430703
+        },
+        {
+          "lowerExclusive": 0.7333333333333333,
+          "upperInclusive": 0.8,
+          "n": 10,
+          "meanConfidence": 0.7648156881332397,
+          "accuracy": 0.8,
+          "eceContribution": 0.002226855181440525
+        },
+        {
+          "lowerExclusive": 0.8,
+          "upperInclusive": 0.8666666666666667,
+          "n": 7,
+          "meanConfidence": 0.8427254557609558,
+          "accuracy": 1.0,
+          "eceContribution": 0.006967859554894363
+        },
+        {
+          "lowerExclusive": 0.8666666666666667,
+          "upperInclusive": 0.9333333333333333,
+          "n": 15,
+          "meanConfidence": 0.9087275266647339,
+          "accuracy": 0.9333333333333333,
+          "eceContribution": 0.0023359943039809616
+        },
+        {
+          "lowerExclusive": 0.9333333333333333,
+          "upperInclusive": 1.0,
+          "n": 106,
+          "meanConfidence": 0.9860896468162537,
+          "accuracy": 0.9716981132075472,
+          "eceContribution": 0.00965507950963853
+        }
+      ],
+      "candidate": [
+        {
+          "lowerExclusive": 0.0,
+          "upperInclusive": 0.06666666666666667,
+          "n": 0,
+          "meanConfidence": null,
+          "accuracy": null,
+          "eceContribution": 0.0
+        },
+        {
+          "lowerExclusive": 0.06666666666666667,
+          "upperInclusive": 0.13333333333333333,
+          "n": 0,
+          "meanConfidence": null,
+          "accuracy": null,
+          "eceContribution": 0.0
+        },
+        {
+          "lowerExclusive": 0.13333333333333333,
+          "upperInclusive": 0.2,
+          "n": 0,
+          "meanConfidence": null,
+          "accuracy": null,
+          "eceContribution": 0.0
+        },
+        {
+          "lowerExclusive": 0.2,
+          "upperInclusive": 0.26666666666666666,
+          "n": 0,
+          "meanConfidence": null,
+          "accuracy": null,
+          "eceContribution": 0.0
+        },
+        {
+          "lowerExclusive": 0.26666666666666666,
+          "upperInclusive": 0.3333333333333333,
+          "n": 0,
+          "meanConfidence": null,
+          "accuracy": null,
+          "eceContribution": 0.0
+        },
+        {
+          "lowerExclusive": 0.3333333333333333,
+          "upperInclusive": 0.4,
+          "n": 0,
+          "meanConfidence": null,
+          "accuracy": null,
+          "eceContribution": 0.0
+        },
+        {
+          "lowerExclusive": 0.4,
+          "upperInclusive": 0.4666666666666667,
+          "n": 3,
+          "meanConfidence": 0.44403982162475586,
+          "accuracy": 0.3333333333333333,
+          "eceContribution": 0.0021020219295839722
+        },
+        {
+          "lowerExclusive": 0.4666666666666667,
+          "upperInclusive": 0.5333333333333333,
+          "n": 1,
+          "meanConfidence": 0.47490614652633667,
+          "accuracy": 1.0,
+          "eceContribution": 0.0033233788194535654
+        },
+        {
+          "lowerExclusive": 0.5333333333333333,
+          "upperInclusive": 0.6,
+          "n": 5,
+          "meanConfidence": 0.5719630122184753,
+          "accuracy": 0.4,
+          "eceContribution": 0.005441867475268206
+        },
+        {
+          "lowerExclusive": 0.6,
+          "upperInclusive": 0.6666666666666666,
+          "n": 5,
+          "meanConfidence": 0.642646074295044,
+          "accuracy": 0.6,
+          "eceContribution": 0.001349559313134303
+        },
+        {
+          "lowerExclusive": 0.6666666666666666,
+          "upperInclusive": 0.7333333333333333,
+          "n": 6,
+          "meanConfidence": 0.703855037689209,
+          "accuracy": 0.8333333333333334,
+          "eceContribution": 0.004916897302941432
+        },
+        {
+          "lowerExclusive": 0.7333333333333333,
+          "upperInclusive": 0.8,
+          "n": 6,
+          "meanConfidence": 0.773202657699585,
+          "accuracy": 0.8333333333333334,
+          "eceContribution": 0.002283443378496775
+        },
+        {
+          "lowerExclusive": 0.8,
+          "upperInclusive": 0.8666666666666667,
+          "n": 7,
+          "meanConfidence": 0.8318497538566589,
+          "accuracy": 0.8571428571428571,
+          "eceContribution": 0.0011205805253378931
+        },
+        {
+          "lowerExclusive": 0.8666666666666667,
+          "upperInclusive": 0.9333333333333333,
+          "n": 11,
+          "meanConfidence": 0.8996018767356873,
+          "accuracy": 0.9090909090909091,
+          "eceContribution": 0.0006606288348572142
+        },
+        {
+          "lowerExclusive": 0.9333333333333333,
+          "upperInclusive": 1.0,
+          "n": 114,
+          "meanConfidence": 0.9869988560676575,
+          "accuracy": 0.9736842105263158,
+          "eceContribution": 0.00960676956780347
+        }
+      ]
+    },
+    "test": {
+      "baseline": [
+        {
+          "lowerExclusive": 0.0,
+          "upperInclusive": 0.06666666666666667,
+          "n": 0,
+          "meanConfidence": null,
+          "accuracy": null,
+          "eceContribution": 0.0
+        },
+        {
+          "lowerExclusive": 0.06666666666666667,
+          "upperInclusive": 0.13333333333333333,
+          "n": 0,
+          "meanConfidence": null,
+          "accuracy": null,
+          "eceContribution": 0.0
+        },
+        {
+          "lowerExclusive": 0.13333333333333333,
+          "upperInclusive": 0.2,
+          "n": 0,
+          "meanConfidence": null,
+          "accuracy": null,
+          "eceContribution": 0.0
+        },
+        {
+          "lowerExclusive": 0.2,
+          "upperInclusive": 0.26666666666666666,
+          "n": 0,
+          "meanConfidence": null,
+          "accuracy": null,
+          "eceContribution": 0.0
+        },
+        {
+          "lowerExclusive": 0.26666666666666666,
+          "upperInclusive": 0.3333333333333333,
+          "n": 0,
+          "meanConfidence": null,
+          "accuracy": null,
+          "eceContribution": 0.0
+        },
+        {
+          "lowerExclusive": 0.3333333333333333,
+          "upperInclusive": 0.4,
+          "n": 0,
+          "meanConfidence": null,
+          "accuracy": null,
+          "eceContribution": 0.0
+        },
+        {
+          "lowerExclusive": 0.4,
+          "upperInclusive": 0.4666666666666667,
+          "n": 0,
+          "meanConfidence": null,
+          "accuracy": null,
+          "eceContribution": 0.0
+        },
+        {
+          "lowerExclusive": 0.4666666666666667,
+          "upperInclusive": 0.5333333333333333,
+          "n": 3,
+          "meanConfidence": 0.4975205659866333,
+          "accuracy": 0.6666666666666666,
+          "eceContribution": 0.0032116348230386074
+        },
+        {
+          "lowerExclusive": 0.5333333333333333,
+          "upperInclusive": 0.6,
+          "n": 1,
+          "meanConfidence": 0.596869945526123,
+          "accuracy": 1.0,
+          "eceContribution": 0.0025514560409739045
+        },
+        {
+          "lowerExclusive": 0.6,
+          "upperInclusive": 0.6666666666666666,
+          "n": 5,
+          "meanConfidence": 0.6338039636611938,
+          "accuracy": 0.6,
+          "eceContribution": 0.0010697456854808188
+        },
+        {
+          "lowerExclusive": 0.6666666666666666,
+          "upperInclusive": 0.7333333333333333,
+          "n": 14,
+          "meanConfidence": 0.7056525349617004,
+          "accuracy": 0.9285714285714286,
+          "eceContribution": 0.01975230702871009
+        },
+        {
+          "lowerExclusive": 0.7333333333333333,
+          "upperInclusive": 0.8,
+          "n": 6,
+          "meanConfidence": 0.7815465331077576,
+          "accuracy": 0.16666666666666666,
+          "eceContribution": 0.023349868345864215
+        },
+        {
+          "lowerExclusive": 0.8,
+          "upperInclusive": 0.8666666666666667,
+          "n": 4,
+          "meanConfidence": 0.8251147270202637,
+          "accuracy": 0.75,
+          "eceContribution": 0.0019016386587408524
+        },
+        {
+          "lowerExclusive": 0.8666666666666667,
+          "upperInclusive": 0.9333333333333333,
+          "n": 19,
+          "meanConfidence": 0.9009203910827637,
+          "accuracy": 0.9473684210526315,
+          "eceContribution": 0.005585522591313223
+        },
+        {
+          "lowerExclusive": 0.9333333333333333,
+          "upperInclusive": 1.0,
+          "n": 106,
+          "meanConfidence": 0.9894205331802368,
+          "accuracy": 0.9905660377358491,
+          "eceContribution": 0.0007685030562968209
+        }
+      ],
+      "candidate": [
+        {
+          "lowerExclusive": 0.0,
+          "upperInclusive": 0.06666666666666667,
+          "n": 0,
+          "meanConfidence": null,
+          "accuracy": null,
+          "eceContribution": 0.0
+        },
+        {
+          "lowerExclusive": 0.06666666666666667,
+          "upperInclusive": 0.13333333333333333,
+          "n": 0,
+          "meanConfidence": null,
+          "accuracy": null,
+          "eceContribution": 0.0
+        },
+        {
+          "lowerExclusive": 0.13333333333333333,
+          "upperInclusive": 0.2,
+          "n": 0,
+          "meanConfidence": null,
+          "accuracy": null,
+          "eceContribution": 0.0
+        },
+        {
+          "lowerExclusive": 0.2,
+          "upperInclusive": 0.26666666666666666,
+          "n": 0,
+          "meanConfidence": null,
+          "accuracy": null,
+          "eceContribution": 0.0
+        },
+        {
+          "lowerExclusive": 0.26666666666666666,
+          "upperInclusive": 0.3333333333333333,
+          "n": 0,
+          "meanConfidence": null,
+          "accuracy": null,
+          "eceContribution": 0.0
+        },
+        {
+          "lowerExclusive": 0.3333333333333333,
+          "upperInclusive": 0.4,
+          "n": 0,
+          "meanConfidence": null,
+          "accuracy": null,
+          "eceContribution": 0.0
+        },
+        {
+          "lowerExclusive": 0.4,
+          "upperInclusive": 0.4666666666666667,
+          "n": 0,
+          "meanConfidence": null,
+          "accuracy": null,
+          "eceContribution": 0.0
+        },
+        {
+          "lowerExclusive": 0.4666666666666667,
+          "upperInclusive": 0.5333333333333333,
+          "n": 3,
+          "meanConfidence": 0.5072517991065979,
+          "accuracy": 0.6666666666666666,
+          "eceContribution": 0.003026864573925356
+        },
+        {
+          "lowerExclusive": 0.5333333333333333,
+          "upperInclusive": 0.6,
+          "n": 0,
+          "meanConfidence": null,
+          "accuracy": null,
+          "eceContribution": 0.0
+        },
+        {
+          "lowerExclusive": 0.6,
+          "upperInclusive": 0.6666666666666666,
+          "n": 4,
+          "meanConfidence": 0.6381485462188721,
+          "accuracy": 0.5,
+          "eceContribution": 0.0034974315498448624
+        },
+        {
+          "lowerExclusive": 0.6666666666666666,
+          "upperInclusive": 0.7333333333333333,
+          "n": 9,
+          "meanConfidence": 0.701770544052124,
+          "accuracy": 1.0,
+          "eceContribution": 0.01698775381981572
+        },
+        {
+          "lowerExclusive": 0.7333333333333333,
+          "upperInclusive": 0.8,
+          "n": 9,
+          "meanConfidence": 0.7574159502983093,
+          "accuracy": 0.6666666666666666,
+          "eceContribution": 0.00516926299167585
+        },
+        {
+          "lowerExclusive": 0.8,
+          "upperInclusive": 0.8666666666666667,
+          "n": 7,
+          "meanConfidence": 0.8275531530380249,
+          "accuracy": 0.5714285714285714,
+          "eceContribution": 0.011347291590292245
+        },
+        {
+          "lowerExclusive": 0.8666666666666667,
+          "upperInclusive": 0.9333333333333333,
+          "n": 16,
+          "meanConfidence": 0.9130996465682983,
+          "accuracy": 0.875,
+          "eceContribution": 0.003858192057549199
+        },
+        {
+          "lowerExclusive": 0.9333333333333333,
+          "upperInclusive": 1.0,
+          "n": 110,
+          "meanConfidence": 0.9911105632781982,
+          "accuracy": 0.990909090909091,
+          "eceContribution": 0.00014026557342911941
+        }
+      ]
+    }
+  },
+  "riskCoverage": {
+    "baseline": {
+      "all_classes_confidence_only": {
+        "populationN": 158,
+        "eligibleN": 158,
+        "maximumCoverage": 1.0,
+        "ranking": "descending max calibrated class probability; exact ties stable membership order",
+        "coverageDenominator": "entire named population; ceil(target*n); policy exclusions never overridden",
+        "aurcConvention": "right-rectangle sum of risk at each k; conditionalAURC divides by eligible_n; populationPartialArea divides by population_n; no extrapolation to unattainable coverage",
+        "conditionalAURC": 0.013111074803067242,
+        "populationPartialArea": 0.013111074803067242,
+        "curve": [
+          {
+            "requestedCoverage": 0.1,
+            "requestedN": 16,
+            "achievable": true,
+            "selectedN": 16,
+            "realizedCoverage": 0.10126582278481013,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.2,
+            "requestedN": 32,
+            "achievable": true,
+            "selectedN": 32,
+            "realizedCoverage": 0.20253164556962025,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.3,
+            "requestedN": 48,
+            "achievable": true,
+            "selectedN": 48,
+            "realizedCoverage": 0.3037974683544304,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.4,
+            "requestedN": 64,
+            "achievable": true,
+            "selectedN": 64,
+            "realizedCoverage": 0.4050632911392405,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.5,
+            "requestedN": 79,
+            "achievable": true,
+            "selectedN": 79,
+            "realizedCoverage": 0.5,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.6,
+            "requestedN": 95,
+            "achievable": true,
+            "selectedN": 95,
+            "realizedCoverage": 0.6012658227848101,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.7,
+            "requestedN": 111,
+            "achievable": true,
+            "selectedN": 111,
+            "realizedCoverage": 0.7025316455696202,
+            "risk": 0.009009009009009009,
+            "acceptedAccuracy": 0.990990990990991
+          },
+          {
+            "requestedCoverage": 0.8,
+            "requestedN": 127,
+            "achievable": true,
+            "selectedN": 127,
+            "realizedCoverage": 0.8037974683544303,
+            "risk": 0.023622047244094488,
+            "acceptedAccuracy": 0.9763779527559056
+          },
+          {
+            "requestedCoverage": 0.9,
+            "requestedN": 143,
+            "achievable": true,
+            "selectedN": 143,
+            "realizedCoverage": 0.9050632911392406,
+            "risk": 0.06293706293706294,
+            "acceptedAccuracy": 0.9370629370629371
+          },
+          {
+            "requestedCoverage": 1.0,
+            "requestedN": 158,
+            "achievable": true,
+            "selectedN": 158,
+            "realizedCoverage": 1.0,
+            "risk": 0.0759493670886076,
+            "acceptedAccuracy": 0.9240506329113924
+          }
+        ],
+        "at80": {
+          "requestedCoverage": 0.8,
+          "requestedN": 127,
+          "achievable": true,
+          "selectedN": 127,
+          "realizedCoverage": 0.8037974683544303,
+          "risk": 0.023622047244094488,
+          "acceptedAccuracy": 0.9763779527559056
+        },
+        "at90": {
+          "requestedCoverage": 0.9,
+          "requestedN": 143,
+          "achievable": true,
+          "selectedN": 143,
+          "realizedCoverage": 0.9050632911392406,
+          "risk": 0.06293706293706294,
+          "acceptedAccuracy": 0.9370629370629371
+        }
+      },
+      "true_disease_only_confidence_only": {
+        "populationN": 106,
+        "eligibleN": 106,
+        "maximumCoverage": 1.0,
+        "ranking": "descending max calibrated class probability; exact ties stable membership order",
+        "coverageDenominator": "entire named population; ceil(target*n); policy exclusions never overridden",
+        "aurcConvention": "right-rectangle sum of risk at each k; conditionalAURC divides by eligible_n; populationPartialArea divides by population_n; no extrapolation to unattainable coverage",
+        "conditionalAURC": 0.0270586669218289,
+        "populationPartialArea": 0.0270586669218289,
+        "curve": [
+          {
+            "requestedCoverage": 0.1,
+            "requestedN": 11,
+            "achievable": true,
+            "selectedN": 11,
+            "realizedCoverage": 0.10377358490566038,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.2,
+            "requestedN": 22,
+            "achievable": true,
+            "selectedN": 22,
+            "realizedCoverage": 0.20754716981132076,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.3,
+            "requestedN": 32,
+            "achievable": true,
+            "selectedN": 32,
+            "realizedCoverage": 0.3018867924528302,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.4,
+            "requestedN": 43,
+            "achievable": true,
+            "selectedN": 43,
+            "realizedCoverage": 0.4056603773584906,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.5,
+            "requestedN": 53,
+            "achievable": true,
+            "selectedN": 53,
+            "realizedCoverage": 0.5,
+            "risk": 0.018867924528301886,
+            "acceptedAccuracy": 0.9811320754716981
+          },
+          {
+            "requestedCoverage": 0.6,
+            "requestedN": 64,
+            "achievable": true,
+            "selectedN": 64,
+            "realizedCoverage": 0.6037735849056604,
+            "risk": 0.015625,
+            "acceptedAccuracy": 0.984375
+          },
+          {
+            "requestedCoverage": 0.7,
+            "requestedN": 75,
+            "achievable": true,
+            "selectedN": 75,
+            "realizedCoverage": 0.7075471698113207,
+            "risk": 0.02666666666666667,
+            "acceptedAccuracy": 0.9733333333333334
+          },
+          {
+            "requestedCoverage": 0.8,
+            "requestedN": 85,
+            "achievable": true,
+            "selectedN": 85,
+            "realizedCoverage": 0.8018867924528302,
+            "risk": 0.08235294117647059,
+            "acceptedAccuracy": 0.9176470588235294
+          },
+          {
+            "requestedCoverage": 0.9,
+            "requestedN": 96,
+            "achievable": true,
+            "selectedN": 96,
+            "realizedCoverage": 0.9056603773584906,
+            "risk": 0.09375,
+            "acceptedAccuracy": 0.90625
+          },
+          {
+            "requestedCoverage": 1.0,
+            "requestedN": 106,
+            "achievable": true,
+            "selectedN": 106,
+            "realizedCoverage": 1.0,
+            "risk": 0.10377358490566038,
+            "acceptedAccuracy": 0.8962264150943396
+          }
+        ],
+        "at80": {
+          "requestedCoverage": 0.8,
+          "requestedN": 85,
+          "achievable": true,
+          "selectedN": 85,
+          "realizedCoverage": 0.8018867924528302,
+          "risk": 0.08235294117647059,
+          "acceptedAccuracy": 0.9176470588235294
+        },
+        "at90": {
+          "requestedCoverage": 0.9,
+          "requestedN": 96,
+          "achievable": true,
+          "selectedN": 96,
+          "realizedCoverage": 0.9056603773584906,
+          "risk": 0.09375,
+          "acceptedAccuracy": 0.90625
+        }
+      },
+      "all_classes_full_policy": {
+        "populationN": 158,
+        "eligibleN": 123,
+        "maximumCoverage": 0.7784810126582279,
+        "ranking": "descending max calibrated class probability; exact ties stable membership order",
+        "coverageDenominator": "entire named population; ceil(target*n); policy exclusions never overridden",
+        "aurcConvention": "right-rectangle sum of risk at each k; conditionalAURC divides by eligible_n; populationPartialArea divides by population_n; no extrapolation to unattainable coverage",
+        "conditionalAURC": 0.016881683496408444,
+        "populationPartialArea": 0.01314207006365974,
+        "curve": [
+          {
+            "requestedCoverage": 0.1,
+            "requestedN": 16,
+            "achievable": true,
+            "selectedN": 16,
+            "realizedCoverage": 0.10126582278481013,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.2,
+            "requestedN": 32,
+            "achievable": true,
+            "selectedN": 32,
+            "realizedCoverage": 0.20253164556962025,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.3,
+            "requestedN": 48,
+            "achievable": true,
+            "selectedN": 48,
+            "realizedCoverage": 0.3037974683544304,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.4,
+            "requestedN": 64,
+            "achievable": true,
+            "selectedN": 64,
+            "realizedCoverage": 0.4050632911392405,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.5,
+            "requestedN": 79,
+            "achievable": true,
+            "selectedN": 79,
+            "realizedCoverage": 0.5,
+            "risk": 0.012658227848101266,
+            "acceptedAccuracy": 0.9873417721518988
+          },
+          {
+            "requestedCoverage": 0.6,
+            "requestedN": 95,
+            "achievable": true,
+            "selectedN": 95,
+            "realizedCoverage": 0.6012658227848101,
+            "risk": 0.021052631578947368,
+            "acceptedAccuracy": 0.9789473684210527
+          },
+          {
+            "requestedCoverage": 0.7,
+            "requestedN": 111,
+            "achievable": true,
+            "selectedN": 111,
+            "realizedCoverage": 0.7025316455696202,
+            "risk": 0.08108108108108109,
+            "acceptedAccuracy": 0.9189189189189189
+          },
+          {
+            "requestedCoverage": 0.8,
+            "requestedN": 127,
+            "achievable": false,
+            "selectedN": null,
+            "realizedCoverage": null,
+            "risk": null,
+            "acceptedAccuracy": null
+          },
+          {
+            "requestedCoverage": 0.9,
+            "requestedN": 143,
+            "achievable": false,
+            "selectedN": null,
+            "realizedCoverage": null,
+            "risk": null,
+            "acceptedAccuracy": null
+          },
+          {
+            "requestedCoverage": 1.0,
+            "requestedN": 158,
+            "achievable": false,
+            "selectedN": null,
+            "realizedCoverage": null,
+            "risk": null,
+            "acceptedAccuracy": null
+          }
+        ],
+        "at80": {
+          "requestedCoverage": 0.8,
+          "requestedN": 127,
+          "achievable": false,
+          "selectedN": null,
+          "realizedCoverage": null,
+          "risk": null,
+          "acceptedAccuracy": null
+        },
+        "at90": {
+          "requestedCoverage": 0.9,
+          "requestedN": 143,
+          "achievable": false,
+          "selectedN": null,
+          "realizedCoverage": null,
+          "risk": null,
+          "acceptedAccuracy": null
+        }
+      },
+      "true_disease_only_full_policy": {
+        "populationN": 106,
+        "eligibleN": 102,
+        "maximumCoverage": 0.9622641509433962,
+        "ranking": "descending max calibrated class probability; exact ties stable membership order",
+        "coverageDenominator": "entire named population; ceil(target*n); policy exclusions never overridden",
+        "aurcConvention": "right-rectangle sum of risk at each k; conditionalAURC divides by eligible_n; populationPartialArea divides by population_n; no extrapolation to unattainable coverage",
+        "conditionalAURC": 0.024086535241532262,
+        "populationPartialArea": 0.023177609383361233,
+        "curve": [
+          {
+            "requestedCoverage": 0.1,
+            "requestedN": 11,
+            "achievable": true,
+            "selectedN": 11,
+            "realizedCoverage": 0.10377358490566038,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.2,
+            "requestedN": 22,
+            "achievable": true,
+            "selectedN": 22,
+            "realizedCoverage": 0.20754716981132076,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.3,
+            "requestedN": 32,
+            "achievable": true,
+            "selectedN": 32,
+            "realizedCoverage": 0.3018867924528302,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.4,
+            "requestedN": 43,
+            "achievable": true,
+            "selectedN": 43,
+            "realizedCoverage": 0.4056603773584906,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.5,
+            "requestedN": 53,
+            "achievable": true,
+            "selectedN": 53,
+            "realizedCoverage": 0.5,
+            "risk": 0.018867924528301886,
+            "acceptedAccuracy": 0.9811320754716981
+          },
+          {
+            "requestedCoverage": 0.6,
+            "requestedN": 64,
+            "achievable": true,
+            "selectedN": 64,
+            "realizedCoverage": 0.6037735849056604,
+            "risk": 0.015625,
+            "acceptedAccuracy": 0.984375
+          },
+          {
+            "requestedCoverage": 0.7,
+            "requestedN": 75,
+            "achievable": true,
+            "selectedN": 75,
+            "realizedCoverage": 0.7075471698113207,
+            "risk": 0.02666666666666667,
+            "acceptedAccuracy": 0.9733333333333334
+          },
+          {
+            "requestedCoverage": 0.8,
+            "requestedN": 85,
+            "achievable": true,
+            "selectedN": 85,
+            "realizedCoverage": 0.8018867924528302,
+            "risk": 0.08235294117647059,
+            "acceptedAccuracy": 0.9176470588235294
+          },
+          {
+            "requestedCoverage": 0.9,
+            "requestedN": 96,
+            "achievable": true,
+            "selectedN": 96,
+            "realizedCoverage": 0.9056603773584906,
+            "risk": 0.09375,
+            "acceptedAccuracy": 0.90625
+          },
+          {
+            "requestedCoverage": 1.0,
+            "requestedN": 106,
+            "achievable": false,
+            "selectedN": null,
+            "realizedCoverage": null,
+            "risk": null,
+            "acceptedAccuracy": null
+          }
+        ],
+        "at80": {
+          "requestedCoverage": 0.8,
+          "requestedN": 85,
+          "achievable": true,
+          "selectedN": 85,
+          "realizedCoverage": 0.8018867924528302,
+          "risk": 0.08235294117647059,
+          "acceptedAccuracy": 0.9176470588235294
+        },
+        "at90": {
+          "requestedCoverage": 0.9,
+          "requestedN": 96,
+          "achievable": true,
+          "selectedN": 96,
+          "realizedCoverage": 0.9056603773584906,
+          "risk": 0.09375,
+          "acceptedAccuracy": 0.90625
+        }
+      }
+    },
+    "candidate": {
+      "all_classes_confidence_only": {
+        "populationN": 158,
+        "eligibleN": 158,
+        "maximumCoverage": 1.0,
+        "ranking": "descending max calibrated class probability; exact ties stable membership order",
+        "coverageDenominator": "entire named population; ceil(target*n); policy exclusions never overridden",
+        "aurcConvention": "right-rectangle sum of risk at each k; conditionalAURC divides by eligible_n; populationPartialArea divides by population_n; no extrapolation to unattainable coverage",
+        "conditionalAURC": 0.013114929745102928,
+        "populationPartialArea": 0.013114929745102928,
+        "curve": [
+          {
+            "requestedCoverage": 0.1,
+            "requestedN": 16,
+            "achievable": true,
+            "selectedN": 16,
+            "realizedCoverage": 0.10126582278481013,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.2,
+            "requestedN": 32,
+            "achievable": true,
+            "selectedN": 32,
+            "realizedCoverage": 0.20253164556962025,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.3,
+            "requestedN": 48,
+            "achievable": true,
+            "selectedN": 48,
+            "realizedCoverage": 0.3037974683544304,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.4,
+            "requestedN": 64,
+            "achievable": true,
+            "selectedN": 64,
+            "realizedCoverage": 0.4050632911392405,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.5,
+            "requestedN": 79,
+            "achievable": true,
+            "selectedN": 79,
+            "realizedCoverage": 0.5,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.6,
+            "requestedN": 95,
+            "achievable": true,
+            "selectedN": 95,
+            "realizedCoverage": 0.6012658227848101,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.7,
+            "requestedN": 111,
+            "achievable": true,
+            "selectedN": 111,
+            "realizedCoverage": 0.7025316455696202,
+            "risk": 0.009009009009009009,
+            "acceptedAccuracy": 0.990990990990991
+          },
+          {
+            "requestedCoverage": 0.8,
+            "requestedN": 127,
+            "achievable": true,
+            "selectedN": 127,
+            "realizedCoverage": 0.8037974683544303,
+            "risk": 0.023622047244094488,
+            "acceptedAccuracy": 0.9763779527559056
+          },
+          {
+            "requestedCoverage": 0.9,
+            "requestedN": 143,
+            "achievable": true,
+            "selectedN": 143,
+            "realizedCoverage": 0.9050632911392406,
+            "risk": 0.06293706293706294,
+            "acceptedAccuracy": 0.9370629370629371
+          },
+          {
+            "requestedCoverage": 1.0,
+            "requestedN": 158,
+            "achievable": true,
+            "selectedN": 158,
+            "realizedCoverage": 1.0,
+            "risk": 0.0759493670886076,
+            "acceptedAccuracy": 0.9240506329113924
+          }
+        ],
+        "at80": {
+          "requestedCoverage": 0.8,
+          "requestedN": 127,
+          "achievable": true,
+          "selectedN": 127,
+          "realizedCoverage": 0.8037974683544303,
+          "risk": 0.023622047244094488,
+          "acceptedAccuracy": 0.9763779527559056
+        },
+        "at90": {
+          "requestedCoverage": 0.9,
+          "requestedN": 143,
+          "achievable": true,
+          "selectedN": 143,
+          "realizedCoverage": 0.9050632911392406,
+          "risk": 0.06293706293706294,
+          "acceptedAccuracy": 0.9370629370629371
+        }
+      },
+      "true_disease_only_confidence_only": {
+        "populationN": 106,
+        "eligibleN": 106,
+        "maximumCoverage": 1.0,
+        "ranking": "descending max calibrated class probability; exact ties stable membership order",
+        "coverageDenominator": "entire named population; ceil(target*n); policy exclusions never overridden",
+        "aurcConvention": "right-rectangle sum of risk at each k; conditionalAURC divides by eligible_n; populationPartialArea divides by population_n; no extrapolation to unattainable coverage",
+        "conditionalAURC": 0.027072921535140116,
+        "populationPartialArea": 0.027072921535140116,
+        "curve": [
+          {
+            "requestedCoverage": 0.1,
+            "requestedN": 11,
+            "achievable": true,
+            "selectedN": 11,
+            "realizedCoverage": 0.10377358490566038,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.2,
+            "requestedN": 22,
+            "achievable": true,
+            "selectedN": 22,
+            "realizedCoverage": 0.20754716981132076,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.3,
+            "requestedN": 32,
+            "achievable": true,
+            "selectedN": 32,
+            "realizedCoverage": 0.3018867924528302,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.4,
+            "requestedN": 43,
+            "achievable": true,
+            "selectedN": 43,
+            "realizedCoverage": 0.4056603773584906,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.5,
+            "requestedN": 53,
+            "achievable": true,
+            "selectedN": 53,
+            "realizedCoverage": 0.5,
+            "risk": 0.018867924528301886,
+            "acceptedAccuracy": 0.9811320754716981
+          },
+          {
+            "requestedCoverage": 0.6,
+            "requestedN": 64,
+            "achievable": true,
+            "selectedN": 64,
+            "realizedCoverage": 0.6037735849056604,
+            "risk": 0.015625,
+            "acceptedAccuracy": 0.984375
+          },
+          {
+            "requestedCoverage": 0.7,
+            "requestedN": 75,
+            "achievable": true,
+            "selectedN": 75,
+            "realizedCoverage": 0.7075471698113207,
+            "risk": 0.02666666666666667,
+            "acceptedAccuracy": 0.9733333333333334
+          },
+          {
+            "requestedCoverage": 0.8,
+            "requestedN": 85,
+            "achievable": true,
+            "selectedN": 85,
+            "realizedCoverage": 0.8018867924528302,
+            "risk": 0.08235294117647059,
+            "acceptedAccuracy": 0.9176470588235294
+          },
+          {
+            "requestedCoverage": 0.9,
+            "requestedN": 96,
+            "achievable": true,
+            "selectedN": 96,
+            "realizedCoverage": 0.9056603773584906,
+            "risk": 0.09375,
+            "acceptedAccuracy": 0.90625
+          },
+          {
+            "requestedCoverage": 1.0,
+            "requestedN": 106,
+            "achievable": true,
+            "selectedN": 106,
+            "realizedCoverage": 1.0,
+            "risk": 0.10377358490566038,
+            "acceptedAccuracy": 0.8962264150943396
+          }
+        ],
+        "at80": {
+          "requestedCoverage": 0.8,
+          "requestedN": 85,
+          "achievable": true,
+          "selectedN": 85,
+          "realizedCoverage": 0.8018867924528302,
+          "risk": 0.08235294117647059,
+          "acceptedAccuracy": 0.9176470588235294
+        },
+        "at90": {
+          "requestedCoverage": 0.9,
+          "requestedN": 96,
+          "achievable": true,
+          "selectedN": 96,
+          "realizedCoverage": 0.9056603773584906,
+          "risk": 0.09375,
+          "acceptedAccuracy": 0.90625
+        }
+      },
+      "all_classes_full_policy": {
+        "populationN": 158,
+        "eligibleN": 118,
+        "maximumCoverage": 0.7468354430379747,
+        "ranking": "descending max calibrated class probability; exact ties stable membership order",
+        "coverageDenominator": "entire named population; ceil(target*n); policy exclusions never overridden",
+        "aurcConvention": "right-rectangle sum of risk at each k; conditionalAURC divides by eligible_n; populationPartialArea divides by population_n; no extrapolation to unattainable coverage",
+        "conditionalAURC": 0.0142531188382502,
+        "populationPartialArea": 0.010644734322237491,
+        "curve": [
+          {
+            "requestedCoverage": 0.1,
+            "requestedN": 16,
+            "achievable": true,
+            "selectedN": 16,
+            "realizedCoverage": 0.10126582278481013,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.2,
+            "requestedN": 32,
+            "achievable": true,
+            "selectedN": 32,
+            "realizedCoverage": 0.20253164556962025,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.3,
+            "requestedN": 48,
+            "achievable": true,
+            "selectedN": 48,
+            "realizedCoverage": 0.3037974683544304,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.4,
+            "requestedN": 64,
+            "achievable": true,
+            "selectedN": 64,
+            "realizedCoverage": 0.4050632911392405,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.5,
+            "requestedN": 79,
+            "achievable": true,
+            "selectedN": 79,
+            "realizedCoverage": 0.5,
+            "risk": 0.012658227848101266,
+            "acceptedAccuracy": 0.9873417721518988
+          },
+          {
+            "requestedCoverage": 0.6,
+            "requestedN": 95,
+            "achievable": true,
+            "selectedN": 95,
+            "realizedCoverage": 0.6012658227848101,
+            "risk": 0.021052631578947368,
+            "acceptedAccuracy": 0.9789473684210527
+          },
+          {
+            "requestedCoverage": 0.7,
+            "requestedN": 111,
+            "achievable": true,
+            "selectedN": 111,
+            "realizedCoverage": 0.7025316455696202,
+            "risk": 0.07207207207207207,
+            "acceptedAccuracy": 0.9279279279279279
+          },
+          {
+            "requestedCoverage": 0.8,
+            "requestedN": 127,
+            "achievable": false,
+            "selectedN": null,
+            "realizedCoverage": null,
+            "risk": null,
+            "acceptedAccuracy": null
+          },
+          {
+            "requestedCoverage": 0.9,
+            "requestedN": 143,
+            "achievable": false,
+            "selectedN": null,
+            "realizedCoverage": null,
+            "risk": null,
+            "acceptedAccuracy": null
+          },
+          {
+            "requestedCoverage": 1.0,
+            "requestedN": 158,
+            "achievable": false,
+            "selectedN": null,
+            "realizedCoverage": null,
+            "risk": null,
+            "acceptedAccuracy": null
+          }
+        ],
+        "at80": {
+          "requestedCoverage": 0.8,
+          "requestedN": 127,
+          "achievable": false,
+          "selectedN": null,
+          "realizedCoverage": null,
+          "risk": null,
+          "acceptedAccuracy": null
+        },
+        "at90": {
+          "requestedCoverage": 0.9,
+          "requestedN": 143,
+          "achievable": false,
+          "selectedN": null,
+          "realizedCoverage": null,
+          "risk": null,
+          "acceptedAccuracy": null
+        }
+      },
+      "true_disease_only_full_policy": {
+        "populationN": 106,
+        "eligibleN": 97,
+        "maximumCoverage": 0.9150943396226415,
+        "ranking": "descending max calibrated class probability; exact ties stable membership order",
+        "coverageDenominator": "entire named population; ceil(target*n); policy exclusions never overridden",
+        "aurcConvention": "right-rectangle sum of risk at each k; conditionalAURC divides by eligible_n; populationPartialArea divides by population_n; no extrapolation to unattainable coverage",
+        "conditionalAURC": 0.020555738023472016,
+        "populationPartialArea": 0.018810439512045148,
+        "curve": [
+          {
+            "requestedCoverage": 0.1,
+            "requestedN": 11,
+            "achievable": true,
+            "selectedN": 11,
+            "realizedCoverage": 0.10377358490566038,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.2,
+            "requestedN": 22,
+            "achievable": true,
+            "selectedN": 22,
+            "realizedCoverage": 0.20754716981132076,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.3,
+            "requestedN": 32,
+            "achievable": true,
+            "selectedN": 32,
+            "realizedCoverage": 0.3018867924528302,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.4,
+            "requestedN": 43,
+            "achievable": true,
+            "selectedN": 43,
+            "realizedCoverage": 0.4056603773584906,
+            "risk": 0.0,
+            "acceptedAccuracy": 1.0
+          },
+          {
+            "requestedCoverage": 0.5,
+            "requestedN": 53,
+            "achievable": true,
+            "selectedN": 53,
+            "realizedCoverage": 0.5,
+            "risk": 0.018867924528301886,
+            "acceptedAccuracy": 0.9811320754716981
+          },
+          {
+            "requestedCoverage": 0.6,
+            "requestedN": 64,
+            "achievable": true,
+            "selectedN": 64,
+            "realizedCoverage": 0.6037735849056604,
+            "risk": 0.015625,
+            "acceptedAccuracy": 0.984375
+          },
+          {
+            "requestedCoverage": 0.7,
+            "requestedN": 75,
+            "achievable": true,
+            "selectedN": 75,
+            "realizedCoverage": 0.7075471698113207,
+            "risk": 0.02666666666666667,
+            "acceptedAccuracy": 0.9733333333333334
+          },
+          {
+            "requestedCoverage": 0.8,
+            "requestedN": 85,
+            "achievable": true,
+            "selectedN": 85,
+            "realizedCoverage": 0.8018867924528302,
+            "risk": 0.08235294117647059,
+            "acceptedAccuracy": 0.9176470588235294
+          },
+          {
+            "requestedCoverage": 0.9,
+            "requestedN": 96,
+            "achievable": true,
+            "selectedN": 96,
+            "realizedCoverage": 0.9056603773584906,
+            "risk": 0.08333333333333333,
+            "acceptedAccuracy": 0.9166666666666666
+          },
+          {
+            "requestedCoverage": 1.0,
+            "requestedN": 106,
+            "achievable": false,
+            "selectedN": null,
+            "realizedCoverage": null,
+            "risk": null,
+            "acceptedAccuracy": null
+          }
+        ],
+        "at80": {
+          "requestedCoverage": 0.8,
+          "requestedN": 85,
+          "achievable": true,
+          "selectedN": 85,
+          "realizedCoverage": 0.8018867924528302,
+          "risk": 0.08235294117647059,
+          "acceptedAccuracy": 0.9176470588235294
+        },
+        "at90": {
+          "requestedCoverage": 0.9,
+          "requestedN": 96,
+          "achievable": true,
+          "selectedN": 96,
+          "realizedCoverage": 0.9056603773584906,
+          "risk": 0.08333333333333333,
+          "acceptedAccuracy": 0.9166666666666666
+        }
+      }
+    }
+  },
+  "baselineReproducedWithin": 0.0001
+}

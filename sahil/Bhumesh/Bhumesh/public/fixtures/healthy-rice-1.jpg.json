@@ -1,0 +1,17 @@
+{
+  "file": "healthy-rice-1.jpg",
+  "trueClassCode": 0,
+  "predictedClassCode": 0,
+  "note": "Healthy rice leaf \u2014 held-out test image, rice dataset \u2014 most confident correct example",
+  "confidence": 0.9998766183853149,
+  "belowAcceptFloor": false,
+  "selection": "Curated from held-out test examples for demonstration only; not a performance sample",
+  "sourcePath": "ml/data/rice/0/0124.jpg",
+  "sourceSha256": "527ab4a72098b0217cd4a80a0b7c9647bdc69d57880bca5bc5f54fd723a1e5a1",
+  "url": "https://huggingface.co/datasets/Project-AgML/rice_leaf_bacterial_fungal",
+  "title": "Project-AgML/rice_leaf_bacterial_fungal",
+  "author": null,
+  "license": "CC-BY-4.0",
+  "attributionNote": "Individual photographer not supplied by dataset manifest",
+  "transformation": "RGB conversion and JPEG re-encoding quality 88; browser display/inference centre-crops and resizes"
+}

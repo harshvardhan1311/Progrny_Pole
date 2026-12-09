@@ -1,0 +1,2232 @@
+{
+  "passed": 10,
+  "failed": 9,
+  "results": [
+    {
+      "name": "75 responsive/language/tab samples: no overflow; desktop side rail, phone bottom nav",
+      "passed": true
+    },
+    {
+      "name": "All three languages persist after reload; selected field also persists",
+      "passed": false,
+      "error": "Bhumesh\n\nPrototype — no hardware connected\n\nLanguage\nEnglish\nRekha Devi\nPlot A · Wheat · 0.02 ha\nChoose field\nField data: simulated\nGateway connected\nUpdated just now",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\sharm\\Downloads\\Bhumesh\\tests\\farmer_independent_browser_test.py\", line 62, in check\n    fn()\n    ~~^^\n  File \"C:\\Users\\sharm\\Downloads\\Bhumesh\\tests\\farmer_independent_browser_test.py\", line 184, in localization_persistence\n    assert \"Ghulam Nabi\" in page.locator(\"header\").inner_text(), page.locator(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Bhumesh\n\nPrototype — no hardware connected\n\nLanguage\nEnglish\nRekha Devi\nPlot A · Wheat · 0.02 ha\nChoose field\nField data: simulated\nGateway connected\nUpdated just now\n"
+    },
+    {
+      "name": "Keyboard Enter/Tab trap/Escape/focus restoration and visible focus",
+      "passed": false,
+      "error": "",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\sharm\\Downloads\\Bhumesh\\tests\\farmer_independent_browser_test.py\", line 62, in check\n    fn()\n    ~~^^\n  File \"C:\\Users\\sharm\\Downloads\\Bhumesh\\tests\\farmer_independent_browser_test.py\", line 209, in keyboard\n    assert opener.evaluate(\"e=>getComputedStyle(e).outlineWidth\") == \"2px\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "name": "Guard both/strobe-only/siren start, reload and immediate STOP with closed history",
+      "passed": true
+    },
+    {
+      "name": "Gateway expiry closes event; explicit auto intent, disarm and labelled detect-sim",
+      "passed": true
+    },
+    {
+      "name": "Failed Guard POST never fabricates an active output or server event",
+      "passed": true
+    },
+    {
+      "name": "Guard in-flight field switch rejects obsolete node response",
+      "passed": false,
+      "error": "Node 1 response displayed as active on selected Node 2",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\sharm\\Downloads\\Bhumesh\\tests\\farmer_independent_browser_test.py\", line 62, in check\n    fn()\n    ~~^^\n  File \"C:\\Users\\sharm\\Downloads\\Bhumesh\\tests\\farmer_independent_browser_test.py\", line 354, in field_race\n    assert \"Active outputs:\" not in page.locator(\"main\").inner_text(), (\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Node 1 response displayed as active on selected Node 2\n"
+    },
+    {
+      "name": "Unknown Guard state preserves STOP and blocks new starts",
+      "passed": false,
+      "error": "STOP absent when GET state fails",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\sharm\\Downloads\\Bhumesh\\tests\\farmer_independent_browser_test.py\", line 62, in check\n    fn()\n    ~~^^\n  File \"C:\\Users\\sharm\\Downloads\\Bhumesh\\tests\\farmer_independent_browser_test.py\", line 382, in guard_unavailable\n    assert page.get_by_role(\n           ~~~~~~~~~~~~~~~~~\n        \"button\", name=\"Stop outputs\", exact=True\n        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    ).is_visible(), \"STOP absent when GET state fails\"\n    ~~~~~~~~~~~~^^\nAssertionError: STOP absent when GET state fails\n"
+    },
+    {
+      "name": "Repeated Guard starts plus STOP leave no pending historical event",
+      "passed": false,
+      "error": "Superseded event stays pending after STOP",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\sharm\\Downloads\\Bhumesh\\tests\\farmer_independent_browser_test.py\", line 62, in check\n    fn()\n    ~~^^\n  File \"C:\\Users\\sharm\\Downloads\\Bhumesh\\tests\\farmer_independent_browser_test.py\", line 413, in overlapping_events\n    assert not any(\n           ^^^^^^^^\n        event[\"outcome\"] == \"pending\" for event in response[\"events\"]\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ), \"Superseded event stays pending after STOP\"\n    ^\nAssertionError: Superseded event stays pending after STOP\n"
+    },
+    {
+      "name": "One-minute water command cannot credit full 240-minute recommended quantity",
+      "passed": false,
+      "error": "{'ok': True, 'command': {'nodeId': 3, 'siren': False, 'valve': 'open', 'water': False, 'updatedAt': 1795520463227, 'valveUntil': 1795520523227}, 'appliedLitres': 6000}",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\sharm\\Downloads\\Bhumesh\\tests\\farmer_independent_browser_test.py\", line 62, in check\n    fn()\n    ~~^^\n  File \"C:\\Users\\sharm\\Downloads\\Bhumesh\\tests\\farmer_independent_browser_test.py\", line 443, in water_duration\n    assert response[\"appliedLitres\"] <= decision[\"flowLpm\"], response\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'ok': True, 'command': {'nodeId': 3, 'siren': False, 'valve': 'open', 'water': False, 'updatedAt': 1795520463227, 'valveUntil': 1795520523227}, 'appliedLitres': 6000}\n"
+    },
+    {
+      "name": "Water confirmation/start/STOP works without crediting scheduled litres as applied",
+      "passed": false,
+      "error": "Full scheduled event prematurely labelled estimated applied",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\sharm\\Downloads\\Bhumesh\\tests\\farmer_independent_browser_test.py\", line 62, in check\n    fn()\n    ~~^^\n  File \"C:\\Users\\sharm\\Downloads\\Bhumesh\\tests\\farmer_independent_browser_test.py\", line 480, in water_ui\n    assert \"Estimated applied\" not in evidence[\"water_ui\"][\"running_body\"], (\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Full scheduled event prematurely labelled estimated applied\n"
+    },
+    {
+      "name": "Crop wheat restriction; real paddy diagnosis with saved 320x320 JPEG and reload",
+      "passed": true
+    },
+    {
+      "name": "Farmer crop persistence error/retry retains diagnosis and stable ID",
+      "passed": true
+    },
+    {
+      "name": "Rendered crop stage/date labels interpolate in all three languages",
+      "passed": false,
+      "error": "{'en': 'Crop\\nField data: simulated\\nCrop stage\\n\\nPaddy · Pusa Basmati 1121\\n\\nCurrent stage: {stage}\\nLate season\\nSown {date}\\n8 Jul\\nArea\\n0.05 ha\\nCheck a leaf\\n\\nFill the frame with one leaf in even light. Inference runs on this device.\\n\\nOn-device model\\nOpen camera\\nChoose a photo\\nRetake\\nAccepted\\nConfidence 99.8%\\nOut-of-distribution score 0.10\\n248 ms\\n\\nPaddy leaf blast\\n\\nPaddy-only model, in-distribution test accuracy. This is not field accuracy and not a laboratory diagnosis.\\n\\nThumbnail and diagnosis saved to the field record.\\n\\nInference runs in the browser. A 320 px thumbnail is sent to the gateway and saved for expert review; the original image is not uploaded.\\n\\nLatest saved result\\nResult\\nPaddy leaf blast\\nConfidence\\n99.8%\\nRecorded\\njust now\\nSpray conditions\\n\\nSource: hourly demo weather profile with wind, rain and temperature rules.\\n\\n00:00–12:00\\nBest window\\n\\nWind 5 km/h · 10 °C · rain 0.0 mm\\n\\n16:00–23:00\\nBest window\\n\\nWind 14 km/h · 10 °C · rain 0.0 mm\\n\\nSuitable weather is not a reason to spray. This prototype gives no pesticide choice or dose.\\n\\nFertiliser plan\\n\\nTarget 45 q/ha · 0.05 ha\\n\\nNitrogen\\n9.4 kg188.1 kg/ha\\nPhosphate\\n5.1 kg101.4 kg/ha\\nPotash\\n3.0 kg60.0 kg/ha\\nUrea\\n16.1 kg\\nDAP\\n11.0 kg\\nMOP\\n5.0 kg\\nSplit plan\\nBasal (sowing)\\n8.1 kg\\nFirst irrigation (CRI)\\n4.0 kg\\nSecond irrigation\\n4.0 kg\\n\\nIndicative STCR coefficients for the Jammu sub-tropics. Confirm with a soil-test laboratory; this is not a dose instruction.\\n\\nDisease guide\\n\\nPaddy classes the model was trained on. Labels only — no treatment dose is given.\\n\\nHealthy\\nPaddy leaf blast\\nPaddy bacterial blight\\nNot a leaf\\nPaddy brown spot\\nOpen the expert desk', 'hi': 'फसल\\nखेत का डेटा: सिम्युलेटेड\\nफसल अवस्था\\n\\nधान · Pusa Basmati 1121\\n\\nमौजूदा अवस्था: {stage}\\nदेर की अवधि\\n{date} को बोया\\n8 जुल॰\\nक्षेत्र\\n0.05 हेक्टेयर\\nपत्ती जाँचें\\n\\nएक पत्ती को एक-सी रोशनी में फ्रेम में भरें। मॉडल इसी डिवाइस पर चलता है।\\n\\nडिवाइस पर चलने वाला मॉडल\\nकैमरा खोलें\\nतस्वीर चुनें\\nफिर से लें\\nस्वीकृत\\nविश्वास 99.8%\\nवितरण से बाहर स्कोर 0.10\\n248 ms\\n\\nधान का झुलसा\\n\\nकेवल धान का मॉडल, प्रशिक्षण-वितरण के भीतर परीक्षण शुद्धता। यह खेत की शुद्धता नहीं और प्रयोगशाला निदान नहीं है।\\n\\nथंबनेल और निदान खेत रिकॉर्ड में सहेजे गए।\\n\\nअनुमान ब्राउज़र में चलता है। 320 पिक्सेल का थंबनेल गेटवे को भेजा और विशेषज्ञ जाँच के लिए सहेजा जाता है; मूल तस्वीर अपलोड नहीं होती।\\n\\nपिछला सहेजा परिणाम\\nपरिणाम\\nधान का झुलसा\\nविश्वास\\n99.8%\\nदर्ज\\nअभी\\nछिड़काव की स्थिति\\n\\nस्रोत: घंटेवार डेमो मौसम प्रोफ़ाइल, हवा-बारिश-तापमान नियम।\\n\\n00:00–12:00\\nसबसे अच्छा समय\\n\\nहवा 5 किमी/घंटा · 10 °C · बारिश 0.0 मिमी\\n\\n16:00–23:00\\nसबसे अच्छा समय\\n\\nहवा 14 किमी/घंटा · 10 °C · बारिश 0.0 मिमी\\n\\nअनुकूल मौसम छिड़काव का कारण नहीं है। यह प्रोटोटाइप कीटनाशक या मात्रा नहीं बताता।\\n\\nखाद योजना\\n\\nलक्ष्य 45 क्विंटल/हेक्टेयर · 0.05 हेक्टेयर\\n\\nनाइट्रोजन\\n9.4 kg188.1 kg/ha\\nफ़ॉस्फेट\\n5.1 kg101.4 kg/ha\\nपोटाश\\n3.0 kg60.0 kg/ha\\nयूरिया\\n16.1 kg\\nDAP\\n11.0 kg\\nMOP\\n5.0 kg\\nचरणों में बँटवारा\\nबुवाई के समय (आधार)\\n8.1 kg\\nपहली सिंचाई (CRI)\\n4.0 kg\\nदूसरी सिंचाई\\n4.0 kg\\n\\nजम्मू उपोष्ण क्षेत्र के लिए सांकेतिक STCR गुणांक। मिट्टी परीक्षण प्रयोगशाला की पर्ची से पुष्टि करें; यह मात्रा का निर्देश नहीं है।\\n\\nरोग सूची\\n\\nजिन धान वर्गों पर मॉडल प्रशिक्षित है। केवल नाम — कोई उपचार मात्रा नहीं दी जाती।\\n\\nस्वस्थ\\nधान का झुलसा\\nधान का जीवाणु झुलसा\\nपत्ती नहीं है\\nधान का भूरा धब्बा\\nविशेषज्ञ डेस्क खोलें', 'doi': 'फसल\\nखेत दा डेटा: सिम्युलेटेड\\nफसल अवस्था\\n\\nधान · Pusa Basmati 1121\\n\\nमौजूदा अवस्था: {stage}\\nदेर दी अवधि\\n{date} नूं बोया\\n8 जुलाई\\nक्षेत्र\\n0.05 हेक्टेयर\\nपत्ता चेक करो\\n\\nइक पत्ता इक-सी रोशनी च फ्रेम च भरो। मॉडल इसी डिवाइस पर चलदा ऐ।\\n\\nडिवाइस पर चलने आला मॉडल\\nकैमरा खोलो\\nतस्वीर चुनो\\nफेर लो\\nस्वीकृत\\nविश्वास 99.8%\\nवितरण थमां बाहर स्कोर 0.10\\n248 ms\\n\\nधान दा झुलसा\\n\\nसिर्फ धान दा मॉडल, प्रशिक्षण-वितरण दे अंदर परीक्षण शुद्धता। एह खेत दी शुद्धता नईं ते प्रयोगशाला निदान नईं।\\n\\nथंबनेल ते निदान खेत रिकॉर्ड च सहेजे गए।\\n\\nअनुमान ब्राउज़र च चलदा ऐ। 320 पिक्सेल दा थंबनेल गेटवे नूं भेज्या ते विशेषज्ञ जाँच ले सहेज्या जंदा ऐ; मूल तस्वीर अपलोड नईं होंदी।\\n\\nपिछला सहेज्या नतीजा\\nनतीजा\\nधान दा झुलसा\\nविश्वास\\n99.8%\\nदर्ज\\nहुणे\\nछिड़काव दी हालत\\n\\nस्रोत: घंटेवार डेमो मौसम प्रोफ़ाइल, हवा-बारिश-तापमान नियम।\\n\\n00:00–12:00\\nसबसे बड़ा समां\\n\\nहवा 5 किमी/घंटा · 10 °C · बारिश 0.0 मिमी\\n\\n16:00–23:00\\nसबसे बड़ा समां\\n\\nहवा 14 किमी/घंटा · 10 °C · बारिश 0.0 मिमी\\n\\nअनुकूल मौसम छिड़काव दा कारण नईं ऐ। एह प्रोटोटाइप कीटनाशक जां मात्रा नईं दस्सदा।\\n\\nखाद योजना\\n\\nलक्ष्य 45 क्विंटल/हेक्टेयर · 0.05 हेक्टेयर\\n\\nनाइट्रोजन\\n9.4 kg188.1 kg/ha\\nफ़ॉस्फेट\\n5.1 kg101.4 kg/ha\\nपोटाश\\n3.0 kg60.0 kg/ha\\nयूरिया\\n16.1 kg\\nDAP\\n11.0 kg\\nMOP\\n5.0 kg\\nचरणें च बंटवारा\\nबीजाई दे समें (आधार)\\n8.1 kg\\nपैहली सिंचाई (CRI)\\n4.0 kg\\nदूई सिंचाई\\n4.0 kg\\n\\nजम्मू उपोष्ण क्षेत्र ले सांकेतिक STCR गुणांक। मिट्टी परीक्षण प्रयोगशाला दी पर्ची थमां पुष्टि करो; एह मात्रा दा निर्देश नईं ऐ।\\n\\nरोग सूची\\n\\nजिन्नें धान वर्गें पर मॉडल प्रशिक्षित ऐ। सिर्फ नां — कोई उपचार मात्रा नईं दित्ती जंदी।\\n\\nतंदरुस्त\\nधान दा झुलसा\\nधान दा जीवाणु झुलसा\\nपत्ता नईं ऐ\\nधान दा भूरा धब्बा\\nविशेषज्ञ डेस्क खोलो'}",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\sharm\\Downloads\\Bhumesh\\tests\\farmer_independent_browser_test.py\", line 62, in check\n    fn()\n    ~~^^\n  File \"C:\\Users\\sharm\\Downloads\\Bhumesh\\tests\\farmer_independent_browser_test.py\", line 585, in complete_crop_strings\n    assert not any(\n           ^^^^^^^^\n        re.search(r\"\\{\\w+\\}\", text) for text in observations.values()\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ), observations\n    ^\nAssertionError: {'en': 'Crop\\nField data: simulated\\nCrop stage\\n\\nPaddy · Pusa Basmati 1121\\n\\nCurrent stage: {stage}\\nLate season\\nSown {date}\\n8 Jul\\nArea\\n0.05 ha\\nCheck a leaf\\n\\nFill the frame with one leaf in even light. Inference runs on this device.\\n\\nOn-device model\\nOpen camera\\nChoose a photo\\nRetake\\nAccepted\\nConfidence 99.8%\\nOut-of-distribution score 0.10\\n248 ms\\n\\nPaddy leaf blast\\n\\nPaddy-only model, in-distribution test accuracy. This is not field accuracy and not a laboratory diagnosis.\\n\\nThumbnail and diagnosis saved to the field record.\\n\\nInference runs in the browser. A 320 px thumbnail is sent to the gateway and saved for expert review; the original image is not uploaded.\\n\\nLatest saved result\\nResult\\nPaddy leaf blast\\nConfidence\\n99.8%\\nRecorded\\njust now\\nSpray conditions\\n\\nSource: hourly demo weather profile with wind, rain and temperature rules.\\n\\n00:00–12:00\\nBest window\\n\\nWind 5 km/h · 10 °C · rain 0.0 mm\\n\\n16:00–23:00\\nBest window\\n\\nWind 14 km/h · 10 °C · rain 0.0 mm\\n\\nSuitable weather is not a reason to spray. This prototype gives no pesticide choice or dose.\\n\\nFertiliser plan\\n\\nTarget 45 q/ha · 0.05 ha\\n\\nNitrogen\\n9.4 kg188.1 kg/ha\\nPhosphate\\n5.1 kg101.4 kg/ha\\nPotash\\n3.0 kg60.0 kg/ha\\nUrea\\n16.1 kg\\nDAP\\n11.0 kg\\nMOP\\n5.0 kg\\nSplit plan\\nBasal (sowing)\\n8.1 kg\\nFirst irrigation (CRI)\\n4.0 kg\\nSecond irrigation\\n4.0 kg\\n\\nIndicative STCR coefficients for the Jammu sub-tropics. Confirm with a soil-test laboratory; this is not a dose instruction.\\n\\nDisease guide\\n\\nPaddy classes the model was trained on. Labels only — no treatment dose is given.\\n\\nHealthy\\nPaddy leaf blast\\nPaddy bacterial blight\\nNot a leaf\\nPaddy brown spot\\nOpen the expert desk', 'hi': 'फसल\\nखेत का डेटा: सिम्युलेटेड\\nफसल अवस्था\\n\\nधान · Pusa Basmati 1121\\n\\nमौजूदा अवस्था: {stage}\\nदेर की अवधि\\n{date} को बोया\\n8 जुल॰\\nक्षेत्र\\n0.05 हेक्टेयर\\nपत्ती जाँचें\\n\\nएक पत्ती को एक-सी रोशनी में फ्रेम में भरें। मॉडल इसी डिवाइस पर चलता है।\\n\\nडिवाइस पर चलने वाला मॉडल\\nकैमरा खोलें\\nतस्वीर चुनें\\nफिर से लें\\nस्वीकृत\\nविश्वास 99.8%\\nवितरण से बाहर स्कोर 0.10\\n248 ms\\n\\nधान का झुलसा\\n\\nकेवल धान का मॉडल, प्रशिक्षण-वितरण के भीतर परीक्षण शुद्धता। यह खेत की शुद्धता नहीं और प्रयोगशाला निदान नहीं है।\\n\\nथंबनेल और निदान खेत रिकॉर्ड में सहेजे गए।\\n\\nअनुमान ब्राउज़र में चलता है। 320 पिक्सेल का थंबनेल गेटवे को भेजा और विशेषज्ञ जाँच के लिए सहेजा जाता है; मूल तस्वीर अपलोड नहीं होती।\\n\\nपिछला सहेजा परिणाम\\nपरिणाम\\nधान का झुलसा\\nविश्वास\\n99.8%\\nदर्ज\\nअभी\\nछिड़काव की स्थिति\\n\\nस्रोत: घंटेवार डेमो मौसम प्रोफ़ाइल, हवा-बारिश-तापमान नियम।\\n\\n00:00–12:00\\nसबसे अच्छा समय\\n\\nहवा 5 किमी/घंटा · 10 °C · बारिश 0.0 मिमी\\n\\n16:00–23:00\\nसबसे अच्छा समय\\n\\nहवा 14 किमी/घंटा · 10 °C · बारिश 0.0 मिमी\\n\\nअनुकूल मौसम छिड़काव का कारण नहीं है। यह प्रोटोटाइप कीटनाशक या मात्रा नहीं बताता।\\n\\nखाद योजना\\n\\nलक्ष्य 45 क्विंटल/हेक्टेयर · 0.05 हेक्टेयर\\n\\nनाइट्रोजन\\n9.4 kg188.1 kg/ha\\nफ़ॉस्फेट\\n5.1 kg101.4 kg/ha\\nपोटाश\\n3.0 kg60.0 kg/ha\\nयूरिया\\n16.1 kg\\nDAP\\n11.0 kg\\nMOP\\n5.0 kg\\nचरणों में बँटवारा\\nबुवाई के समय (आधार)\\n8.1 kg\\nपहली सिंचाई (CRI)\\n4.0 kg\\nदूसरी सिंचाई\\n4.0 kg\\n\\nजम्मू उपोष्ण क्षेत्र के लिए सांकेतिक STCR गुणांक। मिट्टी परीक्षण प्रयोगशाला की पर्ची से पुष्टि करें; यह मात्रा का निर्देश नहीं है।\\n\\nरोग सूची\\n\\nजिन धान वर्गों पर मॉडल प्रशिक्षित है। केवल नाम — कोई उपचार मात्रा नहीं दी जाती।\\n\\nस्वस्थ\\nधान का झुलसा\\nधान का जीवाणु झुलसा\\nपत्ती नहीं है\\nधान का भूरा धब्बा\\nविशेषज्ञ डेस्क खोलें', 'doi': 'फसल\\nखेत दा डेटा: सिम्युलेटेड\\nफसल अवस्था\\n\\nधान · Pusa Basmati 1121\\n\\nमौजूदा अवस्था: {stage}\\nदेर दी अवधि\\n{date} नूं बोया\\n8 जुलाई\\nक्षेत्र\\n0.05 हेक्टेयर\\nपत्ता चेक करो\\n\\nइक पत्ता इक-सी रोशनी च फ्रेम च भरो। मॉडल इसी डिवाइस पर चलदा ऐ।\\n\\nडिवाइस पर चलने आला मॉडल\\nकैमरा खोलो\\nतस्वीर चुनो\\nफेर लो\\nस्वीकृत\\nविश्वास 99.8%\\nवितरण थमां बाहर स्कोर 0.10\\n248 ms\\n\\nधान दा झुलसा\\n\\nसिर्फ धान दा मॉडल, प्रशिक्षण-वितरण दे अंदर परीक्षण शुद्धता। एह खेत दी शुद्धता नईं ते प्रयोगशाला निदान नईं।\\n\\nथंबनेल ते निदान खेत रिकॉर्ड च सहेजे गए।\\n\\nअनुमान ब्राउज़र च चलदा ऐ। 320 पिक्सेल दा थंबनेल गेटवे नूं भेज्या ते विशेषज्ञ जाँच ले सहेज्या जंदा ऐ; मूल तस्वीर अपलोड नईं होंदी।\\n\\nपिछला सहेज्या नतीजा\\nनतीजा\\nधान दा झुलसा\\nविश्वास\\n99.8%\\nदर्ज\\nहुणे\\nछिड़काव दी हालत\\n\\nस्रोत: घंटेवार डेमो मौसम प्रोफ़ाइल, हवा-बारिश-तापमान नियम।\\n\\n00:00–12:00\\nसबसे बड़ा समां\\n\\nहवा 5 किमी/घंटा · 10 °C · बारिश 0.0 मिमी\\n\\n16:00–23:00\\nसबसे बड़ा समां\\n\\nहवा 14 किमी/घंटा · 10 °C · बारिश 0.0 मिमी\\n\\nअनुकूल मौसम छिड़काव दा कारण नईं ऐ। एह प्रोटोटाइप कीटनाशक जां मात्रा नईं दस्सदा।\\n\\nखाद योजना\\n\\nलक्ष्य 45 क्विंटल/हेक्टेयर · 0.05 हेक्टेयर\\n\\nनाइट्रोजन\\n9.4 kg188.1 kg/ha\\nफ़ॉस्फेट\\n5.1 kg101.4 kg/ha\\nपोटाश\\n3.0 kg60.0 kg/ha\\nयूरिया\\n16.1 kg\\nDAP\\n11.0 kg\\nMOP\\n5.0 kg\\nचरणें च बंटवारा\\nबीजाई दे समें (आधार)\\n8.1 kg\\nपैहली सिंचाई (CRI)\\n4.0 kg\\nदूई सिंचाई\\n4.0 kg\\n\\nजम्मू उपोष्ण क्षेत्र ले सांकेतिक STCR गुणांक। मिट्टी परीक्षण प्रयोगशाला दी पर्ची थमां पुष्टि करो; एह मात्रा दा निर्देश नईं ऐ।\\n\\nरोग सूची\\n\\nजिन्नें धान वर्गें पर मॉडल प्रशिक्षित ऐ। सिर्फ नां — कोई उपचार मात्रा नईं दित्ती जंदी।\\n\\nतंदरुस्त\\nधान दा झुलसा\\nधान दा जीवाणु झुलसा\\nपत्ता नईं ऐ\\nधान दा भूरा धब्बा\\nविशेषज्ञ डेस्क खोलो'}\n"
+    },
+    {
+      "name": "Paddy fertiliser plan does not display wheat-only CRI timing",
+      "passed": false,
+      "error": "Paddy field receives wheat crown-root-initiation stage",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\sharm\\Downloads\\Bhumesh\\tests\\farmer_independent_browser_test.py\", line 62, in check\n    fn()\n    ~~^^\n  File \"C:\\Users\\sharm\\Downloads\\Bhumesh\\tests\\farmer_independent_browser_test.py\", line 598, in paddy_fertiliser\n    assert \"First irrigation (CRI)\" not in text, (\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Paddy field receives wheat crown-root-initiation stage\n"
+    },
+    {
+      "name": "Long paddy field identity fits five viewports and three languages",
+      "passed": true
+    },
+    {
+      "name": "Capture Python/Node clock brackets to diagnose strict deadline assertion",
+      "passed": true
+    },
+    {
+      "name": "Scheme HTTP shapes/gates; market unavailable, dates, historical yield, carbon missing",
+      "passed": true
+    },
+    {
+      "name": "Farmer browser runtime has no errors",
+      "passed": true
+    }
+  ],
+  "evidence": {
+    "layouts": [
+      {
+        "width": 360,
+        "scroll": 360,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "en",
+        "tab": 0
+      },
+      {
+        "width": 360,
+        "scroll": 360,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "en",
+        "tab": 1
+      },
+      {
+        "width": 360,
+        "scroll": 360,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "en",
+        "tab": 2
+      },
+      {
+        "width": 360,
+        "scroll": 360,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "en",
+        "tab": 3
+      },
+      {
+        "width": 360,
+        "scroll": 360,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "en",
+        "tab": 4
+      },
+      {
+        "width": 390,
+        "scroll": 390,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "en",
+        "tab": 0
+      },
+      {
+        "width": 390,
+        "scroll": 390,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "en",
+        "tab": 1
+      },
+      {
+        "width": 390,
+        "scroll": 390,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "en",
+        "tab": 2
+      },
+      {
+        "width": 390,
+        "scroll": 390,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "en",
+        "tab": 3
+      },
+      {
+        "width": 390,
+        "scroll": 390,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "en",
+        "tab": 4
+      },
+      {
+        "width": 768,
+        "scroll": 768,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "en",
+        "tab": 0
+      },
+      {
+        "width": 768,
+        "scroll": 768,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "en",
+        "tab": 1
+      },
+      {
+        "width": 768,
+        "scroll": 768,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "en",
+        "tab": 2
+      },
+      {
+        "width": 768,
+        "scroll": 768,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "en",
+        "tab": 3
+      },
+      {
+        "width": 768,
+        "scroll": 768,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "en",
+        "tab": 4
+      },
+      {
+        "width": 1280,
+        "scroll": 1280,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "en",
+        "tab": 0
+      },
+      {
+        "width": 1280,
+        "scroll": 1280,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "en",
+        "tab": 1
+      },
+      {
+        "width": 1280,
+        "scroll": 1280,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "en",
+        "tab": 2
+      },
+      {
+        "width": 1280,
+        "scroll": 1280,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "en",
+        "tab": 3
+      },
+      {
+        "width": 1280,
+        "scroll": 1280,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "en",
+        "tab": 4
+      },
+      {
+        "width": 1440,
+        "scroll": 1440,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "en",
+        "tab": 0
+      },
+      {
+        "width": 1440,
+        "scroll": 1440,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "en",
+        "tab": 1
+      },
+      {
+        "width": 1440,
+        "scroll": 1440,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "en",
+        "tab": 2
+      },
+      {
+        "width": 1440,
+        "scroll": 1440,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "en",
+        "tab": 3
+      },
+      {
+        "width": 1440,
+        "scroll": 1440,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "en",
+        "tab": 4
+      },
+      {
+        "width": 360,
+        "scroll": 360,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "hi",
+        "tab": 0
+      },
+      {
+        "width": 360,
+        "scroll": 360,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "hi",
+        "tab": 1
+      },
+      {
+        "width": 360,
+        "scroll": 360,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "hi",
+        "tab": 2
+      },
+      {
+        "width": 360,
+        "scroll": 360,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "hi",
+        "tab": 3
+      },
+      {
+        "width": 360,
+        "scroll": 360,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "hi",
+        "tab": 4
+      },
+      {
+        "width": 390,
+        "scroll": 390,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "hi",
+        "tab": 0
+      },
+      {
+        "width": 390,
+        "scroll": 390,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "hi",
+        "tab": 1
+      },
+      {
+        "width": 390,
+        "scroll": 390,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "hi",
+        "tab": 2
+      },
+      {
+        "width": 390,
+        "scroll": 390,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "hi",
+        "tab": 3
+      },
+      {
+        "width": 390,
+        "scroll": 390,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "hi",
+        "tab": 4
+      },
+      {
+        "width": 768,
+        "scroll": 768,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "hi",
+        "tab": 0
+      },
+      {
+        "width": 768,
+        "scroll": 768,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "hi",
+        "tab": 1
+      },
+      {
+        "width": 768,
+        "scroll": 768,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "hi",
+        "tab": 2
+      },
+      {
+        "width": 768,
+        "scroll": 768,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "hi",
+        "tab": 3
+      },
+      {
+        "width": 768,
+        "scroll": 768,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "hi",
+        "tab": 4
+      },
+      {
+        "width": 1280,
+        "scroll": 1280,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "hi",
+        "tab": 0
+      },
+      {
+        "width": 1280,
+        "scroll": 1280,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "hi",
+        "tab": 1
+      },
+      {
+        "width": 1280,
+        "scroll": 1280,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "hi",
+        "tab": 2
+      },
+      {
+        "width": 1280,
+        "scroll": 1280,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "hi",
+        "tab": 3
+      },
+      {
+        "width": 1280,
+        "scroll": 1280,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "hi",
+        "tab": 4
+      },
+      {
+        "width": 1440,
+        "scroll": 1440,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "hi",
+        "tab": 0
+      },
+      {
+        "width": 1440,
+        "scroll": 1440,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "hi",
+        "tab": 1
+      },
+      {
+        "width": 1440,
+        "scroll": 1440,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "hi",
+        "tab": 2
+      },
+      {
+        "width": 1440,
+        "scroll": 1440,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "hi",
+        "tab": 3
+      },
+      {
+        "width": 1440,
+        "scroll": 1440,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "hi",
+        "tab": 4
+      },
+      {
+        "width": 360,
+        "scroll": 360,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "doi",
+        "tab": 0
+      },
+      {
+        "width": 360,
+        "scroll": 360,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "doi",
+        "tab": 1
+      },
+      {
+        "width": 360,
+        "scroll": 360,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "doi",
+        "tab": 2
+      },
+      {
+        "width": 360,
+        "scroll": 360,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "doi",
+        "tab": 3
+      },
+      {
+        "width": 360,
+        "scroll": 360,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "doi",
+        "tab": 4
+      },
+      {
+        "width": 390,
+        "scroll": 390,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "doi",
+        "tab": 0
+      },
+      {
+        "width": 390,
+        "scroll": 390,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "doi",
+        "tab": 1
+      },
+      {
+        "width": 390,
+        "scroll": 390,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "doi",
+        "tab": 2
+      },
+      {
+        "width": 390,
+        "scroll": 390,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "doi",
+        "tab": 3
+      },
+      {
+        "width": 390,
+        "scroll": 390,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "doi",
+        "tab": 4
+      },
+      {
+        "width": 768,
+        "scroll": 768,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "doi",
+        "tab": 0
+      },
+      {
+        "width": 768,
+        "scroll": 768,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "doi",
+        "tab": 1
+      },
+      {
+        "width": 768,
+        "scroll": 768,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "doi",
+        "tab": 2
+      },
+      {
+        "width": 768,
+        "scroll": 768,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "doi",
+        "tab": 3
+      },
+      {
+        "width": 768,
+        "scroll": 768,
+        "sidebar": "none",
+        "bottom": "block",
+        "overflow": [],
+        "lang": "doi",
+        "tab": 4
+      },
+      {
+        "width": 1280,
+        "scroll": 1280,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "doi",
+        "tab": 0
+      },
+      {
+        "width": 1280,
+        "scroll": 1280,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "doi",
+        "tab": 1
+      },
+      {
+        "width": 1280,
+        "scroll": 1280,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "doi",
+        "tab": 2
+      },
+      {
+        "width": 1280,
+        "scroll": 1280,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "doi",
+        "tab": 3
+      },
+      {
+        "width": 1280,
+        "scroll": 1280,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "doi",
+        "tab": 4
+      },
+      {
+        "width": 1440,
+        "scroll": 1440,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "doi",
+        "tab": 0
+      },
+      {
+        "width": 1440,
+        "scroll": 1440,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "doi",
+        "tab": 1
+      },
+      {
+        "width": 1440,
+        "scroll": 1440,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "doi",
+        "tab": 2
+      },
+      {
+        "width": 1440,
+        "scroll": 1440,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "doi",
+        "tab": 3
+      },
+      {
+        "width": 1440,
+        "scroll": 1440,
+        "sidebar": "flex",
+        "bottom": "none",
+        "overflow": [],
+        "lang": "doi",
+        "tab": 4
+      }
+    ],
+    "language_bodies": {
+      "hi": "सीधे मुख्य सामग्री पर जाएँ\nभूमेश\n\nप्रोटोटाइप — कोई हार्डवेयर नहीं जुड़ा\n\nभाषा\nहिन्दी\nRekha Devi\nPlot A · गेहूँ · 0.02 हेक्टेयर\nखेत चुनें\nखेत का डेटा: सिम्युलेटेड\nगेटवे जुड़ा है\nअभी अपडेट हुआ\nआज\nखेत का डेटा: सिम्युलेटेड\n\nPlot A · 24 नव॰\n\nपानी इस खेत की कार्रवाई-सीमा से नीचे है\n\n41.0 मिमी पानी बचा है, कार्रवाई-सीमा 45.0 मिमी है।\n\nसिंचाई देखें\nसुनें\n\nसलाह, उसका कारण और स्रोत पढ़कर सुनाता है।\n\nमौसम\n\nडेमो प्रोफ़ाइल — निर्धारित, कोई लाइव पूर्वानुमान नहीं\n\nसिम्युलेटेड\n\n9.8–25.0 °C · हवा 12 किमी/घंटा · बारिश 0.0 मिमी\n\nडेमो प्रोफ़ाइल के पिछले तीन दिन\n23 नव॰: 9.4–24.2 °C, 0.0 मिमी\n22 नव॰: 10.8–22.9 °C, 1.2 मिमी\n21 नव॰: 11.4–21.7 °C, 6.4 मिमी\nध्यान दें\n\nइस खेत के लिए कोई सक्रिय चेतावनी नहीं है।\n\nअगले खेत के काम\nसिंचाई\n40 मिनट · लगभग 800 लीटर\nपत्ती जाँच\nकोई निदान दर्ज नहीं\nछिड़काव का मौसम\n00:00–12:00\n\nइस खेत का कोई पत्ती-निदान दर्ज नहीं है। इसका अर्थ यह नहीं कि फसल स्वस्थ है।\n\nपिछली गतिविधि\n\nकोई खेत गतिविधि दर्ज नहीं है।\n\nस्रोत: डेमो मौसम प्रोफ़ाइल पर FAO-56 जल संतुलन। पत्ती मॉडल केवल धान के लिए है।\n\nआज\nपानी\nफसल\nरखवाली\nअधिक",
+      "doi": "सीधे मुख्य सामग्री पर जाओ\nभूमेश\n\nप्रोटोटाइप — कोई हार्डवेयर नईं जुड़ा\n\nभाषा\nडोगरी\nRekha Devi\nPlot A · कणक · 0.02 हेक्टेयर\nखेत चुनो\nखेत दा डेटा: सिम्युलेटेड\nगेटवे जुड़्या ऐ\nहुणे अपडेट होया\nअज्ज\nखेत दा डेटा: सिम्युलेटेड\n\nPlot A · 24 नवंबर\n\nपाणी इस खेत दी कार्रवाई-हद थमां थल्लें ऐ\n\n41.0 मिमी पाणी बच्या ऐ, कार्रवाई-हद 45.0 मिमी ऐ।\n\nसिंचाई दिक्खो\nसुणो\n\nसलाह, उस दा कारण ते स्रोत पढ़ी कन्नै सुणांदा ऐ।\n\nमौसम\n\nडेमो प्रोफ़ाइल — निर्धारित, कोई लाइव पूर्वानुमान नईं\n\nसिम्युलेटेड\n\n9.8–25.0 °C · हवा 12 किमी/घंटा · बारिश 0.0 मिमी\n\nडेमो प्रोफ़ाइल दे पिछले त्रै दिन\n23 नवंबर: 9.4–24.2 °C, 0.0 मिमी\n22 नवंबर: 10.8–22.9 °C, 1.2 मिमी\n21 नवंबर: 11.4–21.7 °C, 6.4 मिमी\nध्यान देओ\n\nइस खेत ले कोई सक्रिय चेतावनी नईं ऐ।\n\nअगले खेत दे कम\nसिंचाई\n40 मिंट · लगभग 800 लीटर\nपत्ता चेक\nकोई निदान दर्ज नईं\nछिड़काव दा मौसम\n00:00–12:00\n\nइस खेत दा कोई पत्ता-निदान दर्ज नईं ऐ। इस दा मतलब ई नईं कि फसल तंदरुस्त ऐ।\n\nपिछली गतिविधि\n\nकोई खेत गतिविधि दर्ज नईं ऐ।\n\nस्रोत: डेमो मौसम प्रोफ़ाइल पर FAO-56 जल संतुलन। पत्ता मॉडल सिर्फ धान ले ऐ।\n\nअज्ज\nपाणी\nफसल\nरखवाली\nहोर",
+      "en": "Skip to main content\nBhumesh\n\nPrototype — no hardware connected\n\nLanguage\nEnglish\nRekha Devi\nPlot A · Wheat · 0.02 ha\nChoose field\nField data: simulated\nGateway connected\nUpdated just now\nToday\nField data: simulated\n\nPlot A · 24 Nov\n\nWater is below this field's action threshold\n\n41.0 mm stored against a 45.0 mm action threshold.\n\nReview irrigation\nListen\n\nReads the recommendation, its reason and its source.\n\nWeather\n\nDemo profile — deterministic, not a live forecast\n\nSimulated\n\n9.8–25.0 °C · wind 12 km/h · rain 0.0 mm\n\nPrevious three days in the demo profile\n23 Nov: 9.4–24.2 °C, 0.0 mm\n22 Nov: 10.8–22.9 °C, 1.2 mm\n21 Nov: 11.4–21.7 °C, 6.4 mm\nAttention\n\nNo active alert for this field.\n\nNext field jobs\nIrrigation\n40 min · about 800 L\nLeaf check\nNo diagnosis on record\nSpray weather window\n00:00–12:00\n\nNo leaf diagnosis is recorded for this field. That is not a statement that the crop is healthy.\n\nLast activity\n\nNo field activity is recorded.\n\nSource: FAO-56 water balance over a demo weather profile. The leaf model is paddy-only.\n\nToday\nWater\nCrop\nGuard\nMore"
+    },
+    "guard_manual": {
+      "ok": true,
+      "state": {
+        "nodeId": 1,
+        "siren": false,
+        "strobe": false,
+        "until": null,
+        "pattern": null,
+        "mode": "manual",
+        "autoArmed": false,
+        "updatedAt": 1795520451448
+      },
+      "events": [
+        {
+          "id": "deterrence-1-1795520450348-2",
+          "nodeId": 1,
+          "timestamp": 1795520450348,
+          "seconds": 10,
+          "siren": true,
+          "strobe": false,
+          "pattern": "P1 · 1.2 Hz flash · 2-tone sweep",
+          "trigger": "manual",
+          "outcome": "stopped"
+        },
+        {
+          "id": "deterrence-1-1795520449015-1",
+          "nodeId": 1,
+          "timestamp": 1795520449015,
+          "seconds": 10,
+          "siren": false,
+          "strobe": true,
+          "pattern": "P3 · 2.1 Hz flash · 3-tone sweep",
+          "trigger": "manual",
+          "outcome": "stopped"
+        },
+        {
+          "id": "deterrence-1-1795520447667-0",
+          "nodeId": 1,
+          "timestamp": 1795520447667,
+          "seconds": 10,
+          "siren": true,
+          "strobe": true,
+          "pattern": "P1 · 1.2 Hz flash · 2-tone sweep",
+          "trigger": "manual",
+          "outcome": "stopped"
+        }
+      ],
+      "batteryCostPct": 0.1
+    },
+    "guard_expiry_auto": {
+      "ok": true,
+      "state": {
+        "nodeId": 1,
+        "siren": true,
+        "strobe": true,
+        "until": 1795520481963,
+        "pattern": "P3 · 2.1 Hz flash · 3-tone sweep",
+        "mode": "auto",
+        "autoArmed": true,
+        "updatedAt": 1795520461963
+      },
+      "events": [
+        {
+          "id": "deterrence-1-1795520461963-4",
+          "nodeId": 1,
+          "timestamp": 1795520461963,
+          "seconds": 20,
+          "siren": true,
+          "strobe": true,
+          "pattern": "P3 · 2.1 Hz flash · 3-tone sweep",
+          "trigger": "auto-sim",
+          "outcome": "pending",
+          "note": "Simulated motion event — no PIR is connected"
+        },
+        {
+          "id": "deterrence-1-1795520451649-3",
+          "nodeId": 1,
+          "timestamp": 1795520451649,
+          "seconds": 10,
+          "siren": true,
+          "strobe": true,
+          "pattern": "P2 · 1.6 Hz flash · 3-tone sweep",
+          "trigger": "manual",
+          "outcome": "expired"
+        },
+        {
+          "id": "deterrence-1-1795520450348-2",
+          "nodeId": 1,
+          "timestamp": 1795520450348,
+          "seconds": 10,
+          "siren": true,
+          "strobe": false,
+          "pattern": "P1 · 1.2 Hz flash · 2-tone sweep",
+          "trigger": "manual",
+          "outcome": "stopped"
+        },
+        {
+          "id": "deterrence-1-1795520449015-1",
+          "nodeId": 1,
+          "timestamp": 1795520449015,
+          "seconds": 10,
+          "siren": false,
+          "strobe": true,
+          "pattern": "P3 · 2.1 Hz flash · 3-tone sweep",
+          "trigger": "manual",
+          "outcome": "stopped"
+        },
+        {
+          "id": "deterrence-1-1795520447667-0",
+          "nodeId": 1,
+          "timestamp": 1795520447667,
+          "seconds": 10,
+          "siren": true,
+          "strobe": true,
+          "pattern": "P1 · 1.2 Hz flash · 2-tone sweep",
+          "trigger": "manual",
+          "outcome": "stopped"
+        }
+      ],
+      "batteryCostPct": 0.2
+    },
+    "guard_field_race": {
+      "body": {
+        "nodeId": 1,
+        "action": "start",
+        "siren": true,
+        "strobe": true,
+        "seconds": 10
+      },
+      "response": {
+        "ok": true,
+        "state": {
+          "nodeId": 1,
+          "siren": true,
+          "strobe": true,
+          "until": 1795520472639,
+          "pattern": "P1 · 1.2 Hz flash · 2-tone sweep",
+          "mode": "manual",
+          "autoArmed": false,
+          "updatedAt": 1795520462639
+        },
+        "events": [
+          {
+            "id": "deterrence-1-1795520462639-5",
+            "nodeId": 1,
+            "timestamp": 1795520462639,
+            "seconds": 10,
+            "siren": true,
+            "strobe": true,
+            "pattern": "P1 · 1.2 Hz flash · 2-tone sweep",
+            "trigger": "manual",
+            "outcome": "pending"
+          },
+          {
+            "id": "deterrence-1-1795520461963-4",
+            "nodeId": 1,
+            "timestamp": 1795520461963,
+            "seconds": 20,
+            "siren": true,
+            "strobe": true,
+            "pattern": "P3 · 2.1 Hz flash · 3-tone sweep",
+            "trigger": "auto-sim",
+            "outcome": "stopped",
+            "note": "Simulated motion event — no PIR is connected"
+          },
+          {
+            "id": "deterrence-1-1795520451649-3",
+            "nodeId": 1,
+            "timestamp": 1795520451649,
+            "seconds": 10,
+            "siren": true,
+            "strobe": true,
+            "pattern": "P2 · 1.6 Hz flash · 3-tone sweep",
+            "trigger": "manual",
+            "outcome": "expired"
+          },
+          {
+            "id": "deterrence-1-1795520450348-2",
+            "nodeId": 1,
+            "timestamp": 1795520450348,
+            "seconds": 10,
+            "siren": true,
+            "strobe": false,
+            "pattern": "P1 · 1.2 Hz flash · 2-tone sweep",
+            "trigger": "manual",
+            "outcome": "stopped"
+          },
+          {
+            "id": "deterrence-1-1795520449015-1",
+            "nodeId": 1,
+            "timestamp": 1795520449015,
+            "seconds": 10,
+            "siren": false,
+            "strobe": true,
+            "pattern": "P3 · 2.1 Hz flash · 3-tone sweep",
+            "trigger": "manual",
+            "outcome": "stopped"
+          },
+          {
+            "id": "deterrence-1-1795520447667-0",
+            "nodeId": 1,
+            "timestamp": 1795520447667,
+            "seconds": 10,
+            "siren": true,
+            "strobe": true,
+            "pattern": "P1 · 1.2 Hz flash · 2-tone sweep",
+            "trigger": "manual",
+            "outcome": "stopped"
+          }
+        ],
+        "batteryCostPct": 0.1
+      },
+      "visible": "Guard\nField data: simulated\n\nEmulated — no siren, strobe or PIR is connected.\n\nState at the gateway\n\nRead from the gateway on open and every two seconds while an output is active.\n\nPole 2 · node 2\n\nActive outputs: siren + strobe\n\n10 s remaining\n\nPattern\nP1 · 1.2 Hz flash · 2-tone sweep\nAutomatic mode\nNot armed\nLast event\njust now\nStop outputs\n\nStart both — Start confirmed by the gateway. Outputs are emulated.\n\nDuration preset\nEmulated\n10 s\n20 s\n30 s\n60 s\nOutputs\nSiren\nStrobe\nBoth\nStart both\nAutomatic mode\n\nStores your intent only. No PIR is wired, so nothing triggers automatically.\n\nAuto-arm intent: off\nNot armed\n\nNo pattern while idle.\n\nSimulated detection\n\nLabelled simulated. No sensor detected anything; this starts a 20 s emulated siren and strobe.\n\nSimulate motion\nBattery use estimate\n\n0.1% of the usable pack, estimated\n\nAssumes a 12 V 7 Ah pack with 80% usable, a 15 W siren and a 5 W strobe. Not a measurement.\n\nDeterrence effectiveness has not been measured.\n\nHistory\njust now · 10 s\nManual\nPending\n\nsiren + strobe · P1 · 1.2 Hz flash · 2-tone sweep\n\njust now · 20 s\nSimulated\nStopped\n\nsiren + strobe · P3 · 2.1 Hz flash · 3-tone sweep\n\n11 s ago · 10 s\nManual\nExpired\n\nsiren + strobe · P2 · 1.6 Hz flash · 3-tone sweep\n\n12 s ago · 10 s\nManual\nStopped\n\nsiren · P1 · 1.2 Hz flash · 2-tone sweep\n\n14 s ago · 10 s\nManual\nStopped\n\nstrobe · P3 · 2.1 Hz flash · 3-tone sweep\n\n15 s ago · 10 s\nManual\nStopped\n\nsiren + strobe · P1 · 1.2 Hz flash · 2-tone sweep\n\nOutcomes are gateway records of commands, not observations of animals.",
+      "node2": {
+        "ok": true,
+        "state": {
+          "nodeId": 2,
+          "siren": false,
+          "strobe": false,
+          "until": null,
+          "pattern": null,
+          "mode": "manual",
+          "autoArmed": false,
+          "updatedAt": 1795520462508
+        },
+        "events": [],
+        "batteryCostPct": 0
+      }
+    },
+    "overlapping_events": {
+      "ok": true,
+      "state": {
+        "nodeId": 3,
+        "siren": false,
+        "strobe": false,
+        "until": null,
+        "pattern": null,
+        "mode": "manual",
+        "autoArmed": false,
+        "updatedAt": 1795520463132
+      },
+      "events": [
+        {
+          "id": "deterrence-3-1795520463126-1",
+          "nodeId": 3,
+          "timestamp": 1795520463126,
+          "seconds": 20,
+          "siren": true,
+          "strobe": true,
+          "pattern": "P1 · 1.2 Hz flash · 2-tone sweep",
+          "trigger": "manual",
+          "outcome": "stopped"
+        },
+        {
+          "id": "deterrence-3-1795520463118-0",
+          "nodeId": 3,
+          "timestamp": 1795520463118,
+          "seconds": 60,
+          "siren": true,
+          "strobe": true,
+          "pattern": "P1 · 1.2 Hz flash · 2-tone sweep",
+          "trigger": "manual",
+          "outcome": "pending"
+        }
+      ],
+      "batteryCostPct": 0.2
+    },
+    "one_minute_water": {
+      "decision": {
+        "plotId": "plot-c",
+        "timestamp": 1795520463216,
+        "et0Mm": 3.476,
+        "kc": 1.15,
+        "etcMm": 4,
+        "tawMm": 90,
+        "storedMm": 33,
+        "madMm": 45,
+        "deficitMm": 12,
+        "shouldIrrigate": true,
+        "netMm": 12,
+        "grossMm": 13.33,
+        "litres": 6665,
+        "minutes": 266.6,
+        "flowLpm": 25,
+        "reason": "Stored water 33.0 mm is below the 45.0 mm stress threshold by 12.0 mm. Irrigate 6000 L over 240 min.",
+        "method": "fao56",
+        "warnings": [
+          "Kc = 5.204 × 0.62 − 0.3499 = 2.88 is outside the FAO-56 envelope (0.1–1.3); clamped to 1.30.",
+          "A single 13.3 mm application exceeds the 6 mm/h infiltration rate; split into sets to avoid runoff."
+        ],
+        "weather": {
+          "tMax": 25,
+          "tMin": 9.8,
+          "rhMax": 72,
+          "rhMin": 30,
+          "windMs": 3.3,
+          "windDirDeg": 315,
+          "rainMm": 0,
+          "rsMj": 14.9,
+          "date": "2026-11-24"
+        },
+        "netLitres": 6000,
+        "netMinutes": 240,
+        "efficiency": 0.9,
+        "probeFraction": 0.4405,
+        "probeDerived": true,
+        "tawSource": "soil-card",
+        "daysUntilStress": 0,
+        "kcSource": "stage-table",
+        "kcRaw": null,
+        "kcClamped": true
+      },
+      "start": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795520463227,
+          "valveUntil": 1795520523227
+        },
+        "appliedLitres": 6000
+      },
+      "stop": [
+        200,
+        {
+          "ok": true,
+          "command": {
+            "nodeId": 3,
+            "siren": false,
+            "valve": "close",
+            "water": false,
+            "updatedAt": 1795520463236,
+            "valveUntil": null
+          },
+          "appliedLitres": 0
+        }
+      ],
+      "events_after_stop": [
+        {
+          "id": 1,
+          "nodeId": 3,
+          "timestamp": 1795520463230,
+          "litres": 6000,
+          "source": "virtual"
+        }
+      ],
+      "client_start": 1795520463220,
+      "client_end": 1795520463234
+    },
+    "water_ui": {
+      "start": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795520464512,
+          "valveUntil": 1795534864512
+        },
+        "appliedLitres": 6000
+      },
+      "running_body": "Water\nField data: simulated\nRoot-zone water\n\nFAO-56 water balance · crop coefficient from the stage table\n\nStored\n33.0 mm\nAction threshold\n45.0 mm\nDeficit to threshold\n12.0 mm\nTotal available water\n90.0 mm\n\nRoot-zone storage 33.0 mm of a total available 90.0 mm. The action threshold is 45.0 mm. The field is 12.0 mm below the threshold.\n\nCommand active\nEmulated\n\nScheduled, not delivered\n\nScheduled stop at {time}\n21:11\n{time} remaining\n4 h 00 min\n{time} elapsed\n0 s\nStop irrigation\n\nGateway command state only. Applied water is recorded separately, if at all.\n\nStart confirmed by the gateway. The output is scheduled, not delivered.\n\nRecommended application\n\nFAO-56 water balance · crop coefficient from the stage table\n\nSimulated\nNet depth\n12.0 mm\nGross depth\n13.3 mm\nNet water\n6000 L\nGross water\n6665 L\nEstimated duration\n240 min\nAssumed flow\n25 L/min\nApplication efficiency\n90%\nCrop water use today\n4.0 mm\n\nEstimated from this field's area, flow and efficiency. It is not a measurement of water delivered.\n\nWarnings from the water engine\n\nKc = 5.204 × 0.62 − 0.3499 = 2.88 is outside the FAO-56 envelope (0.1–1.3); clamped to 1.30.\nA single 13.3 mm application exceeds the 6 mm/h infiltration rate; split into sets to avoid runoff.\nReview and start\nStop irrigation\n\nCommand active\n\nInputs and provenance\nProbe reading\n44.0%\nTotal available water source\n90.0 mmsoil card\nCrop coefficient\n1.150the stage table\nWeather\nDemo profile (deterministic)\nSeven-day water balance\n\nET0 computed from the demo weather profile. Rain is the profile's rain, not a gauge.\n\nSeven-day reference evapotranspiration and rain\nDay\tET0\tRain\n18 Nov\t2.6 mm\t0.0 mm\n19 Nov\t2.8 mm\t0.0 mm\n20 Nov\t2.2 mm\t0.0 mm\n21 Nov\t2.1 mm\t6.4 mm\n22 Nov\t2.2 mm\t1.2 mm\n23 Nov\t2.7 mm\t0.0 mm\n24 Nov\t3.5 mm\t0.0 mm\nApplication history\n17:11 · 6000 L\nRecorded by the twin (virtual)\nEstimated applied\n\nGateway event record. Scheduled and applied entries are different things and are never added together.",
+      "stopped_body": "Water\nField data: simulated\nRoot-zone water\n\nFAO-56 water balance · crop coefficient from the stage table\n\nStored\n33.0 mm\nAction threshold\n45.0 mm\nDeficit to threshold\n12.0 mm\nTotal available water\n90.0 mm\n\nRoot-zone storage 33.0 mm of a total available 90.0 mm. The action threshold is 45.0 mm. The field is 12.0 mm below the threshold.\n\nStop confirmed by the gateway. No water is claimed as delivered.\n\nRecommended application\n\nFAO-56 water balance · crop coefficient from the stage table\n\nSimulated\nNet depth\n12.0 mm\nGross depth\n13.3 mm\nNet water\n6000 L\nGross water\n6665 L\nEstimated duration\n240 min\nAssumed flow\n25 L/min\nApplication efficiency\n90%\nCrop water use today\n4.0 mm\n\nEstimated from this field's area, flow and efficiency. It is not a measurement of water delivered.\n\nWarnings from the water engine\n\nKc = 5.204 × 0.62 − 0.3499 = 2.88 is outside the FAO-56 envelope (0.1–1.3); clamped to 1.30.\nA single 13.3 mm application exceeds the 6 mm/h infiltration rate; split into sets to avoid runoff.\nReview and start\nInputs and provenance\nProbe reading\n44.0%\nTotal available water source\n90.0 mmsoil card\nCrop coefficient\n1.150the stage table\nWeather\nDemo profile (deterministic)\nSeven-day water balance\n\nET0 computed from the demo weather profile. Rain is the profile's rain, not a gauge.\n\nSeven-day reference evapotranspiration and rain\nDay\tET0\tRain\n18 Nov\t2.6 mm\t0.0 mm\n19 Nov\t2.8 mm\t0.0 mm\n20 Nov\t2.2 mm\t0.0 mm\n21 Nov\t2.1 mm\t6.4 mm\n22 Nov\t2.2 mm\t1.2 mm\n23 Nov\t2.7 mm\t0.0 mm\n24 Nov\t3.5 mm\t0.0 mm\nApplication history\n17:11 · 6000 L\nRecorded by the twin (virtual)\nEstimated applied\n\nGateway event record. Scheduled and applied entries are different things and are never added together."
+    },
+    "crop_fixture": {
+      "id": "diag-mwumiypc-dgpcrw",
+      "plotId": "plot-c",
+      "classCode": 3,
+      "confidence": 0.9982323724208854,
+      "abstained": false,
+      "oodScore": 0.10245746862232641,
+      "top3": [
+        {
+          "classCode": 3,
+          "label": "Paddy leaf blast",
+          "p": 0.9982323724208854
+        },
+        {
+          "classCode": 4,
+          "label": "Paddy bacterial blight",
+          "p": 0.001423417694535829
+        },
+        {
+          "classCode": 7,
+          "label": "Paddy brown spot",
+          "p": 0.0002376253737494667
+        }
+      ],
+      "latencyMs": 278,
+      "source": "gateway",
+      "imageRef": "/api/shot/diag-mwumiypc-dgpcrw?v=15721",
+      "poleId": "pole-3",
+      "timestamp": 1795520466510,
+      "className": "Paddy leaf blast"
+    },
+    "crop_retry": {
+      "ok": true,
+      "diagnosis": {
+        "id": "diag-mwumj11r-unetc9",
+        "plotId": "plot-c",
+        "classCode": 3,
+        "confidence": 0.9982323724208854,
+        "abstained": false,
+        "oodScore": 0.10245746862232641,
+        "top3": [
+          {
+            "classCode": 3,
+            "label": "Paddy leaf blast",
+            "p": 0.9982323724208854
+          },
+          {
+            "classCode": 4,
+            "label": "Paddy bacterial blight",
+            "p": 0.001423417694535829
+          },
+          {
+            "classCode": 7,
+            "label": "Paddy brown spot",
+            "p": 0.0002376253737494667
+          }
+        ],
+        "latencyMs": 248,
+        "source": "gateway",
+        "imageRef": "/api/shot/diag-mwumj11r-unetc9?v=15721",
+        "poleId": "pole-3",
+        "timestamp": 1795520469814,
+        "className": "Paddy leaf blast"
+      }
+    },
+    "crop_localization": {
+      "en": "Crop\nField data: simulated\nCrop stage\n\nPaddy · Pusa Basmati 1121\n\nCurrent stage: {stage}\nLate season\nSown {date}\n8 Jul\nArea\n0.05 ha\nCheck a leaf\n\nFill the frame with one leaf in even light. Inference runs on this device.\n\nOn-device model\nOpen camera\nChoose a photo\nRetake\nAccepted\nConfidence 99.8%\nOut-of-distribution score 0.10\n248 ms\n\nPaddy leaf blast\n\nPaddy-only model, in-distribution test accuracy. This is not field accuracy and not a laboratory diagnosis.\n\nThumbnail and diagnosis saved to the field record.\n\nInference runs in the browser. A 320 px thumbnail is sent to the gateway and saved for expert review; the original image is not uploaded.\n\nLatest saved result\nResult\nPaddy leaf blast\nConfidence\n99.8%\nRecorded\njust now\nSpray conditions\n\nSource: hourly demo weather profile with wind, rain and temperature rules.\n\n00:00–12:00\nBest window\n\nWind 5 km/h · 10 °C · rain 0.0 mm\n\n16:00–23:00\nBest window\n\nWind 14 km/h · 10 °C · rain 0.0 mm\n\nSuitable weather is not a reason to spray. This prototype gives no pesticide choice or dose.\n\nFertiliser plan\n\nTarget 45 q/ha · 0.05 ha\n\nNitrogen\n9.4 kg188.1 kg/ha\nPhosphate\n5.1 kg101.4 kg/ha\nPotash\n3.0 kg60.0 kg/ha\nUrea\n16.1 kg\nDAP\n11.0 kg\nMOP\n5.0 kg\nSplit plan\nBasal (sowing)\n8.1 kg\nFirst irrigation (CRI)\n4.0 kg\nSecond irrigation\n4.0 kg\n\nIndicative STCR coefficients for the Jammu sub-tropics. Confirm with a soil-test laboratory; this is not a dose instruction.\n\nDisease guide\n\nPaddy classes the model was trained on. Labels only — no treatment dose is given.\n\nHealthy\nPaddy leaf blast\nPaddy bacterial blight\nNot a leaf\nPaddy brown spot\nOpen the expert desk",
+      "hi": "फसल\nखेत का डेटा: सिम्युलेटेड\nफसल अवस्था\n\nधान · Pusa Basmati 1121\n\nमौजूदा अवस्था: {stage}\nदेर की अवधि\n{date} को बोया\n8 जुल॰\nक्षेत्र\n0.05 हेक्टेयर\nपत्ती जाँचें\n\nएक पत्ती को एक-सी रोशनी में फ्रेम में भरें। मॉडल इसी डिवाइस पर चलता है।\n\nडिवाइस पर चलने वाला मॉडल\nकैमरा खोलें\nतस्वीर चुनें\nफिर से लें\nस्वीकृत\nविश्वास 99.8%\nवितरण से बाहर स्कोर 0.10\n248 ms\n\nधान का झुलसा\n\nकेवल धान का मॉडल, प्रशिक्षण-वितरण के भीतर परीक्षण शुद्धता। यह खेत की शुद्धता नहीं और प्रयोगशाला निदान नहीं है।\n\nथंबनेल और निदान खेत रिकॉर्ड में सहेजे गए।\n\nअनुमान ब्राउज़र में चलता है। 320 पिक्सेल का थंबनेल गेटवे को भेजा और विशेषज्ञ जाँच के लिए सहेजा जाता है; मूल तस्वीर अपलोड नहीं होती।\n\nपिछला सहेजा परिणाम\nपरिणाम\nधान का झुलसा\nविश्वास\n99.8%\nदर्ज\nअभी\nछिड़काव की स्थिति\n\nस्रोत: घंटेवार डेमो मौसम प्रोफ़ाइल, हवा-बारिश-तापमान नियम।\n\n00:00–12:00\nसबसे अच्छा समय\n\nहवा 5 किमी/घंटा · 10 °C · बारिश 0.0 मिमी\n\n16:00–23:00\nसबसे अच्छा समय\n\nहवा 14 किमी/घंटा · 10 °C · बारिश 0.0 मिमी\n\nअनुकूल मौसम छिड़काव का कारण नहीं है। यह प्रोटोटाइप कीटनाशक या मात्रा नहीं बताता।\n\nखाद योजना\n\nलक्ष्य 45 क्विंटल/हेक्टेयर · 0.05 हेक्टेयर\n\nनाइट्रोजन\n9.4 kg188.1 kg/ha\nफ़ॉस्फेट\n5.1 kg101.4 kg/ha\nपोटाश\n3.0 kg60.0 kg/ha\nयूरिया\n16.1 kg\nDAP\n11.0 kg\nMOP\n5.0 kg\nचरणों में बँटवारा\nबुवाई के समय (आधार)\n8.1 kg\nपहली सिंचाई (CRI)\n4.0 kg\nदूसरी सिंचाई\n4.0 kg\n\nजम्मू उपोष्ण क्षेत्र के लिए सांकेतिक STCR गुणांक। मिट्टी परीक्षण प्रयोगशाला की पर्ची से पुष्टि करें; यह मात्रा का निर्देश नहीं है।\n\nरोग सूची\n\nजिन धान वर्गों पर मॉडल प्रशिक्षित है। केवल नाम — कोई उपचार मात्रा नहीं दी जाती।\n\nस्वस्थ\nधान का झुलसा\nधान का जीवाणु झुलसा\nपत्ती नहीं है\nधान का भूरा धब्बा\nविशेषज्ञ डेस्क खोलें",
+      "doi": "फसल\nखेत दा डेटा: सिम्युलेटेड\nफसल अवस्था\n\nधान · Pusa Basmati 1121\n\nमौजूदा अवस्था: {stage}\nदेर दी अवधि\n{date} नूं बोया\n8 जुलाई\nक्षेत्र\n0.05 हेक्टेयर\nपत्ता चेक करो\n\nइक पत्ता इक-सी रोशनी च फ्रेम च भरो। मॉडल इसी डिवाइस पर चलदा ऐ।\n\nडिवाइस पर चलने आला मॉडल\nकैमरा खोलो\nतस्वीर चुनो\nफेर लो\nस्वीकृत\nविश्वास 99.8%\nवितरण थमां बाहर स्कोर 0.10\n248 ms\n\nधान दा झुलसा\n\nसिर्फ धान दा मॉडल, प्रशिक्षण-वितरण दे अंदर परीक्षण शुद्धता। एह खेत दी शुद्धता नईं ते प्रयोगशाला निदान नईं।\n\nथंबनेल ते निदान खेत रिकॉर्ड च सहेजे गए।\n\nअनुमान ब्राउज़र च चलदा ऐ। 320 पिक्सेल दा थंबनेल गेटवे नूं भेज्या ते विशेषज्ञ जाँच ले सहेज्या जंदा ऐ; मूल तस्वीर अपलोड नईं होंदी।\n\nपिछला सहेज्या नतीजा\nनतीजा\nधान दा झुलसा\nविश्वास\n99.8%\nदर्ज\nहुणे\nछिड़काव दी हालत\n\nस्रोत: घंटेवार डेमो मौसम प्रोफ़ाइल, हवा-बारिश-तापमान नियम।\n\n00:00–12:00\nसबसे बड़ा समां\n\nहवा 5 किमी/घंटा · 10 °C · बारिश 0.0 मिमी\n\n16:00–23:00\nसबसे बड़ा समां\n\nहवा 14 किमी/घंटा · 10 °C · बारिश 0.0 मिमी\n\nअनुकूल मौसम छिड़काव दा कारण नईं ऐ। एह प्रोटोटाइप कीटनाशक जां मात्रा नईं दस्सदा।\n\nखाद योजना\n\nलक्ष्य 45 क्विंटल/हेक्टेयर · 0.05 हेक्टेयर\n\nनाइट्रोजन\n9.4 kg188.1 kg/ha\nफ़ॉस्फेट\n5.1 kg101.4 kg/ha\nपोटाश\n3.0 kg60.0 kg/ha\nयूरिया\n16.1 kg\nDAP\n11.0 kg\nMOP\n5.0 kg\nचरणें च बंटवारा\nबीजाई दे समें (आधार)\n8.1 kg\nपैहली सिंचाई (CRI)\n4.0 kg\nदूई सिंचाई\n4.0 kg\n\nजम्मू उपोष्ण क्षेत्र ले सांकेतिक STCR गुणांक। मिट्टी परीक्षण प्रयोगशाला दी पर्ची थमां पुष्टि करो; एह मात्रा दा निर्देश नईं ऐ।\n\nरोग सूची\n\nजिन्नें धान वर्गें पर मॉडल प्रशिक्षित ऐ। सिर्फ नां — कोई उपचार मात्रा नईं दित्ती जंदी।\n\nतंदरुस्त\nधान दा झुलसा\nधान दा जीवाणु झुलसा\nपत्ता नईं ऐ\nधान दा भूरा धब्बा\nविशेषज्ञ डेस्क खोलो"
+    },
+    "long_field_layouts": [
+      {
+        "width": 360,
+        "scroll": 360,
+        "lang": "en"
+      },
+      {
+        "width": 390,
+        "scroll": 390,
+        "lang": "en"
+      },
+      {
+        "width": 768,
+        "scroll": 768,
+        "lang": "en"
+      },
+      {
+        "width": 1280,
+        "scroll": 1280,
+        "lang": "en"
+      },
+      {
+        "width": 1440,
+        "scroll": 1440,
+        "lang": "en"
+      },
+      {
+        "width": 360,
+        "scroll": 360,
+        "lang": "hi"
+      },
+      {
+        "width": 390,
+        "scroll": 390,
+        "lang": "hi"
+      },
+      {
+        "width": 768,
+        "scroll": 768,
+        "lang": "hi"
+      },
+      {
+        "width": 1280,
+        "scroll": 1280,
+        "lang": "hi"
+      },
+      {
+        "width": 1440,
+        "scroll": 1440,
+        "lang": "hi"
+      },
+      {
+        "width": 360,
+        "scroll": 360,
+        "lang": "doi"
+      },
+      {
+        "width": 390,
+        "scroll": 390,
+        "lang": "doi"
+      },
+      {
+        "width": 768,
+        "scroll": 768,
+        "lang": "doi"
+      },
+      {
+        "width": 1280,
+        "scroll": 1280,
+        "lang": "doi"
+      },
+      {
+        "width": 1440,
+        "scroll": 1440,
+        "lang": "doi"
+      }
+    ],
+    "clock_samples": [
+      {
+        "python_before": 1795520474567,
+        "node_now": 1795520474571,
+        "python_after": 1795520474581
+      },
+      {
+        "python_before": 1795520474581,
+        "node_now": 1795520474585,
+        "python_after": 1795520474592
+      },
+      {
+        "python_before": 1795520474592,
+        "node_now": 1795520474595,
+        "python_after": 1795520474600
+      },
+      {
+        "python_before": 1795520474600,
+        "node_now": 1795520474603,
+        "python_after": 1795520474610
+      },
+      {
+        "python_before": 1795520474610,
+        "node_now": 1795520474612,
+        "python_after": 1795520474618
+      },
+      {
+        "python_before": 1795520474618,
+        "node_now": 1795520474623,
+        "python_after": 1795520474628
+      },
+      {
+        "python_before": 1795520474628,
+        "node_now": 1795520474630,
+        "python_after": 1795520474636
+      },
+      {
+        "python_before": 1795520474636,
+        "node_now": 1795520474640,
+        "python_after": 1795520474646
+      },
+      {
+        "python_before": 1795520474646,
+        "node_now": 1795520474649,
+        "python_after": 1795520474657
+      },
+      {
+        "python_before": 1795520474657,
+        "node_now": 1795520474662,
+        "python_after": 1795520474671
+      },
+      {
+        "python_before": 1795520474671,
+        "node_now": 1795520474674,
+        "python_after": 1795520474680
+      },
+      {
+        "python_before": 1795520474680,
+        "node_now": 1795520474683,
+        "python_after": 1795520474691
+      },
+      {
+        "python_before": 1795520474691,
+        "node_now": 1795520474694,
+        "python_after": 1795520474700
+      },
+      {
+        "python_before": 1795520474700,
+        "node_now": 1795520474703,
+        "python_after": 1795520474710
+      },
+      {
+        "python_before": 1795520474710,
+        "node_now": 1795520474714,
+        "python_after": 1795520474723
+      }
+    ],
+    "services": {
+      "schemes": {
+        "ok": true,
+        "schemes": [
+          {
+            "id": "pmkisan",
+            "name": "PM-KISAN",
+            "authority": "Department of Agriculture & Farmers Welfare, Ministry of Agriculture & Farmers Welfare, Government of India",
+            "url": "https://pmkisan.gov.in",
+            "summary": {
+              "en": "₹6,000 a year in three instalments to landholding farmer families.",
+              "hi": "भूमिधारक किसान परिवारों को सालाना ₹6,000, तीन किस्तों में।",
+              "doi": "भूमिधारक किसान परिवारों को सालाना ₹6,000, तीन किस्तों में।"
+            },
+            "benefit": "An income support of ₹6,000 per year in three equal instalments, transferred directly to the beneficiary's bank account (pmkisan.gov.in, page last updated 20 June 2025).",
+            "documents": [
+              "Aadhaar number",
+              "Bank account number and IFSC",
+              "Name, age, gender and category (SC/ST)",
+              "Mobile number (advised, not mandatory)"
+            ],
+            "window": "continuous",
+            "windowNote": "Continuous — no deadline is published on the portal page read. Payments are made in three instalments a year; specific release dates are not fixed there.",
+            "stateGate": "not-required",
+            "stateGateNote": "National scheme; beneficiary families are identified by the State/UT. No J&K-specific gate was needed for this check.",
+            "verified": "proxy",
+            "fetchedOn": "2026-11-24",
+            "deadline": null,
+            "notes": [
+              "Land must be recorded in the applicant's own name; land held in a father's or forefather's name does not qualify, while land received by succession does.",
+              "Tenant farmers and sharecroppers are outside the scheme: landholding is the sole criterion in the FAQ.",
+              "An Aadhaar exemption for J&K is recorded only until 31 March 2020; whether a fresh exemption applies in 2025-26 was not verified."
+            ]
+          },
+          {
+            "id": "pmfby",
+            "name": "PM Fasal Bima Yojana (PMFBY)",
+            "authority": "Department of Agriculture & Farmers Welfare (scheme owner); implemented through the J&K nodal department, empanelled insurers and the National Crop Insurance Portal",
+            "url": "https://pmfby.gov.in",
+            "summary": {
+              "en": "Crop insurance for notified crops; the farmer's premium is capped at 2% (kharif) or 1.5% (rabi) of the sum insured.",
+              "hi": "अधिसूचित फसलों के लिए फसल बीमा; किसान का प्रीमियम बीमित राशि का 2% (खरीफ) या 1.5% (रबी) तक सीमित।",
+              "doi": "अधिसूचित फसलों के लिए फसल बीमा; किसान का प्रीमियम बीमित राशि का 2% (खरीफ) या 1.5% (रबी) तक सीमित।"
+            },
+            "benefit": "Crop insurance for notified crops against notified risks, with the farmer's premium capped at 2.0% of the sum insured for kharif food and oilseed crops, 1.5% for rabi food and oilseed crops and 5% for annual commercial or horticultural crops — or the actuarial rate, whichever is less — with the balance subsidised equally by the Centre and the State/UT (PMFBY Operational Guidelines, s.13.1–13.2; read 24 November 2026).",
+            "documents": [
+              "Land records (Record of Rights) or Land Possession Certificate for non-loanee farmers",
+              "Tenancy or contract evidence as defined in the UT notification, for sharecroppers and tenant farmers",
+              "Enrolment through a bank, PACS, CSC, insurance intermediary or the portal"
+            ],
+            "window": "seasonal",
+            "windowNote": "Seasonal, not continuous: the Guidelines give indicative national cut-offs of 15 July for kharif and 15 December for rabi, but the district crop calendar and the UT notification govern. The J&K cut-off dates for 2025-26 were not read.",
+            "stateGate": "unverified",
+            "stateGateNote": "PMFBY is implemented in the UT of J&K (verified on the UT Directorate of Agriculture page), but whether paddy, wheat and mustard are notified for Jammu district in kharif 2025 and rabi 2025-26 was not verified. No 'ready to apply' verdict is possible until that list is read.",
+            "verified": "proxy",
+            "fetchedOn": "2026-11-24",
+            "deadline": null,
+            "notes": [
+              "Loanee farmers with a Seasonal Agricultural Operations loan for the notified crop are covered compulsorily; non-loanee farmers join voluntarily.",
+              "Losses from war, nuclear risks, malicious damage and other preventable risks are excluded.",
+              "A farmer whose crop is not notified for that season and area cannot be covered.",
+              "Whether a bank account is mandatory at enrolment was not stated."
+            ]
+          },
+          {
+            "id": "kcc",
+            "name": "Kisan Credit Card (KCC)",
+            "authority": "Reserve Bank of India (Directions for commercial banks); sanctioned and serviced by commercial banks, cooperative banks and regional rural banks",
+            "url": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13522",
+            "summary": {
+              "en": "A bank cash-credit limit for crop cultivation, fixed per season against the Scale of Finance.",
+              "hi": "फसल खेती के लिए बैंक की नकद-साख सीमा, हर मौसम में स्केल ऑफ फाइनेंस के अनुसार।",
+              "doi": "फसल खेती के लिए बैंक की नकद-साख सीमा, हर मौसम में स्केल ऑफ फाइनेंस के अनुसार।"
+            },
+            "benefit": "A revolving cash-credit facility for crop cultivation and allied activities; the per-season drawing limit is the Scale of Finance for the crop multiplied by the area cultivated, plus 10% for post-harvest and household needs, plus 20% for repairs, soil testing, advisory and technology services, plus applicable insurance premiums, rounded to the nearest ₹1,000 (RBI KCC Directions 2026, s.11–13, dated 19 June 2026).",
+            "documents": [
+              "KYC as required by the lending bank (the Directions do not specify the list)",
+              "Land or tenancy proof as required by the bank (not specified in the Directions)"
+            ],
+            "window": "continuous",
+            "windowNote": "Continuous — a farmer may apply at any time; the limit is fixed per crop season against the notified Scale of Finance.",
+            "stateGate": "not-required",
+            "stateGateNote": "National regulatory text, applied by the lending bank. No UT-specific gate was found in the Directions.",
+            "verified": "official",
+            "fetchedOn": "2026-11-24",
+            "deadline": null,
+            "notes": [
+              "Version note: the 2026 Directions are dated 19 June 2026 and apply to loans sanctioned from 1 January 2027. Loans sanctioned before that date continue under earlier instructions, which were not read for this snapshot — so any limit or collateral figure quoted from this document is a 2027-onward figure.",
+              "Collateral and margin must be waived for agricultural loans up to ₹2 lakh per borrower, and banks may waive collateral up to ₹3 lakh where the loan is against hypothecation of crops or stock with tie-up recovery arrangements (s.23–25).",
+              "Whether Aadhaar is mandatory was not stated in the Directions; ordinary bank KYC will apply."
+            ]
+          },
+          {
+            "id": "shc",
+            "name": "Soil Health Card Scheme",
+            "authority": "Department of Agriculture & Farmers Welfare, Ministry of Agriculture & Farmers Welfare, with State/UT agriculture departments",
+            "url": "https://soilhealth.dac.gov.in",
+            "summary": {
+              "en": "A card with 12 soil parameters and fertilizer recommendations for the farm.",
+              "hi": "खेत के लिए 12 मिट्टी मापदंडों और उर्वरक सिफारिशों वाला कार्ड।",
+              "doi": "खेत के लिए 12 मिट्टी मापदंडों और उर्वरक सिफारिशों वाला कार्ड।"
+            },
+            "benefit": "A card reporting the status of 12 soil parameters — N, P, K, S, Zn, Fe, Cu, Mn, B, pH, EC and organic carbon — together with fertilizer and soil-amendment recommendations for the farm (PIB, 18 February 2025).",
+            "documents": [],
+            "window": "continuous",
+            "windowNote": "Continuous and cyclical — tied to the State's sampling cycle rather than a farmer deadline. Samples are taken generally twice a year, after the rabi and kharif harvests or when no crop is standing.",
+            "stateGate": "not-required",
+            "stateGateNote": "National scheme delivered through State/UT agriculture departments. No land-size, income or category condition is published in the material read.",
+            "verified": "official",
+            "fetchedOn": "2026-11-24",
+            "deadline": null,
+            "notes": [
+              "No document list was found in the sources read.",
+              "Whether a farmer must apply or is sampled by the department was not stated.",
+              "Whether the farm lies in an area covered by the current sampling cycle is unknown until the department confirms it."
+            ]
+          },
+          {
+            "id": "pmkusum-b",
+            "name": "PM-KUSUM Component B (standalone solar pump)",
+            "authority": "Ministry of New and Renewable Energy (scheme owner); in J&K the nodal agency is JAKEDA, Department of Science & Technology",
+            "url": "https://pmkusum.jk.gov.in/JK/landing.html",
+            "summary": {
+              "en": "Central and State support for a standalone solar irrigation pump in an off-grid area.",
+              "hi": "ऑफ-ग्रिड क्षेत्र में स्वतंत्र सौर सिंचाई पंप के लिए केंद्र और राज्य की सहायता।",
+              "doi": "ऑफ-ग्रिड क्षेत्र में स्वतंत्र सौर सिंचाई पंप के लिए केंद्र और राज्य की सहायता।"
+            },
+            "benefit": "Central financial assistance of 30% of the benchmark or tender cost, whichever is lower — 50% in the hilly region, which the guidelines name as including Jammu & Kashmir — with the State providing at least 30% and the farmer or bank meeting the remaining up to 40% (MNRE PM-KUSUM guidelines, s.5.2.2; read 24 November 2026).",
+            "documents": [],
+            "window": "closedCheck",
+            "windowNote": "Not a fixed national date. The scheme was extended till March 2026; whether Component B still accepts applications after that extension was not verified. Treat the window as closed pending confirmation.",
+            "stateGate": "unverified",
+            "stateGateNote": "Component B is a national scheme with a J&K state portal (JAKEDA), but the UT's own subsidy share and rate card were not read. Only the national 50% hilly-region share is verified.",
+            "verified": "proxy",
+            "fetchedOn": "2026-11-24",
+            "deadline": "March 2026",
+            "notes": [
+              "The site must be in an off-grid area where grid supply is not available; a grid-connected area is outside Component B by definition.",
+              "Priority — not a bar — is given to small and marginal farmers and to farmers using micro-irrigation.",
+              "Pump capacity above 7.5 HP is allowed but central assistance is capped at the 7.5 HP rate; in J&K assistance is available up to 15 HP, restricted to 10% of total installations.",
+              "The J&K document list and the Component B user manual could not be read."
+            ]
+          },
+          {
+            "id": "hadp",
+            "name": "Holistic Agriculture Development Programme (HADP)",
+            "authority": "Agriculture Production Department, Government of Jammu & Kashmir (UT)",
+            "url": "https://hadp.jk.gov.in",
+            "summary": {
+              "en": "J&K's umbrella programme of 29 projects for farm incentives, infrastructure, skills and market linkage.",
+              "hi": "खेती प्रोत्साहन, ढाँचे, कौशल और बाज़ार जुड़ाव के लिए जम्मू-कश्मीर का 29 परियोजनाओं वाला कार्यक्रम।",
+              "doi": "खेती प्रोत्साहन, ढाँचे, कौशल और बाज़ार जुड़ाव के लिए जम्मू-कश्मीर का 29 परियोजनाओं वाला कार्यक्रम।"
+            },
+            "benefit": "A UT programme of 29 integrated projects and 171+ schemes and activities delivering financial incentives, infrastructure support, skilling and market linkage, with a stated five-year horizon; project outlays were sanctioned through the UT Level Apex Committee report dated 23 December 2023.",
+            "documents": [],
+            "window": "continuous",
+            "windowNote": "Continuous registration on the portal. Project-wise application windows were not read.",
+            "stateGate": "verified",
+            "stateGateNote": "A J&K UT programme administered by the Agriculture Production Department; the portal is official.",
+            "verified": "secondary",
+            "fetchedOn": "2026-11-24",
+            "deadline": null,
+            "notes": [
+              "Registration on the HADP portal is required before any project application.",
+              "Project-level conditions, documents and windows are unknown: the implementation-guidelines PDF could not be text-extracted.",
+              "The sanctioned project list was read from a copy hosted by SKUAST-Jammu, not the department's own domain, so the project and outlay detail is secondary evidence.",
+              "Crop-relevant projects named in the list: No. 1 seed and seed multiplication, No. 9 farm mechanisation, No. 11 promotion of oilseeds, No. 19 soil and land resource information and soil health management — the conditions for each project are unverified."
+            ]
+          }
+        ],
+        "snapshotDate": "2026-11-24",
+        "disclaimer": "Readiness checklist built from a dated snapshot of official text (24 November 2026). It is not an eligibility determination, an approval or a promise of payment — only the administering authority decides. Amounts are quoted only where a government source states them.",
+        "gaps": [
+          "PMFBY — the district-wise notified crop list for Jammu (kharif 2025, rabi 2025-26) could not be read.",
+          "PMFBY — J&K enrolment cut-off dates for 2025-26 were not readable; only the national indicative dates are known.",
+          "PM-KISAN — whether the J&K Aadhaar exemption still applies (the FAQ records it only until 31 March 2020).",
+          "PM-KISAN — instalment release dates for 2025-26 are not fixed on the portal page read.",
+          "KCC — the bank document list, Aadhaar requirement, interest-subvention rate and prompt-repayment incentive were not stated.",
+          "KCC — the pre-2027 instructions that govern loans sanctioned during 2025-26 could not be read.",
+          "Soil Health Card — how a farmer obtains a card, the document list and any Aadhaar requirement are unknown.",
+          "PM-KUSUM — the J&K document list, the Component B manual, post-March-2026 application status and Aadhaar/bank requirements are unknown.",
+          "PM-KUSUM — the J&K subsidy split actually applied was not read; only the national 50% hilly-region share is verified.",
+          "HADP — project-level conditions, documents and application windows could not be read.",
+          "Whether J&K procures mustard or rapeseed at MSP in Jammu district — no official procurement notification was read.",
+          "The J&K agriculture department scheme index at apd.jk.gov.in — every linked guideline PDF returns 404."
+        ]
+      },
+      "matches": {
+        "ok": true,
+        "profile": {
+          "state": "J&K",
+          "district": "Jammu",
+          "landHa": 0.02,
+          "crops": [
+            "wheat"
+          ],
+          "irrigated": true,
+          "hasSoilCard": true
+        },
+        "matches": [
+          {
+            "schemeId": "pmkisan",
+            "verdict": "likely",
+            "reasons": [
+              {
+                "key": "pmkisan.cultivableLandOwnedByFamily",
+                "weight": "required",
+                "kind": "profile",
+                "ok": true
+              },
+              {
+                "key": "pmkisan.landInOwnName",
+                "weight": "required",
+                "kind": "answer",
+                "ok": true
+              },
+              {
+                "key": "pmkisan.noConstitutionalPost",
+                "weight": "required",
+                "kind": "answer",
+                "ok": true
+              },
+              {
+                "key": "pmkisan.noGovernmentEmployee",
+                "weight": "required",
+                "kind": "answer",
+                "ok": true
+              },
+              {
+                "key": "pmkisan.noHighPension",
+                "weight": "required",
+                "kind": "answer",
+                "ok": true
+              },
+              {
+                "key": "pmkisan.noIncomeTax",
+                "weight": "required",
+                "kind": "answer",
+                "ok": true
+              },
+              {
+                "key": "pmkisan.noPractisingProfessional",
+                "weight": "required",
+                "kind": "answer",
+                "ok": true
+              },
+              {
+                "key": "pmkisan.notInstitutionalLandholder",
+                "weight": "required",
+                "kind": "answer",
+                "ok": true
+              }
+            ],
+            "documents": [
+              "Aadhaar number",
+              "Bank account number and IFSC",
+              "Name, age, gender and category (SC/ST)",
+              "Mobile number (advised, not mandatory)"
+            ],
+            "deadline": null,
+            "url": "https://pmkisan.gov.in",
+            "fetchedOn": "2026-11-24",
+            "stale": false,
+            "notes": [
+              "Land must be recorded in the applicant's own name; land held in a father's or forefather's name does not qualify, while land received by succession does.",
+              "Tenant farmers and sharecroppers are outside the scheme: landholding is the sole criterion in the FAQ.",
+              "An Aadhaar exemption for J&K is recorded only until 31 March 2020; whether a fresh exemption applies in 2025-26 was not verified."
+            ]
+          },
+          {
+            "schemeId": "pmfby",
+            "verdict": "check",
+            "reasons": [
+              {
+                "key": "pmfby.notifiedCropForArea",
+                "weight": "required",
+                "kind": "answer",
+                "ok": true
+              },
+              {
+                "key": "pmfby.insurableInterest",
+                "weight": "required",
+                "kind": "answer",
+                "ok": true
+              },
+              {
+                "key": "pmfby.landRecordsOrTenancyEvidence",
+                "weight": "required",
+                "kind": "answer",
+                "ok": true
+              },
+              {
+                "key": "pmfby.cutOffDatesUnread",
+                "weight": "required",
+                "kind": "dataset",
+                "ok": null
+              },
+              {
+                "key": "pmfby.cropInSnapshot",
+                "weight": "supporting",
+                "kind": "profile",
+                "ok": true
+              },
+              {
+                "key": "stateGateUnverified",
+                "weight": "required",
+                "kind": "dataset",
+                "ok": null
+              }
+            ],
+            "documents": [
+              "Land records (Record of Rights) or Land Possession Certificate for non-loanee farmers",
+              "Tenancy or contract evidence as defined in the UT notification, for sharecroppers and tenant farmers",
+              "Enrolment through a bank, PACS, CSC, insurance intermediary or the portal"
+            ],
+            "deadline": null,
+            "url": "https://pmfby.gov.in",
+            "fetchedOn": "2026-11-24",
+            "stale": false,
+            "notes": [
+              "Loanee farmers with a Seasonal Agricultural Operations loan for the notified crop are covered compulsorily; non-loanee farmers join voluntarily.",
+              "Losses from war, nuclear risks, malicious damage and other preventable risks are excluded.",
+              "A farmer whose crop is not notified for that season and area cannot be covered.",
+              "Whether a bank account is mandatory at enrolment was not stated.",
+              "PMFBY is implemented in the UT of J&K (verified on the UT Directorate of Agriculture page), but whether paddy, wheat and mustard are notified for Jammu district in kharif 2025 and rabi 2025-26 was not verified. No 'ready to apply' verdict is possible until that list is read."
+            ]
+          },
+          {
+            "schemeId": "kcc",
+            "verdict": "check",
+            "reasons": [
+              {
+                "key": "kcc.borrowerClass",
+                "weight": "required",
+                "kind": "answer",
+                "ok": true
+              },
+              {
+                "key": "kcc.ownerCultivator",
+                "weight": "supporting",
+                "kind": "answer",
+                "ok": true
+              },
+              {
+                "key": "kcc.tenantOrSharecropper",
+                "weight": "supporting",
+                "kind": "answer",
+                "ok": true
+              },
+              {
+                "key": "kcc.shgJlgMember",
+                "weight": "supporting",
+                "kind": "answer",
+                "ok": true
+              },
+              {
+                "key": "kcc.directionsApplyFrom2027",
+                "weight": "required",
+                "kind": "dataset",
+                "ok": null
+              }
+            ],
+            "documents": [
+              "KYC as required by the lending bank (the Directions do not specify the list)",
+              "Land or tenancy proof as required by the bank (not specified in the Directions)"
+            ],
+            "deadline": null,
+            "url": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13522",
+            "fetchedOn": "2026-11-24",
+            "stale": false,
+            "notes": [
+              "Version note: the 2026 Directions are dated 19 June 2026 and apply to loans sanctioned from 1 January 2027. Loans sanctioned before that date continue under earlier instructions, which were not read for this snapshot — so any limit or collateral figure quoted from this document is a 2027-onward figure.",
+              "Collateral and margin must be waived for agricultural loans up to ₹2 lakh per borrower, and banks may waive collateral up to ₹3 lakh where the loan is against hypothecation of crops or stock with tie-up recovery arrangements (s.23–25).",
+              "Whether Aadhaar is mandatory was not stated in the Directions; ordinary bank KYC will apply."
+            ]
+          },
+          {
+            "schemeId": "shc",
+            "verdict": "likely",
+            "reasons": [
+              {
+                "key": "shc.samplingCoversArea",
+                "weight": "required",
+                "kind": "answer",
+                "ok": true
+              },
+              {
+                "key": "shc.soilCardHeld",
+                "weight": "required",
+                "kind": "profile",
+                "ok": true
+              }
+            ],
+            "documents": [],
+            "deadline": null,
+            "url": "https://soilhealth.dac.gov.in",
+            "fetchedOn": "2026-11-24",
+            "stale": false,
+            "notes": [
+              "No document list was found in the sources read.",
+              "Whether a farmer must apply or is sampled by the department was not stated.",
+              "Whether the farm lies in an area covered by the current sampling cycle is unknown until the department confirms it."
+            ]
+          },
+          {
+            "schemeId": "pmkusum-b",
+            "verdict": "check",
+            "reasons": [
+              {
+                "key": "pmkusum.offGridSite",
+                "weight": "required",
+                "kind": "answer",
+                "ok": true
+              },
+              {
+                "key": "pmkusum.standalonePumpOrReplacement",
+                "weight": "required",
+                "kind": "answer",
+                "ok": true
+              },
+              {
+                "key": "pmkusum.statePortalRegistered",
+                "weight": "required",
+                "kind": "answer",
+                "ok": true
+              },
+              {
+                "key": "pmkusum.windowEndedMarch2026",
+                "weight": "required",
+                "kind": "dataset",
+                "ok": null
+              },
+              {
+                "key": "stateGateUnverified",
+                "weight": "required",
+                "kind": "dataset",
+                "ok": null
+              }
+            ],
+            "documents": [],
+            "deadline": "March 2026",
+            "url": "https://pmkusum.jk.gov.in/JK/landing.html",
+            "fetchedOn": "2026-11-24",
+            "stale": false,
+            "notes": [
+              "The site must be in an off-grid area where grid supply is not available; a grid-connected area is outside Component B by definition.",
+              "Priority — not a bar — is given to small and marginal farmers and to farmers using micro-irrigation.",
+              "Pump capacity above 7.5 HP is allowed but central assistance is capped at the 7.5 HP rate; in J&K assistance is available up to 15 HP, restricted to 10% of total installations.",
+              "The J&K document list and the Component B user manual could not be read.",
+              "Component B is a national scheme with a J&K state portal (JAKEDA), but the UT's own subsidy share and rate card were not read. Only the national 50% hilly-region share is verified."
+            ]
+          },
+          {
+            "schemeId": "hadp",
+            "verdict": "check",
+            "reasons": [
+              {
+                "key": "hadp.jkFarmerOrAgriEntrepreneur",
+                "weight": "required",
+                "kind": "profile",
+                "ok": true
+              },
+              {
+                "key": "hadp.portalRegistered",
+                "weight": "required",
+                "kind": "answer",
+                "ok": true
+              },
+              {
+                "key": "hadp.projectConditionsUnverified",
+                "weight": "required",
+                "kind": "dataset",
+                "ok": null
+              }
+            ],
+            "documents": [],
+            "deadline": null,
+            "url": "https://hadp.jk.gov.in",
+            "fetchedOn": "2026-11-24",
+            "stale": false,
+            "notes": [
+              "Registration on the HADP portal is required before any project application.",
+              "Project-level conditions, documents and windows are unknown: the implementation-guidelines PDF could not be text-extracted.",
+              "The sanctioned project list was read from a copy hosted by SKUAST-Jammu, not the department's own domain, so the project and outlay detail is secondary evidence.",
+              "Crop-relevant projects named in the list: No. 1 seed and seed multiplication, No. 9 farm mechanisation, No. 11 promotion of oilseeds, No. 19 soil and land resource information and soil health management — the conditions for each project are unverified."
+            ]
+          }
+        ]
+      },
+      "market": {
+        "ok": true,
+        "snapshotDate": "2026-11-24",
+        "msp": [
+          {
+            "id": "paddy-common-kms-2025-26",
+            "crop": "paddy",
+            "cropLabel": "Paddy, common",
+            "grade": "common",
+            "season": "KMS 2025-26",
+            "cropYear": "2025-26",
+            "mspPerQuintalInr": 2369,
+            "unit": "INR_PER_QUINTAL",
+            "announcedOn": "2025-05-28",
+            "source": "PIB release 2131983",
+            "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2131983",
+            "isCurrentForCropYear": true
+          },
+          {
+            "id": "paddy-gradea-kms-2025-26",
+            "crop": "paddy",
+            "cropLabel": "Paddy, Grade 'A'",
+            "grade": "gradeA",
+            "season": "KMS 2025-26",
+            "cropYear": "2025-26",
+            "mspPerQuintalInr": 2389,
+            "unit": "INR_PER_QUINTAL",
+            "announcedOn": "2025-05-28",
+            "source": "PIB release 2131983",
+            "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2131983",
+            "isCurrentForCropYear": true
+          },
+          {
+            "id": "wheat-rms-2026-27",
+            "crop": "wheat",
+            "cropLabel": "Wheat",
+            "grade": null,
+            "season": "RMS 2026-27",
+            "cropYear": "2025-26",
+            "mspPerQuintalInr": 2585,
+            "unit": "INR_PER_QUINTAL",
+            "announcedOn": "2025-10-01",
+            "source": "PIB release 2173567",
+            "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2173567",
+            "isCurrentForCropYear": true
+          },
+          {
+            "id": "mustard-rms-2026-27",
+            "crop": "mustard",
+            "cropLabel": "Rapeseed & Mustard",
+            "grade": null,
+            "season": "RMS 2026-27",
+            "cropYear": "2025-26",
+            "mspPerQuintalInr": 6200,
+            "unit": "INR_PER_QUINTAL",
+            "announcedOn": "2025-10-01",
+            "source": "PIB release 2173567",
+            "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2173567",
+            "isCurrentForCropYear": true
+          },
+          {
+            "id": "wheat-rms-2025-26",
+            "crop": "wheat",
+            "cropLabel": "Wheat",
+            "grade": null,
+            "season": "RMS 2025-26",
+            "cropYear": "2024-25",
+            "mspPerQuintalInr": 2425,
+            "unit": "INR_PER_QUINTAL",
+            "announcedOn": "2024-10-16",
+            "source": "PIB release 2065309",
+            "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2065309",
+            "isCurrentForCropYear": false
+          },
+          {
+            "id": "mustard-rms-2025-26",
+            "crop": "mustard",
+            "cropLabel": "Rapeseed & Mustard",
+            "grade": null,
+            "season": "RMS 2025-26",
+            "cropYear": "2024-25",
+            "mspPerQuintalInr": 5950,
+            "unit": "INR_PER_QUINTAL",
+            "announcedOn": "2024-10-16",
+            "source": "PIB release 2065309",
+            "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2065309",
+            "isCurrentForCropYear": false
+          },
+          {
+            "id": "wheat-rms-2027-28",
+            "crop": "wheat",
+            "cropLabel": "Wheat",
+            "grade": null,
+            "season": "RMS 2027-28",
+            "cropYear": "2026-27",
+            "mspPerQuintalInr": 2610,
+            "unit": "INR_PER_QUINTAL",
+            "announcedOn": "2026-09-30",
+            "source": "PIB release 2316941",
+            "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2316941",
+            "isCurrentForCropYear": false
+          },
+          {
+            "id": "mustard-rms-2027-28",
+            "crop": "mustard",
+            "cropLabel": "Rapeseed & Mustard",
+            "grade": null,
+            "season": "RMS 2027-28",
+            "cropYear": "2026-27",
+            "mspPerQuintalInr": 6613,
+            "unit": "INR_PER_QUINTAL",
+            "announcedOn": "2026-09-30",
+            "source": "PIB release 2316941",
+            "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2316941",
+            "isCurrentForCropYear": false
+          }
+        ],
+        "mandi": {
+          "status": "unavailable",
+          "source": "Agmarknet",
+          "url": "https://agmarknet.gov.in",
+          "note": "No mandi price was fetched in this build. Agmarknet was not read, so no modal price is shown for any crop and no illustrative price has been substituted. Check Agmarknet for the current Jammu district arrivals before quoting a market rate.",
+          "rows": []
+        },
+        "ledger": {
+          "plotId": "plot-c",
+          "crop": "paddy",
+          "areaHa": 0.05,
+          "irrigationEvents": 1,
+          "waterLitres": 6000,
+          "rainfallMm": 7.6,
+          "rainfallWindow": "7-day seeded demo window (synthetic, not IMD)",
+          "yieldTHa": 3.4,
+          "yieldSeasonId": "season-c-2526",
+          "mspPerQuintalInr": 2369,
+          "mspSeason": "KMS 2025-26",
+          "estimatedRevenueAtMspInr": 4027.3,
+          "estimatedInputCostInr": null,
+          "carbon": {
+            "status": "not-estimated",
+            "note": "Not estimated. This prototype has no measured emission factor or activity data for the plot, and no IPCC default is substituted for one."
+          },
+          "dataOrigin": "demo-synthetic",
+          "notes": [
+            "MSP used: Paddy, common, KMS 2025-26, ₹2369 per quintal (announced 2025-05-28, PIB release 2131983).",
+            "Revenue estimate formula: yieldTHa × areaHa × 1000 kg/t ÷ 100 kg/quintal × MSP ₹/quintal. It is an arithmetic illustration at the MSP, not a price forecast or a payment.",
+            "Yield 3.4 t/ha is the recorded yield for season season-c-2526 (Pusa Basmati 1121, harvested 2025-11-12). It is last season's record, not an estimate for the current crop.",
+            "1 recorded irrigation event(s), 6000 L total, from the demo store. Events are virtual/simulated unless a real pole posted them.",
+            "Rainfall 7.6 mm is the seeded demo total for the 7-day seeded demo window (synthetic, not IMD); it is a synthetic scenario, not an IMD seasonal record.",
+            "No input-cost record exists for this plot, so no input-cost figure is shown."
+          ]
+        },
+        "disclaimer": "MSP is a procurement price offered by designated agencies for specified crops and qualities. It is not an entitlement, not a forecast and does not by itself create a purchase obligation in any particular district. Mandi prices were not fetched in this build."
+      }
+    },
+    "more": "More\nField data: simulated\nAlerts and field watch\n\nWind-model evidence over simulated geometry. This is not a measurement of infection.\n\nNo alert is recorded.\n\nField identity\nFarmer\nGhulam Nabi\nVillage\nBhalwal\nPlot\nPlot C\nCrop\nPaddy · Pusa Basmati 1121Late season\nArea\n0.05 ha\nSoil\nclay loam\nWater source\nborewell\nRoot zone\n600 mm\nPole\nPole 3 · node 3\nData source\nSoftware twin (simulated)\nSoil card\n\nSampled 15 Oct\n\npH\n8.1\nElectrical conductivity\n0.31 dS/m\nOrganic carbon\n0.38 %\nAvailable nitrogen\n142.0 kg/ha\nAvailable phosphorus\n11.0 kg/ha\nAvailable potassium\n118.0 kg/ha\nSulphur\n7.8 ppm\nZinc\n0.41 ppm\nIron\n3.90 ppm\nCopper\n0.90 ppm\nManganese\n5.60 ppm\nBoron\n0.31 ppm\nSeason timeline\n\nSeason records are seeded demonstration data, not measured harvests.\n\nCurrent season\nPaddy · Pusa Basmati 1121\n\nSown 8 Jul · Harvest pending\n\nEarlier season\nPaddy · Pusa Basmati 1121\n\nSown 5 Jul · Harvested 12 Nov\n\nYield 3.40 t/ha (synthetic history)\n\nLanguage\n\nApplies immediately. The selected field and any active timer are kept.\n\nEnglish\nLanguage\nAbout this prototype\nPrototype — no hardware connected\n\nThree poles are software twins. No ESP32 is connected and no firmware is shipped. Valve, siren, strobe and PIR are emulated commands. Weather is a deterministic demo profile. NDVI and soil are seeded. The leaf model is paddy-only, with in-distribution accuracy.\n\nWhat works in this build\nWater balance, irrigation decision and an emulated valve command\nIn-browser leaf diagnosis with an expert review queue\nEmulated guard outputs with a gateway event log\nField alerts from a wind model over simulated geometry\n\nNot built in this round: government schemes and market prices. No figures are shown for them.\n\nExpert desk\nPhone camera\n\nThe expert desk reviews abstained leaves; the phone camera page runs the same model.",
+    "posts": [
+      {
+        "url": "http://127.0.0.1:3001/api/deterrence",
+        "body": {
+          "nodeId": 1,
+          "action": "start",
+          "siren": true,
+          "strobe": true,
+          "seconds": 10
+        }
+      },
+      {
+        "url": "http://127.0.0.1:3001/api/deterrence",
+        "body": {
+          "nodeId": 1,
+          "action": "stop"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:3001/api/deterrence",
+        "body": {
+          "nodeId": 1,
+          "action": "start",
+          "siren": false,
+          "strobe": true,
+          "seconds": 10
+        }
+      },
+      {
+        "url": "http://127.0.0.1:3001/api/deterrence",
+        "body": {
+          "nodeId": 1,
+          "action": "stop"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:3001/api/deterrence",
+        "body": {
+          "nodeId": 1,
+          "action": "start",
+          "siren": true,
+          "strobe": false,
+          "seconds": 10
+        }
+      },
+      {
+        "url": "http://127.0.0.1:3001/api/deterrence",
+        "body": {
+          "nodeId": 1,
+          "action": "stop"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:3001/api/deterrence",
+        "body": {
+          "nodeId": 1,
+          "action": "start",
+          "siren": true,
+          "strobe": true,
+          "seconds": 10
+        }
+      },
+      {
+        "url": "http://127.0.0.1:3001/api/deterrence",
+        "body": {
+          "nodeId": 1,
+          "action": "auto",
+          "autoArmed": true
+        }
+      },
+      {
+        "url": "http://127.0.0.1:3001/api/deterrence",
+        "body": {
+          "nodeId": 1,
+          "action": "detect-sim"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:3001/api/deterrence",
+        "body": {
+          "nodeId": 1,
+          "action": "auto",
+          "autoArmed": false
+        }
+      },
+      {
+        "url": "http://127.0.0.1:3001/api/deterrence",
+        "body": {
+          "nodeId": 1,
+          "action": "stop"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:3001/api/deterrence",
+        "body": {
+          "nodeId": 1,
+          "action": "start",
+          "siren": true,
+          "strobe": true,
+          "seconds": 10
+        }
+      },
+      {
+        "url": "http://127.0.0.1:3001/api/deterrence",
+        "body": {
+          "nodeId": 1,
+          "action": "start",
+          "siren": true,
+          "strobe": true,
+          "seconds": 10
+        }
+      },
+      {
+        "url": "http://127.0.0.1:3001/api/command",
+        "body": {
+          "nodeId": 3,
+          "valve": "open",
+          "minutes": 240
+        }
+      },
+      {
+        "url": "http://127.0.0.1:3001/api/command",
+        "body": {
+          "nodeId": 3,
+          "valve": "close"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:3001/api/shot",
+        "body": {
+          "id": "diag-mwumiypc-dgpcrw",
+          "dataUrl": "data:image/jpeg;base64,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"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:3001/api/diagnose",
+        "body": {
+          "plotId": "plot-c",
+          "classCode": 3,
+          "confidence": 0.9982323724208854,
+          "abstained": false,
+          "oodScore": 0.10245746862232641,
+          "top3": [
+            {
+              "classCode": 3,
+              "label": "Paddy leaf blast",
+              "p": 0.9982323724208854
+            },
+            {
+              "classCode": 4,
+              "label": "Paddy bacterial blight",
+              "p": 0.001423417694535829
+            },
+            {
+              "classCode": 7,
+              "label": "Paddy brown spot",
+              "p": 0.0002376253737494667
+            }
+          ],
+          "latencyMs": 278,
+          "source": "gateway",
+          "id": "diag-mwumiypc-dgpcrw",
+          "imageRef": "/api/shot/diag-mwumiypc-dgpcrw?v=15721"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:3001/api/shot",
+        "body": {
+          "id": "diag-mwumj11r-unetc9",
+          "dataUrl": "data:image/jpeg;base64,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"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:3001/api/shot",
+        "body": {
+          "id": "diag-mwumj11r-unetc9",
+          "dataUrl": "data:image/jpeg;base64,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"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:3001/api/diagnose",
+        "body": {
+          "plotId": "plot-c",
+          "classCode": 3,
+          "confidence": 0.9982323724208854,
+          "abstained": false,
+          "oodScore": 0.10245746862232641,
+          "top3": [
+            {
+              "classCode": 3,
+              "label": "Paddy leaf blast",
+              "p": 0.9982323724208854
+            },
+            {
+              "classCode": 4,
+              "label": "Paddy bacterial blight",
+              "p": 0.001423417694535829
+            },
+            {
+              "classCode": 7,
+              "label": "Paddy brown spot",
+              "p": 0.0002376253737494667
+            }
+          ],
+          "latencyMs": 248,
+          "source": "gateway",
+          "id": "diag-mwumj11r-unetc9",
+          "imageRef": "/api/shot/diag-mwumj11r-unetc9?v=15721"
+        }
+      }
+    ],
+    "runtime_errors": []
+  }
+}

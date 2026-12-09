@@ -1,0 +1,17 @@
+{
+  "file": "not-a-leaf-sky-1.jpg",
+  "trueClassCode": 6,
+  "predictedClassCode": 6,
+  "note": "Sky \u2014 the model must refuse a diagnosis",
+  "confidence": 0.9999984502792358,
+  "belowAcceptFloor": false,
+  "selection": "Curated from held-out test examples for demonstration only; not a performance sample",
+  "sourcePath": "ml/data/negatives/sky/012.jpg",
+  "sourceSha256": "c63f9250a054e25048b10cf276780f0918aeb0c589590dfad7501b462ce86fd8",
+  "url": "https://commons.wikimedia.org/wiki/File:458877735f.jpg",
+  "title": "File:458877735f.jpg",
+  "author": "Splintercell10",
+  "license": "CC BY-SA 4.0",
+  "attributionNote": null,
+  "transformation": "RGB conversion and JPEG re-encoding quality 88; browser display/inference centre-crops and resizes"
+}

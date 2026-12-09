@@ -1,0 +1,17 @@
+{
+  "file": "paddy-brown-spot-2.jpg",
+  "trueClassCode": 7,
+  "predictedClassCode": 7,
+  "note": "Paddy brown spot \u2014 held-out test image, rice dataset \u2014 least confident correct example",
+  "confidence": 0.6484965085983276,
+  "belowAcceptFloor": false,
+  "selection": "Curated from held-out test examples for demonstration only; not a performance sample",
+  "sourcePath": "ml/data/rice/7/0128.jpg",
+  "sourceSha256": "7ea676ed0b79a13140359f2fe6182f669d9cbc26e2189d168354002f6534693c",
+  "url": "https://huggingface.co/datasets/Project-AgML/rice_leaf_bacterial_fungal",
+  "title": "Project-AgML/rice_leaf_bacterial_fungal",
+  "author": null,
+  "license": "CC-BY-4.0",
+  "attributionNote": "Individual photographer not supplied by dataset manifest",
+  "transformation": "RGB conversion and JPEG re-encoding quality 88; browser display/inference centre-crops and resizes"
+}

@@ -1,0 +1,203 @@
+[
+  {
+    "route": "/api/command",
+    "body": {
+      "nodeId": 1,
+      "valve": "close",
+      "siren": false,
+      "water": false
+    },
+    "response": {
+      "ok": true,
+      "command": {
+        "nodeId": 1,
+        "siren": false,
+        "valve": "close",
+        "water": false,
+        "updatedAt": 1795520475363,
+        "sirenUntil": null,
+        "valveUntil": null
+      },
+      "appliedLitres": 0
+    }
+  },
+  {
+    "route": "/api/deterrence",
+    "body": {
+      "nodeId": 1,
+      "action": "stop"
+    },
+    "response": {
+      "ok": true,
+      "state": {
+        "nodeId": 1,
+        "siren": false,
+        "strobe": false,
+        "until": null,
+        "pattern": null,
+        "mode": "manual",
+        "autoArmed": false,
+        "updatedAt": 1795520475398
+      },
+      "events": [],
+      "batteryCostPct": 0
+    }
+  },
+  {
+    "route": "/api/deterrence",
+    "body": {
+      "nodeId": 1,
+      "action": "auto",
+      "autoArmed": false
+    },
+    "response": {
+      "ok": true,
+      "state": {
+        "nodeId": 1,
+        "siren": false,
+        "strobe": false,
+        "until": null,
+        "pattern": null,
+        "mode": "manual",
+        "autoArmed": false,
+        "updatedAt": 1795520475405
+      },
+      "events": [],
+      "batteryCostPct": 0
+    }
+  },
+  {
+    "route": "/api/command",
+    "body": {
+      "nodeId": 2,
+      "valve": "close",
+      "siren": false,
+      "water": false
+    },
+    "response": {
+      "ok": true,
+      "command": {
+        "nodeId": 2,
+        "siren": false,
+        "valve": "close",
+        "water": false,
+        "updatedAt": 1795520475412,
+        "sirenUntil": null,
+        "valveUntil": null
+      },
+      "appliedLitres": 0
+    }
+  },
+  {
+    "route": "/api/deterrence",
+    "body": {
+      "nodeId": 2,
+      "action": "stop"
+    },
+    "response": {
+      "ok": true,
+      "state": {
+        "nodeId": 2,
+        "siren": false,
+        "strobe": false,
+        "until": null,
+        "pattern": null,
+        "mode": "manual",
+        "autoArmed": false,
+        "updatedAt": 1795520475430
+      },
+      "events": [],
+      "batteryCostPct": 0
+    }
+  },
+  {
+    "route": "/api/deterrence",
+    "body": {
+      "nodeId": 2,
+      "action": "auto",
+      "autoArmed": false
+    },
+    "response": {
+      "ok": true,
+      "state": {
+        "nodeId": 2,
+        "siren": false,
+        "strobe": false,
+        "until": null,
+        "pattern": null,
+        "mode": "manual",
+        "autoArmed": false,
+        "updatedAt": 1795520475436
+      },
+      "events": [],
+      "batteryCostPct": 0
+    }
+  },
+  {
+    "route": "/api/command",
+    "body": {
+      "nodeId": 3,
+      "valve": "close",
+      "siren": false,
+      "water": false
+    },
+    "response": {
+      "ok": true,
+      "command": {
+        "nodeId": 3,
+        "siren": false,
+        "valve": "close",
+        "water": false,
+        "updatedAt": 1795520475443,
+        "valveUntil": null,
+        "sirenUntil": null
+      },
+      "appliedLitres": 0
+    }
+  },
+  {
+    "route": "/api/deterrence",
+    "body": {
+      "nodeId": 3,
+      "action": "stop"
+    },
+    "response": {
+      "ok": true,
+      "state": {
+        "nodeId": 3,
+        "siren": false,
+        "strobe": false,
+        "until": null,
+        "pattern": null,
+        "mode": "manual",
+        "autoArmed": false,
+        "updatedAt": 1795520475450
+      },
+      "events": [],
+      "batteryCostPct": 0
+    }
+  },
+  {
+    "route": "/api/deterrence",
+    "body": {
+      "nodeId": 3,
+      "action": "auto",
+      "autoArmed": false
+    },
+    "response": {
+      "ok": true,
+      "state": {
+        "nodeId": 3,
+        "siren": false,
+        "strobe": false,
+        "until": null,
+        "pattern": null,
+        "mode": "manual",
+        "autoArmed": false,
+        "updatedAt": 1795520475458
+      },
+      "events": [],
+      "batteryCostPct": 0
+    }
+  }
+]

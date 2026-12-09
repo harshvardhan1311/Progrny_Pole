@@ -1,0 +1,17 @@
+{
+  "file": "not-a-leaf-soil-1.jpg",
+  "trueClassCode": 6,
+  "predictedClassCode": 6,
+  "note": "Bare soil \u2014 the model must refuse a diagnosis",
+  "confidence": 0.9999967813491821,
+  "belowAcceptFloor": false,
+  "selection": "Curated from held-out test examples for demonstration only; not a performance sample",
+  "sourcePath": "ml/data/negatives/soil/045.jpg",
+  "sourceSha256": "6533cdda7b824ade83dc0d993684f2001908b69c327ff23505ff305413b790ab",
+  "url": "https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_712_Soil_Profiling_India.jpg",
+  "title": "File:CSIRO ScienceImage 712 Soil Profiling India.jpg",
+  "author": "T.Grove, CSIRO",
+  "license": "CC BY 3.0",
+  "attributionNote": null,
+  "transformation": "RGB conversion and JPEG re-encoding quality 88; browser display/inference centre-crops and resizes"
+}

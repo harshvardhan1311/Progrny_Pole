@@ -1,0 +1,10 @@
+{
+  "testAccuracy": 0.9241,
+  "testMacroF1": 0.9287,
+  "testCalibratedECE": 0.0582,
+  "testBrowserPolicyCoverage": 0.7785,
+  "testBrowserPolicyAcceptedAccuracy": 0.9268,
+  "splitSha256": "9415f2b301f8e25b22dae011d86dc2555b79a5eef9279dc41dfa8751b65a10f3",
+  "headSha256": "8637ea1dbaa72bdb7738b85fce98b9c9a2493583a2caeeb80b1bb2777e1b8c80",
+  "policy": "Exported rounded head; PIL/CPU all-class test accuracy and full browser abstention policy. Production RGB resize is tested against PIL; native decoding and floating-point runtimes may differ."
+}

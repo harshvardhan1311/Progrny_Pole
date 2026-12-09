@@ -1,0 +1,567 @@
+{
+  "passed": 13,
+  "failed": 0,
+  "accept_floor": 0.63,
+  "scope": "Frozen release fixtures only; not universal JPEG decode or phone performance",
+  "records": [
+    {
+      "file": "paddy-blast-1.jpg",
+      "dimensions": [
+        240,
+        320
+      ],
+      "decode_byte_equal": true,
+      "sampler_byte_equal": true,
+      "tensor_max_abs_delta": 3.5762786865234375e-07,
+      "cpu_wasm_probability_max_abs_delta": 5.183830042998494e-08,
+      "cpu_confidence": 0.9982324242591858,
+      "diagnosis": {
+        "id": "diag-mx0rtt27-s4xh77",
+        "plotId": "plot-c",
+        "poleId": "pole-3",
+        "classCode": 3,
+        "confidence": 0.9982323724208854,
+        "abstained": false,
+        "oodScore": 0.10245746862232641,
+        "top3": [
+          {
+            "classCode": 3,
+            "label": "Paddy leaf blast",
+            "p": 0.9982323724208854
+          },
+          {
+            "classCode": 4,
+            "label": "Paddy bacterial blight",
+            "p": 0.001423417694535829
+          },
+          {
+            "classCode": 7,
+            "label": "Paddy brown spot",
+            "p": 0.0002376253737494667
+          }
+        ],
+        "latencyMs": 110,
+        "source": "demo",
+        "imageRef": "/api/shot/diag-mx0rtt27-s4xh77?v=15721",
+        "timestamp": 1795892167539,
+        "className": "Paddy leaf blast"
+      }
+    },
+    {
+      "file": "paddy-blast-2.jpg",
+      "dimensions": [
+        268,
+        320
+      ],
+      "decode_byte_equal": true,
+      "sampler_byte_equal": true,
+      "tensor_max_abs_delta": 4.76837158203125e-07,
+      "cpu_wasm_probability_max_abs_delta": 4.3305120084324855e-07,
+      "cpu_confidence": 0.47041550278663635,
+      "diagnosis": {
+        "id": "diag-mx0rtylb-904wvl",
+        "plotId": "plot-c",
+        "poleId": "pole-3",
+        "classCode": 3,
+        "confidence": 0.4704159358378372,
+        "abstained": true,
+        "oodScore": 0.10879188207375146,
+        "top3": [
+          {
+            "classCode": 3,
+            "label": "Paddy leaf blast",
+            "p": 0.4704159358378372
+          },
+          {
+            "classCode": 7,
+            "label": "Paddy brown spot",
+            "p": 0.4098497916663084
+          },
+          {
+            "classCode": 4,
+            "label": "Paddy bacterial blight",
+            "p": 0.11759806561443203
+          }
+        ],
+        "latencyMs": 143,
+        "source": "demo",
+        "imageRef": "/api/shot/diag-mx0rtylb-904wvl?v=19713",
+        "timestamp": 1795892174713,
+        "className": "Paddy leaf blast"
+      }
+    },
+    {
+      "file": "paddy-blight-1.jpg",
+      "dimensions": [
+        240,
+        320
+      ],
+      "decode_byte_equal": true,
+      "sampler_byte_equal": true,
+      "tensor_max_abs_delta": 4.76837158203125e-07,
+      "cpu_wasm_probability_max_abs_delta": 4.670952735708056e-08,
+      "cpu_confidence": 0.9999246597290039,
+      "diagnosis": {
+        "id": "diag-mx0ru38l-lwlj1j",
+        "plotId": "plot-c",
+        "poleId": "pole-3",
+        "classCode": 4,
+        "confidence": 0.9999246130194765,
+        "abstained": false,
+        "oodScore": 0.08235279575582011,
+        "top3": [
+          {
+            "classCode": 4,
+            "label": "Paddy bacterial blight",
+            "p": 0.9999246130194765
+          },
+          {
+            "classCode": 7,
+            "label": "Paddy brown spot",
+            "p": 5.53150658327586e-05
+          },
+          {
+            "classCode": 3,
+            "label": "Paddy leaf blast",
+            "p": 1.0606915271952487e-05
+          }
+        ],
+        "latencyMs": 92,
+        "source": "demo",
+        "imageRef": "/api/shot/diag-mx0ru38l-lwlj1j?v=16880",
+        "timestamp": 1795892180730,
+        "className": "Paddy bacterial blight"
+      }
+    },
+    {
+      "file": "paddy-blight-2.jpg",
+      "dimensions": [
+        240,
+        320
+      ],
+      "decode_byte_equal": true,
+      "sampler_byte_equal": true,
+      "tensor_max_abs_delta": 7.152557373046875e-07,
+      "cpu_wasm_probability_max_abs_delta": 3.431662098929422e-07,
+      "cpu_confidence": 0.6555842757225037,
+      "diagnosis": {
+        "id": "diag-mx0ru7hv-qzyn4j",
+        "plotId": "plot-c",
+        "poleId": "pole-3",
+        "classCode": 4,
+        "confidence": 0.6555839325562938,
+        "abstained": false,
+        "oodScore": 0.08308151472097469,
+        "top3": [
+          {
+            "classCode": 4,
+            "label": "Paddy bacterial blight",
+            "p": 0.6555839325562938
+          },
+          {
+            "classCode": 3,
+            "label": "Paddy leaf blast",
+            "p": 0.20539552181926457
+          },
+          {
+            "classCode": 7,
+            "label": "Paddy brown spot",
+            "p": 0.13782244121076376
+          }
+        ],
+        "latencyMs": 129,
+        "source": "demo",
+        "imageRef": "/api/shot/diag-mx0ru7hv-qzyn4j?v=15716",
+        "timestamp": 1795892186242,
+        "className": "Paddy bacterial blight"
+      }
+    },
+    {
+      "file": "paddy-brown-spot-1.jpg",
+      "dimensions": [
+        320,
+        240
+      ],
+      "decode_byte_equal": true,
+      "sampler_byte_equal": true,
+      "tensor_max_abs_delta": 4.76837158203125e-07,
+      "cpu_wasm_probability_max_abs_delta": 1.261890492099127e-08,
+      "cpu_confidence": 0.9999629259109497,
+      "diagnosis": {
+        "id": "diag-mx0rubv2-0bqccy",
+        "plotId": "plot-c",
+        "poleId": "pole-3",
+        "classCode": 7,
+        "confidence": 0.9999629132920448,
+        "abstained": false,
+        "oodScore": 0.19146000623179849,
+        "top3": [
+          {
+            "classCode": 7,
+            "label": "Paddy brown spot",
+            "p": 0.9999629132920448
+          },
+          {
+            "classCode": 0,
+            "label": "Healthy",
+            "p": 2.6973998218946488e-05
+          },
+          {
+            "classCode": 6,
+            "label": "Not a leaf",
+            "p": 7.6876102810886e-06
+          }
+        ],
+        "latencyMs": 94,
+        "source": "demo",
+        "imageRef": "/api/shot/diag-mx0rubv2-0bqccy?v=16723",
+        "timestamp": 1795892191907,
+        "className": "Paddy brown spot"
+      }
+    },
+    {
+      "file": "paddy-brown-spot-2.jpg",
+      "dimensions": [
+        240,
+        320
+      ],
+      "decode_byte_equal": true,
+      "sampler_byte_equal": true,
+      "tensor_max_abs_delta": 3.5762786865234375e-07,
+      "cpu_wasm_probability_max_abs_delta": 9.343907568792886e-07,
+      "cpu_confidence": 0.6482967138290405,
+      "diagnosis": {
+        "id": "diag-mx0rugbu-aardv5",
+        "plotId": "plot-c",
+        "poleId": "pole-3",
+        "classCode": 7,
+        "confidence": 0.6482976482197974,
+        "abstained": false,
+        "oodScore": 0.09243466675492362,
+        "top3": [
+          {
+            "classCode": 7,
+            "label": "Paddy brown spot",
+            "p": 0.6482976482197974
+          },
+          {
+            "classCode": 3,
+            "label": "Paddy leaf blast",
+            "p": 0.29956886902187024
+          },
+          {
+            "classCode": 4,
+            "label": "Paddy bacterial blight",
+            "p": 0.046858086205551396
+          }
+        ],
+        "latencyMs": 101,
+        "source": "demo",
+        "imageRef": "/api/shot/diag-mx0rugbu-aardv5?v=15990",
+        "timestamp": 1795892197688,
+        "className": "Paddy brown spot"
+      }
+    },
+    {
+      "file": "healthy-rice-1.jpg",
+      "dimensions": [
+        240,
+        320
+      ],
+      "decode_byte_equal": true,
+      "sampler_byte_equal": true,
+      "tensor_max_abs_delta": 7.152557373046875e-07,
+      "cpu_wasm_probability_max_abs_delta": 6.486005832417874e-08,
+      "cpu_confidence": 0.999880313873291,
+      "diagnosis": {
+        "id": "diag-mx0rukpt-c5mvuq",
+        "plotId": "plot-c",
+        "poleId": "pole-3",
+        "classCode": 0,
+        "confidence": 0.9998802490132327,
+        "abstained": false,
+        "oodScore": 0.10852337731823514,
+        "top3": [
+          {
+            "classCode": 0,
+            "label": "Healthy",
+            "p": 0.9998802490132327
+          },
+          {
+            "classCode": 7,
+            "label": "Paddy brown spot",
+            "p": 8.797956745171349e-05
+          },
+          {
+            "classCode": 3,
+            "label": "Paddy leaf blast",
+            "p": 2.8746857134180742e-05
+          }
+        ],
+        "latencyMs": 107,
+        "source": "demo",
+        "imageRef": "/api/shot/diag-mx0rukpt-c5mvuq?v=9357",
+        "timestamp": 1795892203386,
+        "className": "Healthy"
+      }
+    },
+    {
+      "file": "healthy-rice-2.jpg",
+      "dimensions": [
+        240,
+        320
+      ],
+      "decode_byte_equal": true,
+      "sampler_byte_equal": true,
+      "tensor_max_abs_delta": 4.76837158203125e-07,
+      "cpu_wasm_probability_max_abs_delta": 7.305109078759031e-07,
+      "cpu_confidence": 0.5925880074501038,
+      "diagnosis": {
+        "id": "diag-mx0rupem-grkem2",
+        "plotId": "plot-c",
+        "poleId": "pole-3",
+        "classCode": 0,
+        "confidence": 0.5925873197083583,
+        "abstained": true,
+        "oodScore": 0.095284590872725,
+        "top3": [
+          {
+            "classCode": 0,
+            "label": "Healthy",
+            "p": 0.5925873197083583
+          },
+          {
+            "classCode": 7,
+            "label": "Paddy brown spot",
+            "p": 0.40535853838558744
+          },
+          {
+            "classCode": 3,
+            "label": "Paddy leaf blast",
+            "p": 0.001190311758849867
+          }
+        ],
+        "latencyMs": 97,
+        "source": "demo",
+        "imageRef": "/api/shot/diag-mx0rupem-grkem2?v=18596",
+        "timestamp": 1795892209468,
+        "className": "Healthy"
+      }
+    },
+    {
+      "file": "low-confidence-rice-1.jpg",
+      "dimensions": [
+        268,
+        320
+      ],
+      "decode_byte_equal": true,
+      "sampler_byte_equal": true,
+      "tensor_max_abs_delta": 4.76837158203125e-07,
+      "cpu_wasm_probability_max_abs_delta": 4.3305120084324855e-07,
+      "cpu_confidence": 0.47041550278663635,
+      "diagnosis": {
+        "id": "diag-mx0rutq2-dh7vcr",
+        "plotId": "plot-c",
+        "poleId": "pole-3",
+        "classCode": 3,
+        "confidence": 0.4704159358378372,
+        "abstained": true,
+        "oodScore": 0.10879188207375146,
+        "top3": [
+          {
+            "classCode": 3,
+            "label": "Paddy leaf blast",
+            "p": 0.4704159358378372
+          },
+          {
+            "classCode": 7,
+            "label": "Paddy brown spot",
+            "p": 0.4098497916663084
+          },
+          {
+            "classCode": 4,
+            "label": "Paddy bacterial blight",
+            "p": 0.11759806561443203
+          }
+        ],
+        "latencyMs": 92,
+        "source": "demo",
+        "imageRef": "/api/shot/diag-mx0rutq2-dh7vcr?v=19713",
+        "timestamp": 1795892215056,
+        "className": "Paddy leaf blast"
+      }
+    },
+    {
+      "file": "not-a-leaf-soil-1.jpg",
+      "dimensions": [
+        320,
+        211
+      ],
+      "decode_byte_equal": true,
+      "sampler_byte_equal": true,
+      "tensor_max_abs_delta": 7.152557373046875e-07,
+      "cpu_wasm_probability_max_abs_delta": 4.3004926064682536e-08,
+      "cpu_confidence": 0.9999967813491821,
+      "diagnosis": {
+        "id": "diag-mx0ruxo0-cjzf97",
+        "plotId": "plot-c",
+        "poleId": "pole-3",
+        "classCode": 6,
+        "confidence": 0.9999967383442561,
+        "abstained": true,
+        "oodScore": 0.2616118886308839,
+        "top3": [
+          {
+            "classCode": 6,
+            "label": "Not a leaf",
+            "p": 0.9999967383442561
+          },
+          {
+            "classCode": 7,
+            "label": "Paddy brown spot",
+            "p": 2.6928491539192795e-06
+          },
+          {
+            "classCode": 0,
+            "label": "Healthy",
+            "p": 5.202108040737591e-07
+          }
+        ],
+        "latencyMs": 84,
+        "source": "demo",
+        "imageRef": "/api/shot/diag-mx0ruxo0-cjzf97?v=22812",
+        "timestamp": 1795892220169,
+        "className": "Not a leaf"
+      }
+    },
+    {
+      "file": "not-a-leaf-wall-1.jpg",
+      "dimensions": [
+        320,
+        232
+      ],
+      "decode_byte_equal": true,
+      "sampler_byte_equal": true,
+      "tensor_max_abs_delta": 7.152557373046875e-07,
+      "cpu_wasm_probability_max_abs_delta": 7.0300023580216475e-09,
+      "cpu_confidence": 0.9997597336769104,
+      "diagnosis": {
+        "id": "diag-mx0rv1u6-fe255n",
+        "plotId": "plot-c",
+        "poleId": "pole-3",
+        "classCode": 6,
+        "confidence": 0.9997597407069128,
+        "abstained": true,
+        "oodScore": 0.23248951380028893,
+        "top3": [
+          {
+            "classCode": 6,
+            "label": "Not a leaf",
+            "p": 0.9997597407069128
+          },
+          {
+            "classCode": 0,
+            "label": "Healthy",
+            "p": 0.0001434947272787516
+          },
+          {
+            "classCode": 7,
+            "label": "Paddy brown spot",
+            "p": 8.180280707344418e-05
+          }
+        ],
+        "latencyMs": 92,
+        "source": "demo",
+        "imageRef": "/api/shot/diag-mx0rv1u6-fe255n?v=18516",
+        "timestamp": 1795892225573,
+        "className": "Not a leaf"
+      }
+    },
+    {
+      "file": "not-a-leaf-hand-1.jpg",
+      "dimensions": [
+        320,
+        213
+      ],
+      "decode_byte_equal": true,
+      "sampler_byte_equal": true,
+      "tensor_max_abs_delta": 7.152557373046875e-07,
+      "cpu_wasm_probability_max_abs_delta": 1.6802029767504223e-08,
+      "cpu_confidence": 0.9999995231628418,
+      "diagnosis": {
+        "id": "diag-mx0rv5rl-ypjd0a",
+        "plotId": "plot-c",
+        "poleId": "pole-3",
+        "classCode": 6,
+        "confidence": 0.9999995399648716,
+        "abstained": true,
+        "oodScore": 0.2816675925910931,
+        "top3": [
+          {
+            "classCode": 6,
+            "label": "Not a leaf",
+            "p": 0.9999995399648716
+          },
+          {
+            "classCode": 4,
+            "label": "Paddy bacterial blight",
+            "p": 2.87526659966832e-07
+          },
+          {
+            "classCode": 7,
+            "label": "Paddy brown spot",
+            "p": 1.519858565848097e-07
+          }
+        ],
+        "latencyMs": 84,
+        "source": "demo",
+        "imageRef": "/api/shot/diag-mx0rv5rl-ypjd0a?v=20821",
+        "timestamp": 1795892230663,
+        "className": "Not a leaf"
+      }
+    },
+    {
+      "file": "not-a-leaf-sky-1.jpg",
+      "dimensions": [
+        320,
+        212
+      ],
+      "decode_byte_equal": true,
+      "sampler_byte_equal": true,
+      "tensor_max_abs_delta": 7.152557373046875e-07,
+      "cpu_wasm_probability_max_abs_delta": 4.174155987524131e-08,
+      "cpu_confidence": 0.9999983310699463,
+      "diagnosis": {
+        "id": "diag-mx0rv9tn-61fjps",
+        "plotId": "plot-c",
+        "poleId": "pole-3",
+        "classCode": 6,
+        "confidence": 0.9999983728115062,
+        "abstained": true,
+        "oodScore": 0.27785306718838043,
+        "top3": [
+          {
+            "classCode": 6,
+            "label": "Not a leaf",
+            "p": 0.9999983728115062
+          },
+          {
+            "classCode": 4,
+            "label": "Paddy bacterial blight",
+            "p": 9.66188643864918e-07
+          },
+          {
+            "classCode": 0,
+            "label": "Healthy",
+            "p": 5.647491575530603e-07
+          }
+        ],
+        "latencyMs": 99,
+        "source": "demo",
+        "imageRef": "/api/shot/diag-mx0rv9tn-61fjps?v=18545",
+        "timestamp": 1795892235923,
+        "className": "Not a leaf"
+      }
+    }
+  ]
+}

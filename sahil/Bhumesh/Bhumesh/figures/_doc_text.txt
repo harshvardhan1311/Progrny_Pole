@@ -1,0 +1,1749 @@
+BHUMESH  •  Har khet, ek dimaag
+BHUMESH
+Har khet, ek dimaag — every field, one mind
+A solar-powered network of smart field poles that watches the crop, decides on the 
+spot, and speaks to the farmer in her own language
+What this document is.  BHUMESH is an edge-AI precision-agriculture system for Indian 
+smallholder farms. Solar poles stand in the field, sense soil and air, photograph leaves, and 
+diagnose disease on the pole itself — without needing the internet. A low-power radio mesh 
+carries only small answers back to a gateway. The cloud keeps each plot's memory, forecasts 
+water and disease risk, and talks to the farmer by voice in Hindi and Dogri. This document 
+explains the whole system, part by part, how each part works, what it costs, how it will be tested, 
+and what is still an open question. Every number that is an estimate is labelled as an estimate. 
+Every number that must be measured is labelled as to be measured. Nothing in this document is 
+presented as a result before it is measured.
+Prepared for competition submission  •  11 November 2026
+BHUMESH — Project Document  •  11 November 2026  •  Page 1
+BHUMESH  •  Har khet, ek dimaag
+Document control
+Item Detail
+Document BHUMESH — Project Document
+Date 11 November 2026
+Version 1.0
+Pilot setting Jammu district, Jammu & Kashmir. Wheat (Rabi) + 
+paddy (Kharif); mustard as a secondary crop. Voice 
+advisory in Hindi and Dogri first. This is the pilot 
+setting used for every crop-specific number in this 
+document — crop coefficients, disease models, 
+fertiliser tables and variety lists. If the pilot moves to 
+another district or crop, those tables change; the 
+architecture does not.
+How to read this document Sections 1–4 say what BHUMESH is and why it 
+matters. Sections 5–7 say how it is built. Section 8 says 
+how every function works, step by step. Section 9 is 
+the AI/ML core — the part that makes this project 
+new. Sections 10–12 cover data, software and the pilot 
+plan. Section 13 says honestly what is new and what is 
+not. Appendix B gives the equations used.
+Team roles To be filled in before submission (see Section 14.3).
+Status of numbers Three labels are used throughout: ESTIMATE (a costed 
+or calculated figure, to be confirmed by quotation or 
+measurement), TO BE MEASURED (a target for the 
+pilot — not a result), and DESIGN CHOICE (a decision 
+taken for a stated reason, which a reader may 
+disagree with and still follow).
+Contents
+1   Executive summary  —  page 3
+2   The problem — Indian smallholder farming, in plain numbers  —  page 4
+3   The idea in one page  —  page 5
+4   System overview  —  page 6
+5   A day in the field — how BHUMESH works, hour by hour  —  page 7
+6   The Smart Agro Pole — concept design  —  page 9
+7   Hardware and circuits  —  page 11
+8   How each part works  —  page 16
+9   The AI/ML core — what is new  —  page 25
+10   Data, training and validation  —  page 31
+11   Software  —  page 34
+12   Pilot plan  —  page 35
+13   Why this is new — and what is not  —  page 37
+14   Roadmap, cost and sustainability  —  page 38
+References     —  page 39
+Appendix A   Glossary in plain words  —  page 40
+Appendix B   Equations  —  page 41
+List of figures
+Figure 1 — Concept illustration: poles in a wheat field at dusk
+BHUMESH — Project Document  •  11 November 2026  •  Page 2
+BHUMESH  •  Har khet, ek dimaag
+Figure 2 — Full system architecture: pole to farmer, with data sizes and timing
+Figure 3 — Smart Agro Pole: concept design, front and side elevation
+Figure 4 — Pole block diagram: what sits on one pole
+Figure 5 — Pole circuit schematic, Sheet 1 of 2: power
+Figure 6 — Pole circuit schematic, Sheet 2 of 2: controller and sensors
+Figure 7 — Sensor wiring and pin map
+Figure 8 — Edge-AI vision pipeline: a photo becomes a two-byte answer
+Figure 9 — LoRa frame and slot timeline
+Figure 10 — Digital Field Identity: one plot, remembered across seasons
+Figure 11 — Irrigation decision flow
+Figure 12 — Wind-stretched alert ellipse versus a fixed circle
+Figure 13 — Federated learning loop (Wi-Fi / 4G transport)
+Figure 14 — Digital-twin calibration loop
+Figure 15 — Sticky-trap pest counting flow
+Figure 16 — Spray-window optimiser flow
+Figure 17 — Judge demo: a three-pole mini-field on one table
+Figure 18 — Power budget chart
+Figure 19 — LoRa time-on-air chart
+1  Executive summary
+Most Indian farms are small. About 86 in every 100 holdings are under two hectares, and the 
+average holding is just over one hectare. On a farm that size, a farmer cannot afford a tractor full 
+of sensors, a drone, or a monthly data plan for every device in the field. What she can afford — if 
+the price is right — is a small solar pole that stands in her field, watches the soil and the crop, and 
+tells her, in her own language, when to water, when to feed the crop, and when disease is 
+coming.
+BHUMESH is that pole, multiplied into a network. The name joins two words: Bhu, earth, and 
+mesh, the network the poles form. One pole is a sensor post. Ten poles in a village are a nervous 
+system for the village's fields. Each pole is solar-powered, needs no SIM card and no mains 
+power, and does its hardest job — looking at a leaf and deciding whether it is diseased — on the 
+pole itself, in under a second, using a small neural network that runs on a chip the size of a 
+postage stamp. Only the answer travels by radio: two bytes, a disease code and a confidence 
+score. A photograph, which would take hours to send over that radio, never leaves the pole 
+unless a human expert asks for it.
+The cloud side of BHUMESH does what a pole cannot. It remembers every plot across seasons — 
+its soil test, its water history, its diseases, its yields — in a record called a Digital Field Identity. It 
+turns weather and satellite data into a daily water need for the crop, using the FAO-56 method 
+agronomists actually use, not a guess from one damp soil reading. It reads the farmer's Soil 
+Health Card, the free government lab test, and turns it into a fertiliser dose with a range and a 
+confidence, never a single magic number. And it speaks: a farmer can ask a question in Dogri or 
+Hindi by voice, and get an answer grounded in her own plot's data and in the ICAR package of 
+practices, with the source spoken aloud.
+Three things make BHUMESH new, and this document proves each one rather than asserting it. 
+First, disease alerts that follow the wind: when a pole confirms an infection, the warning is a 
+stretched ellipse downwind, not a circle, because spores travel with the wind. Second, a diagnosis 
+that knows when it does not know: the model reports a calibrated confidence, and when it is 
+unsure it abstains and sends the case to a human expert instead of guessing. Third, poles that 
+learn from each other without ever sending a photograph away: small model updates travel over 
+BHUMESH — Project Document  •  11 November 2026  •  Page 3
+BHUMESH  •  Har khet, ek dimaag
+Wi-Fi and 4G at the gateway, never over the low-power radio, and are averaged in the cloud. 
+Around those three sit a physics-informed field twin that is re-calibrated by what the poles 
+actually measure, a sticky-trap pest counter, a seed-variety ranker, and a spray-window adviser — 
+each with a named dataset, a baseline it must beat, and a number that would count as failure.
+BHUMESH is designed to be affordable at smallholder scale: one pole serves two to five acres, a 
+village shares a gateway, and the prototype pole is estimated at about Rs. 6,920, with a volume 
+path to Rs. 4,500–5,000. That is still above the Rs. 5,000 target, and this document says so plainly, 
+with the costs that must fall to get there. The pilot is planned in Jammu district, over two full 
+seasons, with pass/fail numbers written down before a single pole goes into the ground — 
+including what counts as a failed pilot. That is the standard this document holds itself to: every 
+claim has a test, and every test has a number.
+2  The problem — Indian smallholder 
+farming, in plain numbers
+2.1  Small farms, thin margins
+India has about 146 million farm holdings. About 86.2% of them are small or marginal, under two 
+hectares. The average holding is 1.08 hectares; a marginal farmer, under one hectare, averages 
+0.38 hectares. Roughly 70% of farmers work less than one hectare. Any technology that costs a 
+lakh per farm, or needs a technician to visit every week, simply does not fit this reality. It must be 
+cheap per acre, it must run itself, and it must pay for itself in water, fertiliser or crop saved — in 
+rupees per acre, not in dashboard screenshots.
+2.2  Water is the most expensive guess
+Agriculture uses about 70% of the world's freshwater. In India, flood irrigation — the common 
+method — runs at roughly 38–60% efficiency, against 70–90% for drip and sprinkler systems. The 
+difference is water that never reaches the root zone. A farmer decides when to irrigate mostly by 
+looking at the soil and by habit, because the correct calculation — how much water the crop 
+actually used yesterday — needs wind, sunlight, humidity and temperature together, and no 
+small farm measures those. BHUMESH exists to make that calculation cheap and automatic, and 
+to meter the water it saves, so the saving is a measured number and not a slogan.
+2.3  Disease is seen too late
+By the time a farmer can see blight or rust with the naked eye, the infection has usually been 
+spreading for days, and the neighbours' fields are already at risk. Laboratory-trained image 
+models report very high accuracy on clean laboratory photographs, then lose twenty to sixty 
+percentage points on real field photographs — different light, different background, different 
+camera. A system that quotes a laboratory number as if it were a field number is misleading its 
+users. BHUMESH is built around that fact: the model is trained on field photographs, tested on 
+field photographs from villages it has never seen, and required to say 'I do not know' when it is 
+unsure.
+2.4  Advice exists, but it does not know this field
+India already has large public advisory systems — the National Pest Surveillance System, Bharat-
+VISTAAR, Krishi-DSS, the Soil Health Card scheme. They are real and useful, and BHUMESH does 
+not duplicate them. What they cannot do is know one particular plot: its soil test, its sowing date, 
+its variety, how wet its soil was yesterday, and what disease was found on its leaves last week. 
+BHUMESH — Project Document  •  11 November 2026  •  Page 4
+BHUMESH  •  Har khet, ek dimaag
+That is the gap BHUMESH fills. It is a field instrument first and an advisory second, and it plugs 
+into the public systems rather than rebuilding them — Farmer ID for identity, the Soil Health Card 
+for soil truth, Krishi-DSS as the national satellite layer, Bhashini for language, Agmarknet for 
+mandi prices.
+2.5  The connectivity picture, stated honestly
+It is often said that villages have no connectivity, and that is why a system like this needs its own 
+radio network. That is no longer accurate. By May 2025, 97.65% of India's villages had mobile 
+coverage and 96.80% had 4G. The case for BHUMESH's own radio mesh is different and narrower, 
+and this document states it that way: a pole sits inside a crop canopy, a metre or two above the 
+ground, often a kilometre or more from the nearest house, and it sends a few dozen bytes every 
+fifteen minutes. One SIM card per pole would cost more over three years than the pole's radio, 
+and a phone network is not designed for a hundred tiny devices waking in a field at the same 
+time. The mesh exists because the traffic is tiny and the field is far from the house — not because 
+the village is offline.
+3  The idea in one page
+BHUMESH is a network of solar Smart Agro Poles. Each pole stands in a field and does four jobs: it 
+senses the soil and the air, it photographs leaves and diagnoses disease on the spot, it talks to its 
+neighbour poles over a low-power radio mesh, and — when the cloud tells it to — it opens an 
+irrigation valve for a metered number of minutes. A gateway at the edge of the village collects the 
+poles' small answers and forwards them over 4G or Wi-Fi. The cloud keeps each plot's history, 
+runs the water, disease and fertiliser calculations, and talks to the farmer by voice and to an 
+expert when the machine is unsure.
+Figure 1 — Concept illustration: BHUMESH poles in a wheat field at dusk in the Jammu foothills. A farmer checks the field 
+on his phone while a pole at the edge of the field flashes its strobe at approaching animals. This is an illustration of the 
+intended deployment, not a photograph of a built system.
+The one rule that shapes everything in this design is simple: heavy work happens where it is 
+cheapest. Looking at a photograph is heavy, so it happens on the pole, where the photograph 
+already is. Sending a photograph is expensive over a low-power radio, so it never happens 
+BHUMESH — Project Document  •  11 November 2026  •  Page 5
+BHUMESH  •  Har khet, ek dimaag
+routinely — only a two-byte answer travels. Remembering seasons, forecasting disease, and 
+explaining advice in Dogri are heavy in a different way — they need data and language models — 
+so they happen in the cloud, where that data lives. Nothing in BHUMESH sends a large file over a 
+small pipe, and nothing asks a small chip to do a large computer's job. Every design decision in 
+the rest of this document follows from that rule.
+Question a farmer asks What BHUMESH answers, and how
+Is my crop sick? The pole photographs a leaf, diagnoses it on the spot, 
+and reports a disease code and a confidence. If 
+confidence is low, it says so and asks an expert.
+How much water does it need today? The cloud computes the crop's water use from 
+weather, satellite greenness and soil moisture, and 
+schedules the valve for a metered number of minutes.
+How much fertiliser, and when? The Soil Health Card lab values set the baseline; the 
+pole's soil readings and the crop's growth stage set 
+the timing of each split dose, as a range with a 
+confidence.
+Is disease coming to my field? If a neighbour pole confirms an infection, the wind-
+stretched alert tells this farmer whether her field is 
+downwind and at risk — and what to watch for.
+Am I eligible for a scheme? The matcher says which schemes look like a likely 
+match, what documents they need, and where to 
+verify — it never promises eligibility.
+What should I spray, and when? The spray-window adviser names the best three-hour 
+window, or advises not to spray at all if disease 
+pressure is low.
+4  System overview
+4.1  The four layers
+Figure 2 — Full system architecture. Every arrow carries its data type, size and timing. Photographs stay on the pole. 
+Model updates travel over Wi-Fi and 4G only, never over LoRa.
+BHUMESH has four layers, and each layer has one job.
+ Layer 1 — the pole. The pole watches, senses and decides on the spot. 
+BHUMESH — Project Document  •  11 November 2026  •  Page 6
+BHUMESH  •  Har khet, ek dimaag
+ Layer 2 — the mesh. The mesh carries small answers between poles and to the gateway, and 
+carries valve commands back. 
+ Layer 3 — the gateway. The gateway collects, stores a local copy, and forwards over 4G or 
+Wi-Fi. It also re-scores uncertain photographs with a larger model than the pole can run. 
+ Layer 4 — the cloud. The cloud remembers, forecasts, explains and escalates. It holds the 
+Digital Field Identity, runs the twin, the disease-spread model and the scheme matcher, and 
+talks to farmers and experts. 
+4.2  What travels, and what does not
+Flow What Size / timing Transport
+Pole  gateway→ Telemetry: moisture, 
+temperature, humidity, 
+light, battery
+20–50 bytes, every 15 min LoRa IN865
+Pole  gateway→ Disease answer: class + 
+confidence
+2 bytes (+ header), on 
+event
+LoRa IN865
+Pole  gateway→ Alert: confirmed 
+infection, wind, severity
+Tens of bytes, on event LoRa IN865
+Gateway  pole→ Valve command, time-
+slot, model delta notice
+Tens of bytes, on demand LoRa IN865
+Pole  gateway→ Photograph for expert or 
+re-scoring
+Tens of kilobytes, only 
+when asked
+Wi-Fi (phone / gateway 
+visit)
+Pole  gateway→ Federated model update 
+(head only)
+15–50 KB per round, 
+weekly
+Wi-Fi only
+Gateway  cloud→ All telemetry, alerts, 
+model updates
+Batched, every 15 min 4G / Wi-Fi
+Cloud  farmer→ Voice answer, text, alert On demand Phone / IVR
+The table is the whole communication design in one place. If a line in this document ever implies 
+a photograph travelling over LoRa, or a model update travelling over LoRa, that line is wrong. 
+Photographs and model updates are too large for a radio that moves a few dozen bytes at a time 
+under a 1% duty-cycle limit. They travel over Wi-Fi and 4G, where bandwidth is cheap.
+4.3  What the farmer actually gets
+A farmer with BHUMESH on her field gets four things, and none of them needs her to read a 
+dashboard. First, a voice call or a voice message in Hindi or Dogri: today's water need, any 
+disease found, and the one action that matters today. Second, an alert when disease is confirmed 
+nearby and her field is downwind. Third, a short spoken answer when she asks a question — 
+what to spray, whether a scheme looks like a match, when the next irrigation is due — with the 
+source of the answer spoken aloud. Fourth, a record of her own plot that grows every season, so 
+advice next year is better than advice this year. A phone app and a web dashboard exist for the 
+farmer's children, the FPO and the expert — the farmer herself never has to open them.
+5  A day in the field — how BHUMESH 
+works, hour by hour
+A system is easier to judge as a day than as a diagram. This is one day in a Jammu wheat field in 
+March, with three poles, one gateway, and one farmer. Every step below is a real function of the 
+system, described in full in Section 8.
+Time What happens
+BHUMESH — Project Document  •  11 November 2026  •  Page 7
+BHUMESH  •  Har khet, ek dimaag
+05:30 The poles wake for the dawn cycle. Each pole reads 
+soil moisture at 15 and 45 cm, air temperature and 
+humidity, light and soil temperature, and sends a 20–
+50 byte frame to the gateway. The gateway forwards 
+the batch over 4G.
+06:00 The cloud computes today's water need: FAO-56 
+reference evapotranspiration from the weather 
+forecast, times the crop coefficient from the latest 
+Sentinel-2 greenness, checked against the soil-water 
+balance. The root zone is below the management-
+allowed depletion, so the scheduler sets a 40-minute 
+valve opening for Pole 2's plot, and logs the reason.
+06:15 The farmer gets a voice message in Dogri: 'Your 
+wheat needs water today. The valve will open at 07:00 
+for 40 minutes, about 800 litres. No disease was found 
+yesterday.' She does nothing — the valve opens on 
+schedule and the flow meter records the litres.
+09:00 Pole 3 photographs a leaf. The on-pole model says 
+'yellow rust, confidence 0.62'. That is below the trust 
+threshold, so the pole abstains: it does not guess. It 
+keeps the photograph and flags it for the gateway.
+09:20 The gateway's larger model re-scores the photograph 
+and agrees — rust, with higher confidence. The case 
+goes to the cloud, which checks the wind (north-
+westerly, 12 km/h) and the weather ahead (humid, 18–
+24 °C — favourable for rust). A Watch alert goes to the 
+three farms downwind. Pole 3's own farmer gets an 
+Alert with a photograph and a suggested action.
+11:00 A sticky trap card on Pole 1 is photographed. The 
+gateway counts 14 brown planthoppers, below the 
+economic threshold for this growth stage, so no spray 
+is advised. The count is logged against yesterday's 
+count, so only new arrivals are counted.
+14:00 The spray-window adviser looks at the next three 
+days: wind is strong this afternoon, rain is forecast 
+tomorrow evening. The best window is tomorrow 
+06:00–09:00. The farmer is told the window, and also 
+that disease pressure is currently low — spraying 
+today would be wasted money.
+17:30 A nilgai walks into the field edge near Pole 2. The PIR 
+sensor wakes the pole, which sounds the siren and 
+flashes the strobe in a randomised pattern. The 
+animal leaves. The event, the time and the sensor 
+reading are logged — the deterrent is treated as a 
+hypothesis to be measured, not as a proven fact.
+19:00 The farmer asks by voice in Dogri: 'Can I get the Kisan 
+Credit Card?' The adviser checks the readiness 
+matcher: her Farmer ID is on file, her land record is 
+available, and the scheme's current rules are fetched. 
+It answers with the likely match, the documents she 
+needs, and the official link — and says clearly that 
+only the bank decides eligibility.
+22:00 The poles sleep. Once a week, on Sunday night, the 
+poles send their small model updates to the gateway 
+over Wi-Fi, and the gateway forwards them over 4G. 
+BHUMESH — Project Document  •  11 November 2026  •  Page 8
+BHUMESH  •  Har khet, ek dimaag
+The cloud averages them into a new model and sends 
+the small update back. No photograph has left any 
+farm all week.
+6  The Smart Agro Pole — concept design
+Figure 3 — Smart Agro Pole: concept design, front and side elevation. Dimensions are given in Table 6.1. This is a 
+concept design drawing for the pilot build, not a manufacturing drawing.
+6.1  What the pole is
+The pole is a 2.5-metre steel mast, set 0.5 metres into the ground in a concrete footing, carrying a 
+solar panel at the top, a camera and a strobe below it, an electronics enclosure at working height, 
+and soil probes at its foot. Everything a farmer or technician needs to touch is between waist and 
+shoulder height. Everything that needs height — the panel, the antenna, the camera's view — is 
+at the top. The pole is designed to be installed by two people in under an hour, with hand tools, 
+and to be serviced without a ladder.
+Part Position / size Why it is there
+Mast 2.5 m above ground, 0.5 m footing; 
+50 mm square steel, powder-
+coated
+Tall enough that the antenna sits 
+at least 0.5 m above a mature 
+wheat or paddy canopy (about 1–
+1.2 m), which is the single most 
+important factor for radio range 
+through crops.
+Solar panel 10 W monocrystalline, tilted 29° 
+facing south, at 2.5 m
+29° is the optimum tilt for Jammu. 
+South-facing, above the canopy, so 
+the crop never shades it.
+Camera (OV2640) 2.1 m, on a tilt bracket, looking 
+down at the crop at about 45°
+High enough to see a row of 
+leaves, low enough to resolve a 
+leaf at 96×96 pixels after 
+downscaling. The bracket lets the 
+farmer aim it at the crop, not at the 
+sky.
+Strobe + siren 1.9 m, facing the field edge Visible and audible across the plot, 
+but above head height so it is not a 
+nuisance at close range.
+BHUMESH — Project Document  •  11 November 2026  •  Page 9
+BHUMESH  •  Har khet, ek dimaag
+LoRa antenna 2.5 m, pole top, vertical Highest point on the pole, clear of 
+the panel and the camera. Height 
+matters more than antenna gain 
+through a crop canopy.
+Electronics enclosure 1.2 m, IP67 polycarbonate, 220 × 
+170 × 90 mm
+Working height: a technician opens 
+it standing up. IP67 keeps out rain 
+and dust; the box is UV-stabilised 
+polycarbonate, rated 20 to 60 °C.−
+Soil probes Capacitive probes at 15 cm and 45 
+cm depth, 0.5 m from the mast
+15 cm reads the topsoil where 
+germination and early roots live; 
+45 cm reads the root zone where 
+the irrigation decision is made. 
+Two depths, because one depth 
+cannot tell a dry surface from a dry 
+profile.
+Valve + flow meter At the field inlet, 0.3 m above 
+ground, wired to the pole
+The pole commands the valve; the 
+flow meter measures the litres 
+actually delivered, so water saved 
+is a metered number.
+Sticky trap card 1.0 m, yellow or blue card in the 
+camera's field of view
+Fixed in view of the same camera, 
+photographed once a day at fixed 
+light, for the pest-counting module 
+(Section 9.8).
+Table 6.1 — Pole parts, positions and reasons. Every height is a design choice with a reason, not a round number copied 
+from a catalogue.
+6.2  Mechanical design and maintenance
+The mast is a single 3-metre length of square steel tube, hot-dip galvanised and powder-coated 
+dark green. The footing is a 0.5-metre concrete block cast in a hole dug by hand; the mast bolts to 
+a base plate, so the pole can be removed without digging it out. The enclosure hangs on two U-
+bolts, so it can be slid up or down. All cables run inside the mast or in a single UV-resistant 
+conduit on its shaded side, with drip loops at every entry point so rain runs away from the seals. 
+The solar panel mounts on a tilt bracket with three preset holes — 20°, 29° and 40° — so the 
+same pole works through the year without tools beyond a spanner.
+Maintenance is deliberately boring, because a system that needs a technician every week will be 
+abandoned. Once a month, the farmer wipes the panel and the camera lens with a cloth — the 
+panel loses a measurable fraction of its output to dust, and the document's power budget 
+assumes a dusty panel, not a clean one. Once a week, the farmer (or a village volunteer) takes a 
+soil slurry sample for the pH reading described in Section 8.4. Once a season, the enclosure seals 
+and the battery health are checked. The soil probes are the only part expected to wear out: 
+capacitive probes do not corrode like resistive ones, but mineral build-up and temperature 
+cycling degrade their accuracy by roughly 10–20% per year, so they are re-calibrated against a 
+gravimetric sample each season and replaced when the calibration no longer holds. The battery 
+is a lithium iron phosphate pack with a low-temperature charge cut-off: it must not be charged 
+below 0 °C, which matters on cold Jammu winter nights, and the charge controller enforces the 
+cut-off rather than trusting the user to remember it.
+BHUMESH — Project Document  •  11 November 2026  •  Page 10
+BHUMESH  •  Har khet, ek dimaag
+7  Hardware and circuits
+7.1  The electronics, in one paragraph
+The pole's brain is an ESP32-S3-CAM module: a dual-core processor running at 240 MHz, with 512 
+KB of SRAM and 8 MB of PSRAM, and vector instructions that make small neural networks run two 
+to three times faster than on the older ESP32. The camera is an OV2640. The radio is an SX1262 
+LoRa module on the IN865 band, 865–867 MHz — the band India allows for this use. Air 
+temperature and humidity come from an SHT31, light from a BH1750, soil temperature from a 
+DS18B20, and soil moisture from two capacitive probes read through a 16-bit ADS1115 analogue-
+to-digital converter. A PIR sensor watches for animals. A latching relay drives the irrigation valve, 
+and a flow meter counts the litres. Power comes from a 10 W solar panel through a real MPPT 
+charger into a 12 V 6 Ah lithium iron phosphate battery, then through a low-quiescent-current 
+buck converter to a 3.3 V rail.
+Figure 4 — Pole block diagram: what sits on one pole, and what each part does. The weekly pH slurry is done by hand, 
+because a glass probe measures liquid, not dry soil.
+BHUMESH — Project Document  •  11 November 2026  •  Page 11
+BHUMESH  •  Har khet, ek dimaag
+7.2  Full circuit schematic
+Figure 5 — Pole circuit schematic, Sheet 1 of 2: power. Solar panel to MPPT charger to battery to the 3.3 V buck, with 
+gated camera and radio rails. All values are design values; exact values are confirmed from the datasheets during PCB 
+layout.
+Figure 6 — Pole circuit schematic, Sheet 2 of 2: controller and sensors. ESP32-S3 with I2C, SPI, 1-Wire and GPIO, with 
+addresses and pin numbers. GPIO numbers are the pilot build; confirm them against the ESP32-S3 datasheet at PCB 
+layout.
+Reading the schematic. Sheet 1 is power. Trace SOLAR+ from the panel through fuse F1 and the 
+reverse-polarity diode D1 into the CN3791 MPPT charger, which charges the 12 V 6 Ah battery; 
+the INA219 measures the current through its 10 mΩ shunt. The TPS62840 buck steps 12 V down 
+to the 3V3 rail through inductor L1, with input and output capacitors on either side. A linear 
+regulator would waste about 72% of the energy as heat at this voltage step, which is why the 
+design uses a switching buck converter and not a cheap linear part. The TPL5110 timer drives 
+MOSFETs Q1 and Q2, which switch the camera and radio rails off completely — not merely asleep 
+— between jobs. Sheet 2 is the controller. The ESP32-S3 talks to the SHT31, BH1750, ADS1115 and 
+INA219 over one I2C bus, with 4.7 kΩ pull-up resistors to 3V3; the camera and the SX1262 LoRa 
+BHUMESH — Project Document  •  11 November 2026  •  Page 12
+BHUMESH  •  Har khet, ek dimaag
+radio sit on the SPI bus. The DS18B20 uses 1-Wire with its own 4.7 kΩ pull-up, and the two 
+moisture probes feed the ADS1115 inputs A0 and A1. The valve relay is driven by a MOSFET, with 
+flyback diode D2 across its 12 V coil. The ground is a star: every return wire meets at one point, 
+the battery negative, so the switching noise of the radio and the siren does not corrupt the small 
+analogue readings from the soil probes.
+7.3  Sensor wiring and pin map
+Figure 7 — Sensor wiring and pin map. Every peripheral, its bus, its pins, and its cable. This is a wiring map for the pilot 
+build, not a printed-circuit-board layout.
+Peripheral Bus / pins (ESP32-S3) Supply Cable / note
+SHT31 (temp + RH) I2C — SDA GPIO 21, SCL 
+GPIO 22
+3.3 V Short run inside 
+enclosure; on-chip heater 
+recovers it from 
+condensation.
+BH1750 (light, lux) I2C — same bus, address 
+0x23
+3.3 V Mounted on the 
+enclosure face, facing up, 
+shaded from direct panel 
+glare.
+ADS1115 (16-bit ADC) I2C — same bus, address 
+0x48
+3.3 V Averages 16 samples per 
+reading. The ESP32's own 
+ADC is not used: it is non-
+linear near 3.3 V.
+Moisture probe ×2 ADS1115 A0 (15 cm), A1 
+(45 cm)
+3.3 V Shielded cable, 0.5 m 
+from mast; soil-specific 
+calibration, re-done each 
+season.
+DS18B20 (soil temp) 1-Wire — GPIO 4 3.3 V Waterproof probe at 15 
+cm, beside the shallow 
+moisture probe.
+OV2640 camera DVP parallel + I2C 
+control, PSRAM
+3.3 V, gated by TPL5110 Ribbon cable inside the 
+mast; capture to PSRAM, 
+downscale before 
+inference.
+SX1262 LoRa SPI — MOSI GPIO 11, 
+MISO GPIO 13, SCK GPIO 
+3.3 V, gated Antenna at pole top via 
+short coax; IN865, 865–
+BHUMESH — Project Document  •  11 November 2026  •  Page 13
+BHUMESH  •  Har khet, ek dimaag
+12, CS GPIO 10 867 MHz.
+PIR motion sensor GPIO 13, interrupt on 
+rising edge
+3.3 V Faces the field edge; 
+wakes the processor 
+from deep sleep.
+Valve relay (latching) GPIO 14, via MOSFET 
+driver
+12 V coil, relay side Latching: it draws current 
+only while switching, not 
+while held open.
+Flow meter GPIO 15, pulse counting 3.3 V Hall-effect pulses; litres 
+counted in firmware, 
+stored per irrigation 
+event.
+Siren + strobe GPIO 16, MOSFET driver 12 V Randomised pattern; 
+current-limited so a stuck 
+siren cannot drain the 
+battery in a night.
+INA219 (energy logging) I2C — same bus, address 
+0x40
+3.3 V Logs charge in and load 
+out in watt-hours, for the 
+power budget in Section 
+7.5.
+7.4  Why these parts, and what was not chosen
+The ESP32-S3 was chosen over the older ESP32-CAM because the older chip cannot run the 
+disease model at a useful speed: the only model that fits it takes one to nine seconds per 
+photograph, and its vendor no longer publishes AI benchmarks for it. The S3 runs the same 
+model in 80–200 milliseconds. A Raspberry Pi 5 was not chosen for the pole because it draws 5–15 
+W — more than the whole solar budget — and it is a gateway-class computer, which is where it is 
+used in this design instead. A Jetson board was not chosen for the same reason, times three. The 
+SHT31 was chosen over the cheaper DHT22 because the DHT22 drifts about 1% relative humidity 
+per year, saturates at 100% humidity in condensation with no recovery, and is too slow and 
+timing-sensitive for a processor that also handles radio interrupts. The SX1262 was chosen over 
+the older SX1276 because it receives more sensitively and draws less current while listening. The 
+ADS1115 exists because the ESP32's built-in analogue converter is non-linear near full scale, and 
+a soil moisture reading that bends at the wet end is worse than no reading at all.
+Soil pH deserves its own paragraph, because it is the one measurement this design deliberately 
+does not make continuously. A glass pH probe measures liquid, not dry soil. To measure soil pH 
+you mix soil with water into a slurry and dip the probe in the liquid. A probe left buried in soil 
+dries out, drifts, and dies within days to weeks, and it needs re-calibration against buffer 
+solutions every one to two weeks. So BHUMESH measures pH once a week, by hand, as a slurry, 
+with a handheld probe and buffer calibration — and the rest of the time it uses the Soil Health 
+Card lab value as the baseline, with the pole's electrical-conductivity and moisture readings as 
+priors between lab tests. A system that claims continuous soil pH from a buried probe is claiming 
+something the sensor cannot do, and this document will not claim it.
+7.5  Power budget — sized to the worst month, measured, not 
+assumed
+Jammu's sun is generous in summer and thin in winter. The design is sized to the worst month, 
+not the average: Jammu receives about 6.82 kWh per day per kilowatt of panel in summer, 5.14 in 
+autumn, and 3.78 in winter, at the optimum 29° tilt. A 10 W panel at 70% system efficiency — the 
+MPPT is about 95% efficient, and temperature, dust and conversion take the rest — therefore 
+BHUMESH — Project Document  •  11 November 2026  •  Page 14
+BHUMESH  •  Har khet, ek dimaag
+generates about 37 watt-hours on an average day, about 26 watt-hours on a winter day, and 3–7 
+watt-hours on a heavily overcast day. The battery holds 72 watt-hours nominal, about 58 usable. 
+The arithmetic below is a calculation from those figures, not a measurement; the measurement 
+comes from the pilot, and the table says which is which.
+Item Figure Status
+Panel generation, average day 
+(5.27 peak sun hours × 10 W × 0.70)
+ 37 Wh/day≈ Calculation
+Panel generation, winter day (3.78 
+peak sun hours)
+ 26 Wh/day≈ Calculation
+Panel generation, heavy overcast 
+day
+ 3–7 Wh/day≈ Calculation
+Battery, usable (12 V × 6 Ah × 80% 
+depth of discharge)
+ 58 Wh≈ Calculation
+Sleep current, bare ESP32-S3 
+module (datasheet)
+10 µA Datasheet — TO BE MEASURED on 
+the built pole
+Sleep current, stock development 
+board (measured in the literature)
+5–20 mA Published measurement — this is 
+why a custom board is required
+Daily load, custom carrier PCB (no 
+USB bridge, low-Iq buck, gated 
+peripherals)
+ 0.5–2 Wh/day≈ Calculation — TO BE MEASURED
+Daily load, stock development 
+board
+ 3–5 Wh/day≈ Calculation — TO BE MEASURED
+Autonomy from a full battery, 
+custom PCB
+ 30–50 days≈ Calculation
+Autonomy from a full battery, stock 
+development board
+ 12–19 days≈ Calculation
+Figure 18 — Power budget: generation against load. The panel is oversized for a telemetry-only load; the board is what 
+decides autonomy. A stock development board wastes most of its energy asleep.
+The lesson of the table is that the panel and the battery are not the hard part — the board is. A 
+bare module sleeps at 10 microamps; a stock development board, with its USB chip, linear 
+regulator and power LED, sleeps at 5–20 milliamps, five hundred to two thousand times more, 
+and burns most of the day's energy doing nothing. That is why BHUMESH uses a custom carrier 
+board: bare module, no USB-UART bridge, a TPS62840 buck converter, and a TPL5110 timer that 
+cuts power to the camera and radio entirely. The pilot will log charge in and load out with an 
+INA219 sensor, and the first deliverable of the pilot is a measured sleep-current trace, not a 
+datasheet quotation. Relay poles and siren events are budgeted separately: a relay that forwards 
+BHUMESH — Project Document  •  11 November 2026  •  Page 15
+BHUMESH  •  Har khet, ek dimaag
+other poles' packets cannot sleep as deeply, and a siren that sounds all night would drain the 
+battery, so both are current-limited and counted in watt-hours per event.
+7.6  Bill of materials and cost
+Part Specification Estimated cost (Rs.)
+ESP32-S3-CAM module + OV2640 LX7, SIMD, 512 KB SRAM + 8 MB 
+PSRAM
+900
+LoRa module SX1262, IN865 650
+Custom carrier PCB + MPPT + buck 
++ TPL5110 gating
+Bare module, no USB bridge, low-
+Iq
+600
+Solar panel 10 W monocrystalline, 29° mount 600
+Battery 12 V 6 Ah LiFePO4, low-
+temperature charge cut-off
+1,200
+Enclosure + mast + mounting IP67 polycarbonate, UV-stabilised; 
+2.5 m mast
+800
+SHT31 + BH1750 + DS18B20 + 
+ADS1115
+Air, light, soil temperature, ADC 700
+Capacitive moisture probes ×2 15 cm + 45 cm, calibrated per soil 300
+PIR + siren + strobe + MOSFET 
+driver
+Wildlife deterrence 370
+Valve relay (latching) + flow meter Shared with the field inlet 500
+Cables, connectors, pH slurry kit 
+(shared)
+Per-pole share 300
+TOTAL per pole (prototype, 
+ESTIMATE)
+Sum of the above 6,920
+Gateway (shared, per 10-pole 
+cluster)
+LoRa-to-MQTT hub, 4G / Wi-Fi 8,000 (Rs. 800 per pole)
+Table 7.1 — Bill of materials. All prices are ESTIMATES from Indian retail listings in November 
+2026, to be confirmed by quotation before procurement. The prototype pole costs about Rs. 
+6,920, which is above the Rs. 5,000 target for a smallholder product, and this document does not 
+hide that. The path to Rs. 4,500–5,000 at volume is: the battery and the panel fall fastest with bulk 
+purchase; the carrier board falls when ordered in hundreds rather than tens; and the enclosure 
+and mast fall when a local fabricator makes them to a single drawing instead of buying retail. The 
+per-acre cost is what matters: at one pole per two to five acres, a pole costs roughly Rs. 1,400–
+3,500 per acre, shared across the farmers whose fields it watches when a pole sits on a boundary. 
+The three-year total cost of ownership adds one set of soil probes, one battery check, and the 
+gateway share; it is worked out in Section 14.2.
+8  How each part works
+This is the core of the document. Each subsection follows the same shape, so a reader can check 
+any function the same way: what goes in, what processing happens, what comes out, how 
+uncertain the answer is, and what happens when something fails. If a function cannot be 
+described in those five lines, it is not ready to be built.
+BHUMESH — Project Document  •  11 November 2026  •  Page 16
+BHUMESH  •  Har khet, ek dimaag
+8.1  Edge vision — disease diagnosis on the pole
+Figure 8 — Edge-AI vision pipeline. A photograph becomes a two-byte answer, on the pole, in 80–200 milliseconds. A low-
+confidence photograph is never guessed at.
+Inputs. One photograph from the OV2640 camera, taken in daylight, plus the pole's temperature, 
+humidity and soil-moisture readings at the same hour, and the crop's growth stage from the 
+Digital Field Identity.
+Processing. The photograph is captured into PSRAM and downscaled to 96×96 pixels, which fits 
+in the processor's SRAM. A MobileNetV2 model, width multiplier 0.35, quantised to 8-bit integers 
+with quantisation-aware training and per-channel scales, runs on the chip in 80–200 milliseconds. 
+A MobileViT-XXS student model, distilled from the larger gateway model, is the alternative under 
+test — the pilot will compare the two on the same field photographs and keep the better one. The 
+model outputs a disease class and a calibrated confidence score. The confidence is calibrated, not 
+raw: temperature scaling is fitted on a held-out field set, so a score of 0.8 means the model is 
+right about eight times in ten, not merely that it feels sure.
+Output. A disease class and a confidence, sent as two bytes. The photograph is deleted from the 
+pole unless the case is escalated.
+Uncertainty. Laboratory accuracy is not field accuracy: models that score in the high nineties on 
+clean laboratory photographs lose twenty to sixty percentage points on real field photographs, 
+and in one published 2026 test a model that collapsed by 67.7 points still reported an average 
+confidence near 80%. BHUMESH therefore reports field accuracy only, measured on photographs 
+from villages the model has never seen, with per-class precision, recall and F1, and a calibration 
+error. The first diagnoses cover wheat yellow rust and brown rust, paddy blast and bacterial 
+blight, and mustard white rust — the diseases of the pilot crops — before any wider list is 
+claimed.
+Fallback. Below the trust threshold, or when the image contains no leaf at all, the model 
+abstains. The photograph is kept, encrypted, for the gateway to re-score and for an expert to 
+review. The pole never invents a diagnosis. If the camera fails, the pole keeps sending soil and 
+weather data and flags the vision module as down, rather than going silent.
+BHUMESH — Project Document  •  11 November 2026  •  Page 17
+BHUMESH  •  Har khet, ek dimaag
+8.2  LoRa mesh — moving tiny answers, legally, within the duty 
+limit
+Figure 9 — LoRa frame and slot timeline. The disease code is two bytes, but a real packet carries a node ID, a sequence 
+number, the sensor readings and a checksum as well — typically 20–32 bytes.
+Inputs. Telemetry and disease answers from up to ten poles per cluster, plus valve commands 
+and acknowledgements travelling back.
+Processing. Poles use SX1262 radios on the IN865 band, 865–867 MHz, the band India permits 
+for this use under G.S.R. 853(E) of 10 December 2021, at the 1% duty-cycle limit — 36 seconds of 
+airtime per hour per node. The default topology is a star: each pole talks directly to one gateway 
+on a tall point. The mesh is the research claim on top of that default: poles relay for each other in 
+assigned time slots, one slot per pole plus relay slots, in a 5–10 second awake window every 
+fifteen minutes. Spreading factors SF7–SF9 carry routine traffic inside the field; SF12 is reserved 
+for the single longest link. A note on transmit power: published sources disagree on the 
+maximum permitted power for this band, with figures of 14 dBm and 30 dBm both in circulation. 
+This document states no power figure as settled; the value will be verified against the Gazette 
+text before deployment, and the pilot will log the configured value.
+Spreading factor 10-byte packet 32-byte packet (typical 
+telemetry)
+50-byte packet
+SF7 0.04 s 0.07 s 0.10 s
+SF8 0.07 s 0.13 s 0.18 s
+SF9 0.14 s 0.25 s 0.33 s
+SF10 0.29 s 0.45 s 0.62 s
+SF11 0.58 s 0.99 s 1.32 s
+SF12 0.99 s 1.81 s 2.30 s
+Table 8.1 — LoRa time on air, one consistent table. Calculated by the Semtech formula at 125 kHz bandwidth, coding 
+rate 4/5, 8-symbol preamble, explicit header, CRC on. A single SF12 packet carrying 50 bytes already occupies 2.30 
+seconds of air — the slot plan is sized from this table, not from hope.
+BHUMESH — Project Document  •  11 November 2026  •  Page 18
+BHUMESH  •  Har khet, ek dimaag
+Figure 19 — LoRa time-on-air against spreading factor. Time on air roughly doubles with each step up in spreading 
+factor. The red dashed line is a 0.5-second reference line.
+Output. Telemetry delivered to the gateway, and valve commands delivered back to the pole, 
+with a packet delivery rate logged per link and per hop.
+Uncertainty. Radio range through a crop is not a catalogue number. Published agricultural mesh 
+trials hold above 90% packet delivery over one to three hops, but no published constant exists for 
+wheat or paddy canopy attenuation in decibels, and wet leaves attenuate more than dry ones. 
+BHUMESH will measure its own numbers — the same link measured in bare field, full dry canopy 
+and full wet canopy — instead of borrowing a number that does not exist. The antenna sits at 
+least 0.5 m above the mature canopy for exactly this reason.
+Fallback. If a pole cannot reach the gateway, it stores its readings and retries at the next cycle; 
+nothing is lost silently. If the mesh degrades, the cluster falls back to the star topology. If the 
+gateway loses its 4G link, it stores up to seven days of data locally and forwards when the link 
+returns.
+8.3  Irrigation — water decided by arithmetic and a soil balance
+Figure 11 — Irrigation decision flow. Three sources feed one deterministic calculation; a language model never performs 
+the arithmetic.
+Inputs. Weather: daily maximum and minimum temperature, humidity, wind speed at 2 m and 
+solar radiation, from the IMD district forecast and NASA POWER / Open-Meteo as fallback. Field: 
+SHT31 temperature and humidity, soil moisture at 15 and 45 cm, soil temperature. Satellite: 
+BHUMESH — Project Document  •  11 November 2026  •  Page 19
+BHUMESH  •  Har khet, ek dimaag
+Sentinel-2 NDVI, 10 m, five-day revisit. Crop: the growth stage and variety from the Digital Field 
+Identity.
+Processing. Reference evapotranspiration, ET0, is computed by the FAO-56 Penman-Monteith 
+equation in deterministic code (Appendix B). Crop evapotranspiration is ETc = Kc × ET0, where the 
+crop coefficient Kc comes from the FAO-56 table for the growth stage, adjusted by a live Kc from 
+Sentinel-2 NDVI — for wheat, Kc = 5.204 × NDVI  0.3499, which explained 84% of the variance in −
+a 2026 study. When weather data are thin, the Hargreaves-Samani temperature-only method is 
+the fallback, labelled as such, with its known error of roughly 0.5–1.6 mm per day. The soil-water 
+balance then asks whether the root zone has fallen below the management-allowed depletion of 
+about 50%: stored water yesterday, plus effective rainfall, minus ETc, gives stored water today. A 
+reinforcement-learning / model-predictive scheduler turns the deficit into valve minutes, with a 
+reward of yield proxy minus water cost minus stress penalty. The language model explains the 
+decision to the farmer; it never calculates it.
+Output. A valve schedule in minutes, and a metered volume in litres, logged with the reason for 
+the decision.
+Uncertainty. The weather is the largest source of error: reanalysis rainfall carries an error of 
+about 4 mm per day, so irrigation is never validated on reanalysis rain. Soil moisture is reported 
+with its calibration error, and the NDVI Kc is reported with its study error. The pilot reports water 
+saved in metered litres against control plots, not in percentages of a modelled number.
+Fallback. If the weather feed fails, the scheduler falls back to the Hargreaves method and the 
+pole's own moisture readings, and says so in the farmer's message. If the flow meter fails, the 
+valve is limited to a safe maximum duration and the failure is flagged. The farmer can always 
+open the valve by hand: the pole never locks a farmer out of her own water.
+8.4  Fertiliser — advice anchored to a lab test, not to a pH 
+reading
+Inputs. The farmer's Soil Health Card: twelve laboratory parameters (pH, electrical conductivity, 
+organic carbon, nitrogen, phosphorus, potassium, sulphur, zinc, iron, copper, manganese, 
+boron), read by OCR from the card and checked by the farmer. The pole's weekly pH slurry, 
+moisture and conductivity readings as priors between lab tests. The crop's growth stage from the 
+twin.
+Processing. The lab values set the baseline. The ICAR soil-test crop-response (STCR) targeted-
+yield equations turn the target yield and the soil test into a fertiliser dose. The pole's readings 
+adjust the timing, not the total: the dose is split across basal, tillering and panicle or flowering 
+stages according to the growth stage, so nitrogen goes on when the crop can use it. pH acts only 
+as an availability modifier — phosphorus, for example, is least available outside pH 6.0–7.5 — 
+never as a measure of nitrogen, phosphorus or potassium, because no sensor on the pole 
+measures any nutrient.
+Output. A dose range with a confidence, a schedule of split applications, the cost in rupees, and 
+the date of the next soil sample.
+Uncertainty. Soil varies by 50–200% between readings a metre apart, and a lab test is three 
+years old at most. The advice therefore carries a range, not a single number, and is validated by 
+agreement with a KVK agronomist and by a repeat lab test after one season — not by the model's 
+own opinion of itself.
+Fallback. If no Soil Health Card is on file, the module says so and uses the district STCR table with 
+a wider uncertainty band, and helps the farmer get a card made. It never invents lab values.
+BHUMESH — Project Document  •  11 November 2026  •  Page 20
+BHUMESH  •  Har khet, ek dimaag
+8.5  Digital Field Identity — one plot, remembered across 
+seasons
+Figure 10 — Digital Field Identity. One plot, remembered across seasons. Advice that ignores last season is a guess with 
+good formatting.
+Inputs. Every season: the Soil Health Card values, sowing date, variety, soil-water balance, NDVI 
+curve, disease events, fertiliser and water actually applied and their cost, and the measured yield.
+Processing. Each plot gets one persistent record. New seasons append to it; nothing overwrites. 
+The record is the training data for the twin, the evidence for the scheme matcher, and the context 
+for every voice answer. A plot with no history gets district-average priors, labelled as such, until 
+its own history accumulates.
+Output. A per-plot history, a per-season summary, and a yield forecast with an uncertainty band.
+Uncertainty. Yield is measured by destructive quadrats at harvest, not estimated from a 
+photograph. A yield claim tighter than about ±5% from quadrats alone is not credible, and the 
+forecast carries that band.
+Fallback. If a season's data are incomplete, the record says which fields are missing rather than 
+filling them in. The twin's forecast widens its band instead of pretending the gap does not exist.
+8.6  Geo-fenced alerts — a warning that knows which way the 
+wind blows
+BHUMESH — Project Document  •  11 November 2026  •  Page 21
+BHUMESH  •  Har khet, ek dimaag
+Figure 12 — Why a circle is the wrong shape for a disease warning. Disease travels with the wind, not equally in all 
+directions.
+Inputs. A confirmed detection from a pole, the host crop map of the surrounding fields, the 
+pole's wind speed and direction, and the 48–72 hour weather forecast for temperature, humidity 
+and leaf wetness.
+Processing. The alert is an anisotropic ellipse, stretched downwind: rain-splash pathogens warn 
+10–100 m; wind-borne pathogens warn 1–3 km downwind; a district watch covers long-distance 
+rust. The risk score combines the confirmed detection, host-crop presence, and weather 
+favourability — late blight, for example, favours 7.2–26.6 °C with relative humidity above 75%, 
+and the Smith Period rule (two consecutive days with minimum temperature at or above 10 °C 
+and at least 11 hours a day above 90% humidity) marks the highest-risk days. Two tiers: Watch, 
+for one detection or favourable weather; Alert, for a confirmed detection plus host crop plus 
+favourable weather. The ellipse is drawn on the map the farmer sees, with the wind arrow on it.
+Output. A Watch or Alert message naming the disease, the fields at risk, and what to look for — 
+in Hindi or Dogri, by voice or text.
+Uncertainty. No published validation of a wind-plume disease model exists for Jammu. This 
+module is therefore validated against KVK and National Pest Surveillance System outbreak 
+records and against the pilot's own multi-pole detections, and its first season is reported as a 
+back-test: did the alerts precede the outbreaks, and how many false alarms did they cause? A 
+false alarm costs a farmer a spray she did not need, and that cost is counted.
+Fallback. If the wind sensor fails, the alert falls back to a circle with a clearly stated radius and a 
+wider uncertainty — and the message says the wind sensor is down, rather than silently drawing 
+a circle as if it were a plume.
+8.7  Federated continual learning — poles that learn together, 
+without sharing photographs
+Figure 13 — Federated learning loop. Small model updates travel pole to gateway over Wi-Fi and gateway to cloud over 
+4G. The low-power radio carries alerts and telemetry only.
+Inputs. Expert-confirmed photographs from each pole's own field, labelled by the expert who 
+reviewed them.
+Processing. Each pole fine-tunes only the head of its model — the backbone stays frozen — on its 
+own confirmed photographs. The update is a weight delta of 15–50 KB. Once a week, the pole 
+BHUMESH — Project Document  •  11 November 2026  •  Page 22
+BHUMESH  •  Har khet, ek dimaag
+sends its delta to the gateway over Wi-Fi, and the gateway forwards it over 4G. The cloud 
+averages the deltas with FedAvg and a personalised variant, and sends a new quantised delta 
+back the same way. The low-power radio is never used for this: a 300 KB model would need about 
+5,900 packets and roughly ten days per round over that radio, and the fair-use airtime cap forbids 
+even a 15 KB update. Differential privacy is applied at a stated privacy budget (epsilon around 4–
+5), and the accuracy cost of privacy is reported alongside the accuracy gain of federation.
+Output. A shared model that improves on every village's confirmed cases, and a per-village 
+personalised head.
+Uncertainty. Federated learning on laboratory photographs has been published repeatedly in 
+2026; federated learning of a vision model on real field hardware has not. The honest claim is 
+therefore narrow: a deployed federated system on ESP32-S3 poles for Jammu wheat and paddy, 
+with on-pole learning from farmer-confirmed labels. The pilot must show it beats training on one 
+pole alone, on a held-out village, or the claim fails.
+Fallback. If a pole misses a round, it keeps its local model and joins the next round. If the shared 
+model ever performs worse than a pole's local model on that pole's own validation set, the pole 
+keeps the local model and the regression is logged.
+8.8  Multi-modal diagnosis with calibrated abstention — the 
+model that says 'I do not know'
+Inputs. The leaf photograph's embedding, the disease-severity score from temperature, 
+humidity and leaf wetness, the Sentinel-2 NDVI anomaly for the plot, and the crop's growth stage.
+Processing. The vision score is fused with the weather-severity score and the satellite anomaly. 
+The fused probability is calibrated, and an out-of-distribution score flags photographs unlike 
+anything in training. If the calibrated probability is below the threshold, or the photograph is out 
+of distribution, the system abstains and escalates. A Grad-CAM heatmap is attached to every 
+escalated case, so the expert sees which part of the leaf the model was looking at.
+Output. A diagnosis with a calibrated probability, or an abstention with a reason, plus a risk–
+coverage curve measured on Jammu field photographs.
+Uncertainty. Even the best published calibrated systems still carry a selective risk above 50% at 
+80% coverage on field photographs — meaning that among the cases the model is most 
+confident about, half can still be wrong in the hardest protocol. That is why abstention exists, and 
+why the curve is the claim, not the idea of abstention itself.
+Fallback. Every abstention becomes a structured triage packet for a human expert, with the 
+photograph, the pole's readings, the plot history and the model's heatmap. The expert's answer 
+is logged and becomes training data for the federated round.
+8.9  Scheme readiness matcher — a likely match, never a 
+promise
+Inputs. The farmer's land holding, location and crops from the Digital Field Identity, and a vector 
+database of current central and state scheme texts — PM-KISAN, PMFBY, Kisan Credit Card, Soil 
+Health Card and others — with the source and the date each text was fetched.
+Processing. Semantic search matches the farmer's profile against scheme eligibility text, and a 
+language model translates the legal wording into a step-by-step checklist in Hindi or Dogri. The 
+matcher returns a likely match with the documents needed, the deadline, and the official link — 
+and states, on every match, that only the scheme authority decides eligibility. No Aadhaar 
+number, land-record ID or bank detail is stored: the matcher works from the profile the farmer 
+chooses to share, and nothing more.
+BHUMESH — Project Document  •  11 November 2026  •  Page 23
+BHUMESH  •  Har khet, ek dimaag
+Output. A short list of likely matches, each with documents, deadline, source and date.
+Uncertainty. Eligibility depends on land records, eKYC status, notified crops and enrolment 
+windows that change every season and differ by state — none of which live in the matcher. A 
+match that hides that fact would send a farmer to an office with the wrong papers. The matcher 
+is therefore a readiness check, and its accuracy is measured by whether farmers who followed it 
+arrived with the right documents, not by how many matches it produced.
+Fallback. If a scheme text is older than one season, it is flagged as stale and the farmer is 
+pointed to the official portal instead of being given the old text.
+8.10  Voice-first advice and Ask an Expert — for the farmer who 
+cannot read a dashboard
+Inputs. The farmer's spoken question in Hindi or Dogri, the plot's Digital Field Identity, the twin's 
+state, and the ICAR package of practices plus current scheme texts as the retrieval corpus.
+Processing. Speech is recognised with Bhashini / AI4Bharat Indic models, translated where 
+needed, and answered by retrieval over the corpus and the plot record — with the source of 
+every claim spoken aloud. Low-confidence answers are not guessed: they become a triage packet 
+for a human expert at the KVK or university extension, with a service target for response time 
+that the pilot measures. Farmers without a smartphone use an IVR phone call, at under a rupee a 
+minute, and the gateway caches frequently asked answers offline so a bad week of connectivity 
+does not silence the system.
+Output. A spoken answer with its source, or an expert referral with a tracking number.
+Uncertainty. Dogri speech data is thin — the Bhashini Dogri model was built with IIT Jammu 
+from a small dataset — so word-error rate on real Jammu farmer speech is a pilot measurement, 
+not an assumption. The pilot reports task completion and grounding accuracy in Dogri against 
+the Hindi baseline, and the system falls back to Hindi where Dogri recognition fails, saying so.
+Fallback. If the speech service is unreachable, the IVR offers the cached answers and takes a 
+voice message for the expert. No question is dropped silently.
+8.11  Water, carbon and market ledger — one ledger per plot
+Inputs. Metered irrigation litres from the flow meter, rainfall, fertiliser actually applied, the twin's 
+water and biomass estimates, and the nearest mandi modal price plus the minimum support 
+price from Agmarknet.
+Processing. One ledger per plot records three columns: water (irrigation minus rainfall, in litres 
+per hectare, with alternate-wetting-and-drying cycles for paddy), carbon (estimated methane and 
+nitrous oxide using IPCC Tier-1 factors applied to nitrogen applied and water regime, with soil 
+organic carbon proxied from NDVI and the Soil Health Card), and money (input cost against the 
+mandi price forecast for the harvest window and any insurance trigger). The mandi display is 
+deliberately thin — nearest-mandi modal price plus MSP — because Jammu wheat and paddy are 
+largely MSP-procured, so a 'sell later for more' optimiser would mostly be wrong: storage and 
+transport eat the gain.
+Output. A per-season ledger the farmer can show to an FPO, a bank, or a project developer, 
+formatted as an auditable record.
+Uncertainty. This is a pre-verification ledger, and this document says so in plain words: a student 
+pole system cannot issue marketable carbon units. Real issuance needs third-party verification, 
+soil sampling, satellite cross-checks and a registry methodology — the kind of process that paid 
+out over Rs. 2.9 crore to 2,550 farmers in Punjab and Haryana in September 2026, through a 
+BHUMESH — Project Document  •  11 November 2026  •  Page 24
+BHUMESH  •  Har khet, ek dimaag
+registered project, not through a student device. BHUMESH produces the record such a project 
+would need. It does not claim the payment.
+Fallback. If the flow meter fails, water is estimated from valve minutes and the pump's rated 
+flow, flagged as estimated, and the carbon column is widened accordingly.
+8.12  Closed-loop valve actuation — the command, the meter, 
+and the stop button
+Inputs. The scheduler's valve minutes, the pole's moisture readings, and the flow meter's pulse 
+count.
+Processing. The cloud sends a valve command down through the gateway and the mesh: open 
+for a set number of minutes, then close. The pole executes it, counts the litres, and reports back. 
+If the acknowledgement never arrives, the cloud retries once, then marks the command as 
+unconfirmed and tells the farmer. The valve is latching, so a power cut leaves it in its last state 
+rather than flooding a field.
+Output. Metered litres delivered, against the litres scheduled.
+Uncertainty. Radio delivery is not guaranteed: the pilot logs the command success rate 
+alongside the packet delivery rate, and a valve command is never assumed to have worked 
+because it was sent.
+Fallback. A manual override on the valve itself, and a maximum-duration limit in firmware, so no 
+failure mode can leave a valve open overnight.
+8.13  Wildlife deterrence — a hypothesis, logged, not a 
+guarantee
+Inputs. PIR motion events, time of day, and the camera's confirmation where available.
+Processing. A PIR event wakes the pole, which sounds the siren and flashes the strobe in a 
+randomised pattern of pitch and flash rate, changing every event so animals do not learn one 
+fixed pattern. The event, the pattern used, and whether the animal left — judged by the next PIR 
+reading and the camera — are logged.
+Output. A deterrence log: events, patterns, and outcomes, per pole per week.
+Uncertainty. No published evidence supports the claim that randomising a siren prevents 
+habituation, and PIR sensors are known to false-trigger on sun-heated vegetation and wind. The 
+pilot therefore treats deterrence as a hypothesis: the success metric is the false-positive rate and 
+the repeat-visit rate, measured over a season, not a claim made on day one.
+Fallback. If false triggers exceed a set rate, the PIR sensitivity is lowered and the camera is 
+required to confirm before the siren sounds. The siren is current-limited so a fault cannot drain 
+the battery.
+9  The AI/ML core — what is new
+This section is the heart of the project for an AI/ML competition, so it is written to be checked, not 
+admired. Ten modules, N1 to N10. Each one says how it works in steps, what data and model it 
+uses, what baseline it must beat, what number would count as success, and what could fail. The 
+order is deliberate: the strongest claims come first, and the weakest claim — the carbon ledger — 
+is labelled as the weakest.
+BHUMESH — Project Document  •  11 November 2026  •  Page 25
+BHUMESH  •  Har khet, ek dimaag
+9.1  N4 — Wind-anisotropic disease alerts (strongest claim)
+How it works. (1) A pole confirms an infection and reports the disease, the wind speed and 
+direction, and the severity. (2) The cloud combines that with the host-crop map and the 48–72 
+hour weather forecast. (3) It draws a wind-stretched ellipse — 10–100 m for rain-splash 
+pathogens, 1–3 km downwind for wind-borne ones, a district watch for rust — and sends Watch 
+or Alert messages to the farms inside it. The science of wind-borne rust is old: wheat rust 
+inoculum has long been tracked travelling south to north across India on the wind. What does 
+not exist, as far as a November 2026 search could find, is a system that turns a local pole 
+detection into a per-field, direction-weighted risk map at village scale. District advisories exist as 
+text; Plantix offers district-level disease alerts; the National Pest Surveillance System photographs 
+and diagnoses. None of them draws a plume from a local detection. That narrow, specific gap is 
+the claim — not 'we invented disease forecasting'.
+Data and model. Pole wind and weather, IMD forecast, host-crop map from the Digital Crop 
+Survey and the farmers' own sowing records, severity rules from the published literature (Smith 
+Period for late blight, 18–28 °C with humidity above 90% for more than 9 hours for rice blast). The 
+dispersal model is a Gaussian-plume style kernel, weighted by wind, with its parameters fitted on 
+pilot data — not borrowed from another crop or another continent.
+Baseline and success. Baseline: a fixed-radius circle alert, and the district text advisory. Success: 
+alerts precede confirmed outbreaks in neighbouring fields by at least two days, with a false-alarm 
+rate reported alongside — measured by back-testing one season against KVK and NPSS outbreak 
+records. Failure: alerts that arrive after the outbreak, or so many false alarms that farmers ignore 
+them.
+What could fail. No published validation of a plume model exists for Jammu, so the first season 
+may show the kernel is wrong. Wind at the pole may not match wind across a valley. The module 
+is therefore built to be wrong safely: a bad plume still warns the circle it replaces, and the 
+message says which.
+9.2  N2 — Multi-modal diagnosis with calibrated abstention
+How it works. (1) The pole's vision model scores the leaf. (2) The score is fused with the weather 
+severity for that disease, the satellite NDVI anomaly, and the growth stage. (3) The fused 
+probability is calibrated, and an out-of-distribution score flags photographs unlike the training 
+data. (4) Below the threshold, or out of distribution, the system abstains and escalates with a 
+Grad-CAM heatmap. The mechanism was published in 2026 — a PLOS ONE framework that 
+optimises calibration and selective prediction together, and a Frontiers study showing that even 
+calibrated models carry a selective risk above 50% at 80% coverage on field photographs. The 
+product is still open: a calibrated, multi-modal, offline diagnosis, with a measured risk–coverage 
+curve on Jammu field photographs, that a farmer can use without the internet. The curve is the 
+claim, not the idea.
+Data and model. Training: PlantVillage, PlantDoc, PlantWildV2 and the team's own Jammu field 
+photographs. Pole model: MobileNetV2 alpha=0.35 or MobileViT-XXS student. Gateway re-scorer: 
+DINOv2-S frozen-feature linear probe — a frozen DINOv2 probe scored 51.1% on PlantDoc with 
+zero field labels, against 27.7% for a conventional EfficientNet-B0, a 23.4-point gain that is real 
+but still far from deployable on its own. Cloud teacher: DINOv2-B/L. DINOv2 never runs on the 
+pole: its smallest model is about 22 MB in 8-bit, against 8 MB of flash on the pole, and tens of 
+megabytes of activations against 512 KB of SRAM.
+Baseline and success. Baselines: the pole model alone, and an uncalibrated model with a fixed 
+threshold. Success: field macro-F1 above the pole-only baseline, calibration error below 0.10, and 
+a risk–coverage curve measured on held-out Jammu photographs, with the abstention rate 
+BHUMESH — Project Document  •  11 November 2026  •  Page 26
+BHUMESH  •  Har khet, ek dimaag
+reported. Failure: a model that is accurate but miscalibrated — confident and wrong — which is 
+the failure the literature warns about.
+What could fail. The fused weather and satellite signals may add nothing beyond the photograph, 
+in which case the fusion is dropped and the document's next version says so. The calibration may 
+not transfer from one village to another, in which case each village gets its own calibration.
+9.3  N1 — Federated continual learning on the pole (Wi-Fi / 4G 
+transport)
+How it works. (1) Each pole fine-tunes only the head of its model on expert-confirmed 
+photographs from its own field, with the backbone frozen. (2) Once a week it sends the 15–50 KB 
+weight delta to the gateway over Wi-Fi. (3) The gateway forwards it over 4G. (4) The cloud 
+averages deltas with FedAvg and a personalised variant, applies differential privacy at a stated 
+budget, and returns a new quantised delta the same way. No photograph ever leaves a farm.
+Data and model. Flower framework at the gateway and cloud; head-only federated transfer 
+learning in the TinyFedTL pattern; frozen MobileNetV2 / MobileViT backbone. The published 
+literature in 2026 does this in simulation on laboratory photographs — FedXCrop, PCE-FL, LeafFed 
+— with non-IID costs of a few points for label skew and up to 29 points under extreme 
+heterogeneity, and personalised methods recovering most of it. None of it runs on real field 
+hardware. The claim here is therefore the deployment: a federated system on ESP32-S3 poles for 
+Jammu wheat and paddy, learning from farmer-confirmed labels — not 'the first federated 
+learning for plant disease', which would be false.
+Baseline and success. Baselines on the same split: centralised training, local-only per pole, 
+FedAvg, FedProx, and one personalised method. Success: federated beats local-only on a held-out 
+village, with the communication ledger measured in kilobytes per round and rounds to target 
+accuracy, and a membership-inference test reported before and after differential privacy. Failure: 
+federated matches local-only, or the privacy test shows the deltas leak photographs.
+What could fail. Feature shift — different crops, laboratory versus field — is the expensive kind of 
+non-IID, and FedProx buys only a few points there. If the villages' data are too different, the 
+shared model may help nobody, and the personalised heads carry the whole gain. That result 
+would still be reported, because it is the honest answer.
+BHUMESH — Project Document  •  11 November 2026  •  Page 27
+BHUMESH  •  Har khet, ek dimaag
+9.4  N3 — Physics-informed field digital twin, as a calibration 
+loop
+Figure 14 — Digital-twin calibration loop. The twin is not a simulation that runs once: pole observations re-fit it every 
+season, and its error is reported against a simpler baseline.
+How it works. (1) AquaCrop-OSPy simulates the water-driven crop: canopy, biomass, yield and soil 
+water, from FAO-56 evapotranspiration, satellite Kc, and the soil-water balance. (2) DSSAT-CERES 
+simulates the nitrogen and phenology side, which AquaCrop does not resolve. (3) A gradient-
+boosting residual model learns the twin's remaining error. (4) Pole observations — soil moisture 
+at 15, 30 and 60 cm for wheat and 15 and 30 cm plus ponded depth for paddy, canopy cover from 
+Canopeo photographs every 15 days, weather — re-fit the twin's soil and crop parameters per 
+field. (5) The twin's error is reported against a FAO-56-only baseline, so the reader can see what 
+the twin adds.
+Data and model. AquaCrop-OSPy v3.0.12, DSSAT v4.8.6 CERES-Wheat / CERES-Rice, scikit-learn 
+HistGradientBoosting for the residual. Calibration on season one, validation on an independent 
+season two, at least three replicates and 12–15 treatment combinations. Targets from the 
+published literature: wheat canopy RMSE at or below 5%, yield at or below 0.5 tonnes per hectare, 
+biomass at or below 1.1 tonnes per hectare; paddy yield at or below 0.5 tonnes per hectare, 
+canopy at or below 10%; soil moisture NRMSE at or below 15%. Results are reported as NRMSE, 
+Nash-Sutcliffe efficiency and the d-index, not R-squared alone — a published soil-water model 
+once showed a correlation of 0.94 with an efficiency of 0.42, meaning it tracked the trend and −
+got the quantities wrong, and R-squared alone would have hidden that.
+Baseline and success. Baseline: FAO-56 with table Kc and no twin. Success: the twin beats the 
+baseline on yield and soil-water error over two seasons, with the ablation (twin without the 
+residual model) reported. Failure: the twin matches the baseline — in which case the twin is a 
+literature review, and this document's next version will say so.
+What could fail. AquaCrop overreacts to heat stress above about 31 °C, handles flooding poorly, 
+and is weakest under severe water stress — exactly where a farmer needs it most. Paddy soil 
+moisture and alternate-wetting-and-drying biomass are not promised at all: the literature itself 
+fails there. The twin is the water engine, with DSSAT as its nitrogen complement, and the heat-
+stress caveat is part of the claim, not a footnote.
+BHUMESH — Project Document  •  11 November 2026  •  Page 28
+BHUMESH  •  Har khet, ek dimaag
+9.5  N5 — Soil Health Card fertiliser engine, as integration
+How it works is in Section 8.4. The novelty point is narrow and honest: a Soil Health Card fertiliser 
+recommendation on its own is not new — 25.89 crore cards were generated by March 2026, 
+Krishi-DSS and Bharat-VISTAAR already give soil-based advice, and a 2022 hackathon project did it 
+by SMS. What is new here is only the integration: offline card lookup plus live pole moisture plus 
+the twin's growth stage, producing split-dose timing — basal, tillering, panicle or flowering — 
+with the urea saved in kilograms per hectare measured against the farmer's usual practice. 
+Success is agreement with a KVK agronomist and a repeat lab test after one season. Failure is a 
+recommendation the farmer cannot buy at the local dealer, or a dose that the lab test does not 
+support.
+9.6  N6 — Dogri-first voice advisory with expert escalation
+How it works is in Section 8.10. The novelty point is, again, narrow: multilingual voice advisory in 
+general is not new — Kisan e-Mitra answered over 93 lakh queries in 11 languages by December 
+2025, and Bharat-VISTAAR speaks Hindi and English. What is not yet done is Dogri-first crop 
+advice that escalates from the abstention module to a human expert with a measured response 
+time. Dogri has an estimated two to five million speakers and a Bhashini model built with IIT 
+Jammu from a thin dataset, so the pilot's first job is to measure word-error rate on real farmer 
+speech. Success is task completion and grounding accuracy in Dogri against the Hindi baseline. 
+Failure is a Dogri recogniser that silently falls back to Hindi on every hard sentence.
+9.7  N7 — Water–carbon–market ledger, as a pre-verification 
+record
+How it works is in Section 8.11. This is the weakest novelty claim in the project, and it is kept as a 
+ledger and a report, not a marketplace. A student pole cannot issue marketable carbon units, and 
+this document does not pretend otherwise. Success is a ledger that a real project developer could 
+use: metered litres, alternate-wetting-and-drying cycles, and estimated emissions with their 
+factors stated. Failure is any sentence that promises a farmer a payment.
+9.8  N8 — Sticky-trap pest counting on the pole
+Figure 15 — Sticky-trap pest counting. The card is photographed by the same camera, counted by a detector on the 
+gateway, and judged against the economic threshold — a count, not a guess.
+BHUMESH — Project Document  •  11 November 2026  •  Page 29
+BHUMESH  •  Har khet, ek dimaag
+How it works. (1) A yellow sticky card for paddy stem borer and leaf folder, and a blue card for 
+thrips, is fixed in the camera's field of view and photographed once a day at fixed light. (2) The 
+photograph travels to the gateway by phone or Wi-Fi — the low-power radio cannot carry images 
+— where a YOLOv8n detector, fine-tuned on the rice-pest subset, counts insects per species, de-
+duplicated against yesterday's count so only new arrivals are counted. (3) The daily count is 
+compared with the ICAR economic threshold level for that pest and growth stage; crossing it 
+triggers a spray or no-spray advisory in the voice module.
+Data and model. IP102: 75,222 images, 102 pest classes, about 19,000 box-annotated; the rice 
+subset is 8,415–8,515 images across 14 classes. Paddy Doctor: 16,225 smartphone field images, 
+13 classes. Model: Ultralytics YOLOv8n, fine-tuned from COCO weights, run on the gateway or a 
+phone — not on the pole, which cannot run a detector at a usable speed. The team's own Jammu 
+trap photographs, labelled with KVK help, are the required fine-tuning set.
+Baseline and success. Baselines: a manual expert count on the same cards, and an off-the-shelf 
+YOLOv8n with no fine-tuning. Success: count error within about 15% of the manual count — the 
+published thrips benchmark is a root-mean-square error of 2.6 thrips, 14.0% normalised — on a 
+held-out set plus at least 300 of the team's own trap photographs over two to four weeks. Failure: 
+systematic undercounting on crowded cards, or a threshold from the wrong state or variety that 
+causes over-spraying.
+What could fail. Insects overlap on a crowded card; rain and dust degrade the card; larvae and 
+adults of one species look different; and the feature dies if no phone or gateway visits the pole, 
+because the photograph cannot travel by radio.
+9.9  N9 — Seed-variety recommender from twin and Soil Health 
+Card
+How it works. (1) At sowing time, the farmer's Soil Health Card values, field history and sowing 
+date go to the twin. (2) AquaCrop-OSPy and DSSAT-CERES simulate three to five candidate 
+varieties under the same weather and soil, scoring simulated yield, water use and days to 
+maturity. (3) The advisory ranks the varieties with the trade-off stated — for example, highest 
+simulated yield but ten days longer, which is a late-sowing risk — and records the farmer's actual 
+choice for next season's learning. Candidates come only from the SKUAST-Jammu and ICAR 
+recommended list for Jammu district. That exact shortlist was not verified in the research for this 
+document and must be confirmed with SKUAST-Jammu and the KVK before any variety is named 
+to a farmer — the shortlist, not the national catalogue of more than 1,956 stress-tolerant 
+varieties, is the work.
+Baseline and success. Baselines: the farmer's usual variety, and the district-average yield. 
+Success: twin yield error under 15% and the correct top-two ranking in the pilot plots. Failure: an 
+uncalibrated twin ranking confidently and wrongly — genotype coefficients for a specific Jammu 
+variety are usually uncalibrated — or a correct recommendation the farmer cannot buy at the 
+local dealer. Variety choice is a whole season's decision, so this module needs KVK sign-off, not 
+just a model score, and one season of pilot data cannot validate it.
+BHUMESH — Project Document  •  11 November 2026  •  Page 30
+BHUMESH  •  Har khet, ek dimaag
+9.10  N10 — Spray-window optimiser
+Figure 16 — Spray-window optimiser. The best three-hour window is named, or no spraying is advised at all. The rule 
+table comes first, because a KVK can audit a table.
+How it works. (1) The pole logs wind speed and direction, temperature, humidity and leaf 
+wetness; the gateway pulls the IMD three-day forecast. (2) A rule engine scores each three-hour 
+window: penalise high wind for drift, rain inside the wash-off window, high temperature for 
+volatilisation, and low disease pressure. The thresholds come from the pesticide label and the 
+ICAR package of practices, not from invention. A small gradient-boosting model is the second 
+stage, once a season of labelled spray outcomes exists — the transparent rule table comes first, 
+because a KVK can audit a table and cannot audit a black box. (3) The advisory names the single 
+best window, or recommends not spraying at all.
+Baseline and success. Baselines: the farmer's usual calendar spray schedule, and a naive 'spray 
+tomorrow morning' rule. Success: at least 80% of recommended windows verified suitable on re-
+measurement, and at least one spray avoided per season per plot with no increase in disease 
+against control plots. Failure: farmers spray when labour and the pump are available, not when 
+the model says — in which case adoption, not accuracy, is the measured failure. Recommending 
+not to spray carries a real risk if disease then strikes, so the abstention and escalation path from 
+Section 8.8 covers it.
+10  Data, training and validation
+10.1  Datasets
+Dataset / source What it is used for Size / note
+PlantVillage Laboratory leaf photographs, 
+training base
+54,309 images, 38 classes — 
+laboratory only, never quoted as 
+field accuracy
+PlantDoc Field photographs, the honest test 2,598 images, 27 classes, real field 
+conditions
+PlantWildV2 Field photographs, second test set Wild-collected field images
+Own Jammu field photographs Pilot training and the held-out test Target: 2,000+ images per crop, 
+labelled with KVK help, parent-
+image-aware splits
+IP102 + Paddy Doctor Pest counting (N8) IP102: 75,222 images, 102 classes; 
+BHUMESH — Project Document  •  11 November 2026  •  Page 31
+BHUMESH  •  Har khet, ek dimaag
+Paddy Doctor: 16,225 images, 13 
+classes
+Sentinel-2 NDVI, live crop coefficient, canopy 
+anomaly
+10 m, 13 bands, 5-day revisit, free 
+via Copernicus / Google Earth 
+Engine; monsoon cloud is the limit 
+— Sentinel-1 radar complements it
+Soil Health Card Soil truth for fertiliser (N5) 12 laboratory parameters per card; 
+25.89 crore cards generated by 
+March 2026
+IMD / NASA POWER / Open-Meteo / 
+ERA5
+Weather for FAO-56 IMD has no clean public API — bulk 
+history needs registration; Open-
+Meteo and NASA POWER are the 
+working fallbacks
+Agmarknet (data.gov.in) Mandi prices for the ledger 4,367 mandis, daily, documented 
+open-data API
+NPSS / KVK outbreak records Back-test for wind alerts (N4) 66 crops, 432+ pest species; over 
+10,000 extension workers by 
+December 2025
+10.2  Training plan
+The pole model is trained with quantisation-aware training and per-channel 8-bit scales, because 
+naive post-training quantisation is known to collapse this model family — in the canonical result, 
+accuracy fell from 71.72% to 0.12% before equalisation and bias correction recovered it. The 
+calibration set for quantisation is a representative field set, not a laboratory set. The gateway 
+model is a frozen DINOv2-S feature extractor with a linear probe, trained on the same field data; 
+the cloud teacher is DINOv2-B/L. Distillation from teacher to the MobileViT-XXS student is a 
+second-stage optimisation with its own ablation — it is not assumed to help. The spray-window 
+model starts as a rule table and becomes a gradient-boosting classifier only after a season of 
+labelled outcomes.
+10.3  Splits, metrics and baselines
+Every model is split two ways that matter: leave-one-season-out and leave-one-village-out. A 
+random split inflates accuracy, because photographs from the same field, the same day, leak 
+across the split; the pilot's splits are parent-image-aware, so no photograph's near-duplicate 
+appears on both sides. Yield models must beat a naive baseline — the district average and last 
+year's yield — before they are reported. Irrigation must beat a fixed moisture threshold. The twin 
+must beat FAO-56 with a table Kc. Federated learning must beat local-only training. Each of those 
+baselines is named in Section 9, and each module's success number is written there too.
+What is measured Metric Target (pilot)
+Disease diagnosis, field Per-class F1, macro-F1, calibration 
+error
+F1 above pole-only baseline; ECE < 
+0.10 — TO BE MEASURED
+Abstention Selective risk at 80% coverage, 
+abstention rate
+Curve reported on Jammu 
+photographs — TO BE MEASURED
+Federated learning Leave-one-village-out accuracy vs 
+local-only; KB/round; MIA AUC
+Beats local-only; MIA AUC  0.50 ≈
+after privacy — TO BE MEASURED
+Twin, wheat Canopy RMSE, yield RMSE, biomass 
+RMSE; NRMSE, EF, d-index
+5%, 0.5 t/ha, 1.1 t/ha≤ ≤ ≤
+Twin, paddy Yield RMSE, canopy RMSE 0.5 t/ha, 10% — soil moisture ≤ ≤
+and AWD biomass NOT promised
+Twin, soil moisture NRMSE (vol% RMSE) NRMSE 15% ( 5 vol%)≤ ≤
+BHUMESH — Project Document  •  11 November 2026  •  Page 32
+BHUMESH  •  Har khet, ek dimaag
+LoRa, 1 / 2 / 3 hops Packet delivery rate 90% / 85% / 80%≥ ≥ ≥
+LoRa latency End-to-end, 95th percentile < 30 s
+LoRa energy Watt-hours in vs out, 7-day window Energy-neutral over any 7 days
+Pest counting (N8) Count RMSE vs manual count Within ~15% of manual count
+Spray window (N10) Windows verified suitable; sprays 
+avoided
+80% suitable; 1 spray avoided ≥ ≥
+per plot per season
+Voice (N6) Word-error rate, task completion, 
+grounding accuracy
+Dogri vs Hindi baseline reported — 
+TO BE MEASURED
+Water saved Metered litres vs control plots Reported with confidence interval 
+— TO BE MEASURED
+10.4  LoRa field protocol — how the mesh earns its claim
+The mesh is a research claim, and it must be earned by BHUMESH's own measurements, not 
+borrowed from another system's numbers. The protocol: at least six poles (one gateway and five 
+nodes) in a line so hop counts one, two and three are all exercised — nine if the field allows a 
+branched layout — spaced 150–200 metres apart, inside the 400–500 m hop spacing reported in 
+the best published agricultural mesh trial, so failures are attributable to canopy and terrain 
+rather than to overreach. The antenna sits at least 0.5 m above the mature canopy. The trial runs 
+21–28 days, spanning a visible canopy change — tillering to heading in wheat, tillering to panicle 
+in paddy — including at least three rain or wet-canopy days and dry days for comparison. A two-
+day demo proves nothing about foliage. Spreading factors SF7, SF9 and SF12 are tested on 
+separate days; the routine rate is one packet per five minutes per node, with a ten-minute burst 
+test. Every packet is logged at both ends: sequence number, timestamp, node, hop count and 
+path, RSSI, SNR, delivery rate, retries, airtime, battery voltage and watt-hours, canopy height, wet 
+or dry flag, and rainfall in the last 24 hours. The controls are the same link in bare field, full dry 
+canopy, and full wet canopy, and the antenna at canopy height against the antenna at pole top. 
+The pass marks are in the table above, anchored to the published trials: above 90% delivery over 
+one to three hops in the best published mesh, 88.49% mesh average against 58.7% star in a 19-
+node campus trial. A link is failed if any threshold is missed on two or more days, or if delivery 
+collapses by more than 20 points wet against dry without a diagnosed cause. The defensible 
+default, until the mesh passes, is LoRaWAN star with one elevated gateway — the mesh is the 
+claim to be proven, and the star is what the pilot can defend today.
+10.5  Twin field protocol — how the twin earns its claim
+Two full seasons, calibrate on season one and validate on an independent season two, at least 
+three replicates and 12–15 treatment combinations of sowing date, irrigation and nitrogen. Soil 
+moisture at 15, 30 and 60 cm for wheat and 15 and 30 cm plus ponded depth for paddy, logged 
+daily and compared per irrigation event. Canopy cover by the free Canopeo phone app every 15 
+days, at a fixed height and time of day, plus checkpoints at 30 and 90 days after sowing. Biomass 
+and yield by destructive quadrats of at least 1–2 square metres, three to five replicates per plot, 
+border rows excluded, oven-dried at 65–70 °C for 48–72 hours, grain separated from straw, yield 
+corrected to standard moisture — 13.0% for wheat, 13.5% for rice. The weather station logs daily 
+maximum and minimum temperature, rainfall, humidity, wind at 2 m and solar radiation; 
+reanalysis data are acceptable for temperature and evapotranspiration, not for rainfall. One 
+season, or calibrating and validating on the same season, is the most common reason a twin 
+claim is dismissed, and this protocol is written to avoid exactly that.
+BHUMESH — Project Document  •  11 November 2026  •  Page 33
+BHUMESH  •  Har khet, ek dimaag
+11  Software
+11.1  Edge firmware — a state machine, not a loop of guesses
+The pole's firmware is a state machine with six states: deep sleep, sense, photograph, infer, 
+transmit, and actuate. It wakes on a timer or on a PIR interrupt, does one job, and returns to 
+sleep. The camera and radio are powered off between jobs by the TPL5110, not left idling. Sensor 
+readings are averaged — sixteen samples through the ADS1115 — because a single reading from 
+a soil probe is noise with a number attached. The disease model runs only in daylight, only when 
+the light sensor says there is enough light for a usable photograph, and only once or twice a day: 
+more photographs would drain the battery and add nothing, because a leaf does not change its 
+disease in an hour. Every reading is stored on the pole with a sequence number, so a missed 
+radio cycle loses nothing — the data wait for the next one.
+11.2  Gateway and cloud
+The gateway is a Raspberry Pi 5, mains or large-solar powered, running the LoRa-to-MQTT hub, a 
+local store of up to seven days, the DINOv2-S re-scorer, and the federated-learning client. It is the 
+only part of the system that runs a large model, and it is the only part allowed to hold 
+photographs. The cloud is a Next.js and TypeScript application with a deterministic agronomy 
+engine: FAO-56, the soil-water balance, the STCR fertiliser equations and the twin run as auditable 
+code with versioned inputs, so any number on a farmer's screen can be traced to the readings 
+and the equations that produced it. The language model sits beside that engine as an explainer 
+and translator — it writes the message, checks the scheme text, and answers questions — and it 
+never performs the arithmetic. That separation is deliberate: an explanation can be fluent and 
+wrong, and arithmetic must be checkable.
+11.3  Digital Field Identity — the data model
+Record Fields
+Farmer Farmer ID (AgriStack), name, village, language 
+preference, consent record. No Aadhaar number, no 
+bank detail, no land-record ID is stored.
+Plot Plot ID, farmer, GPS polygon, area, soil type, Soil 
+Health Card values and date, sowing date, variety, 
+irrigation source.
+Season Season ID, plot, crop, sowing and harvest dates, 
+inputs applied with cost, disease events, irrigation 
+events with metered litres, yield measured by 
+quadrat.
+Reading Reading ID, pole, timestamp, moisture ×2, air 
+temperature, humidity, light, soil temperature, 
+battery, RSSI, SNR.
+Diagnosis Diagnosis ID, plot, timestamp, photograph reference 
+(gateway only), model version, class, calibrated 
+confidence, abstained or not, expert verdict.
+Advice Advice ID, plot, timestamp, type (water / fertiliser / 
+spray / scheme), content, source cited, farmer's 
+response (followed / ignored / disputed).
+BHUMESH — Project Document  •  11 November 2026  •  Page 34
+BHUMESH  •  Har khet, ek dimaag
+11.4  Security and privacy — what is stored, and what is never 
+stored
+Photographs stay on the gateway, encrypted, and are deleted after the expert verdict or after 
+thirty days, whichever comes first. Model updates carry weight deltas, never photographs, and 
+are covered by differential privacy at a stated budget. The farmer's consent is recorded per use — 
+advice, expert review, and federated learning are three separate consents, and refusing one does 
+not disable the others. No Aadhaar number, bank account, or land-record identifier is stored 
+anywhere in the system, in line with the Digital Personal Data Protection Act, 2023. Location is 
+stored at plot level, not at household level, and is never shared with advertisers or brokers. The 
+farmer can ask for her data to be deleted, and the deletion covers the gateway and the cloud.
+11.5  Interoperability — plugging into what already exists
+Public system What BHUMESH uses it for What BHUMESH does not do
+Farmer ID (AgriStack) Identity for the farmer and the plot Does not create its own identity 
+system
+Krishi-DSS National satellite and weather 
+layer
+Does not rebuild a national 
+dashboard
+Soil Health Card Soil truth for fertiliser Does not run its own lab
+NPSS / ICAR AI-DISC Outbreak records for back-testing 
+alerts; expert escalation route
+Does not duplicate national 
+diagnosis
+Bhashini / AI4Bharat Speech recognition, translation, 
+text-to-speech
+Does not train its own language 
+model from scratch
+Agmarknet (data.gov.in) Mandi modal prices and MSP for 
+the ledger
+Does not forecast prices as a 
+product
+IMD / Mausamgram Forecasts for irrigation and spray 
+windows
+Does not run its own weather 
+model
+12  Pilot plan
+The pilot runs in Jammu district, on wheat in the Rabi season and paddy in the Kharif season, with 
+mustard as a secondary crop — the pilot setting stated in the document control. It runs in four 
+phases, and each phase has a gate: the next phase does not start until the gate is passed, and the 
+gate numbers are written here before the pilot begins.
+Phase What happens Gate to pass
+Phase 0 — Bench (months 1–2) Three poles on a bench and in a 
+college plot. Sleep current 
+measured with an INA219. Disease 
+model timed on the real ESP32-S3. 
+LoRa link tested across a field. pH 
+slurry procedure practised.
+Sleep current measured and within 
+2× the datasheet figure; inference 
+80–200 ms; LoRa delivery 90% at ≥
+1 hop in open field.
+Phase 1 — Three poles, one plot 
+(months 2–4)
+Three poles in a single wheat plot. 
+Full sensing, vision, irrigation 
+scheduling and valve actuation, 
+with a control strip farmed as 
+usual.
+Telemetry complete for 30 
+consecutive days; valve commands 
+succeed 90%; no valve left open ≥
+by fault.
+Phase 2 — Ten-pole village cluster 
+(months 4–9)
+Ten poles across neighbouring 
+fields. Mesh test per Section 10.4. 
+Wind alerts, pest counting, spray 
+windows and voice advisory live. 
+LoRa pass marks met (Section 
+10.4); field F1 and calibration 
+reported; Dogri word-error rate 
+measured.
+BHUMESH — Project Document  •  11 November 2026  •  Page 35
+BHUMESH  •  Har khet, ek dimaag
+KVK agronomist reviews every 
+diagnosis for one month.
+Phase 3 — Two seasons (months 
+9–24)
+Full twin calibration on season one, 
+validation on season two. Yield 
+measured by quadrats. Water 
+metered against control plots. 
+Federated rounds run weekly.
+Twin targets met (Section 10.3); 
+water saved reported with a 
+confidence interval; federated 
+beats local-only on a held-out 
+village — or the claim is 
+withdrawn.
+Figure 17 — Judge demo: a three-pole mini-field on one table. The live tests are numbered; the two-season forecast and 
+the village alert map are labelled as simulation on screen.
+12.1  What counts as failure
+A pilot that cannot fail is not a test. BHUMESH fails if any of these happen: packet delivery below 
+the pass marks on two or more test days; the twin failing to beat the FAO-56 baseline over two 
+seasons; federated learning failing to beat local-only training on a held-out village; the disease 
+model miscalibrated — confident and wrong — on field photographs; water saved unmeasurable 
+because the flow meter failed; or farmers ignoring the voice advisory because it arrives in the 
+wrong language or at the wrong hour. Each failure has a named response in the risk table below, 
+and none of them is hidden by redefining the target after the fact.
+12.2  Risks and mitigations
+Risk What happens if it happens Mitigation
+Monsoon cloud blocks Sentinel-2 
+for weeks
+NDVI Kc goes stale Sentinel-1 radar complements 
+optical; FAO-56 table Kc is the 
+fallback, labelled as such
+Wet canopy collapses LoRa delivery Poles go silent in the rain Antenna above canopy; SF12 for 
+the longest link; store-and-forward; 
+star fallback
+Dogri speech recognition is too 
+poor to use
+Voice advisory fails for Dogri-first 
+farmers
+Hindi fallback, stated aloud; cached 
+IVR answers; human expert on the 
+phone
+A variety recommendation is 
+wrong
+A season's yield is lost KVK sign-off required; twin ranking 
+shown with its uncertainty; 
+farmer's usual variety always 
+offered as an option
+BHUMESH — Project Document  •  11 November 2026  •  Page 36
+BHUMESH  •  Har khet, ek dimaag
+A spray recommendation is wrong Disease spreads, or money is 
+wasted
+Abstention path covers 'do not 
+spray'; the farmer's diary records 
+what was actually sprayed
+Battery dies in a cold week A pole goes dark Low-temperature charge cut-off; 
+energy-neutral check over every 7 
+days; battery health flagged before 
+winter
+Farmers do not trust the system Poles stand unused in the field KVK and FPO as the introducing 
+institution; every advice carries its 
+source; the farmer can override 
+everything
+13  Why this is new — and what is not
+A competition judge has seen a hundred 'smart farming' projects. This section says, for each part 
+of BHUMESH, whether it is genuinely open, partly open, or already done — with the evidence 
+dated November 2026. The project stands or falls on the open parts, and it does not borrow 
+credit from the done parts.
+Module Status (Nov 2026) The honest claim
+N4 Wind-anisotropic alerts Open — cleanest claim A per-field, direction-weighted risk 
+ellipse from a local pole detection, 
+for rice blast and wheat rust in 
+Jammu. No Indian system found 
+doing this at village scale.
+N2 Calibrated abstention, multi-
+modal
+Partly open The mechanism is published 
+(2026); the product — calibrated, 
+multi-modal, offline, with a 
+measured risk–coverage curve on 
+Jammu field photographs — is still 
+open. Claim the curve.
+N1 Federated learning on the pole Partly open Federated plant-disease papers 
+exist, all in simulation. The 
+deployment — ESP32-S3 poles, Wi-
+Fi/4G transport, farmer-confirmed 
+labels, Jammu wheat/paddy — is 
+still open.
+N3 Digital twin, calibration loop Method done; loop open AquaCrop + DSSAT is published 
+and open-source. The loop — live 
+pole observations re-fitting the 
+twin per field, error reported 
+against a FAO-56 baseline — is the 
+claim.
+N8 Sticky-trap pest counting Open as a pole system Counting against an economic 
+threshold, de-duplicated day to 
+day, on the pole's own camera. The 
+detector is published; the system is 
+not.
+N9 Seed-variety recommender Open, with a condition Twin-ranked varieties from the 
+SKUAST-Jammu shortlist — 
+conditional on confirming that 
+shortlist and on KVK sign-off.
+N10 Spray-window optimiser Open as an auditable tool A rule table first, auditable by a 
+KVK; a learned model second. The 
+BHUMESH — Project Document  •  11 November 2026  •  Page 37
+BHUMESH  •  Har khet, ek dimaag
+novelty is the auditability, not the 
+optimisation.
+N5 SHC fertiliser engine Done alone; integration open Card-based advice is done. Split-
+dose timing from live pole data 
+plus twin growth stage is the 
+integration.
+N6 Dogri voice + escalation Partly open Multilingual voice is done. Dogri-
+first crop advice with abstention-
+triggered expert escalation is not.
+N7 Water–carbon ledger Done at market level Issuance is done by registered 
+projects. A pole-metered pre-
+verification ledger is the only 
+honest student claim.
+13.1  The crowded baseline
+The baseline BHUMESH is judged against is crowded, and this document names it. The National 
+Pest Surveillance System, launched in 2024, diagnoses 66 crops and more than 432 pest species 
+with over 10,000 extension workers. Plantix covers 30 crops and more than 780 damage types, 
+with over ten million downloads. Kisan e-Mitra answered over 93 lakh queries in 11 languages. 
+Bharat-VISTAAR, launched in February 2026, integrates ten central schemes with voice, IVR and 
+an app. In the Smart India Hackathon, the 2025 hardware agri winner was a sugarcane-maturity 
+scanner, and the software winner was an offline-first advisory platform for small and marginal 
+farmers — the lesson being that judges reward one measurable device and one validated model 
+over a ten-feature platform. For 2026, the closest problem statement to BHUMESH is SIH26180, a 
+field-deployable AI-powered smart farming assistant with real-time on-device intelligence — and 
+the honest note is that the SIH 2026 grand-finale winners list had not been published by 11 
+November 2026, so no winners list is invented here; it must be re-checked after December 2026. 
+BHUMESH's answer to that baseline is not to be bigger, but to be measured: the wind ellipse, the 
+calibration curve, and the federated deployment are each testable, and each is the part the 
+baseline does not have.
+13.2  The judge demo
+The demo is a three-pole mini-field on one table: trays of soil, one dry, one wet, one with a 
+diseased leaf; a gateway and a laptop showing live packets arriving with their frames on screen; 
+and a dashboard showing the Digital Field Identity, the water need, the valve state and the alerts 
+in Hindi and Dogri. Three live tests: hold a diseased leaf to the third pole and watch the label and 
+confidence appear in under a second; pour water on the first pole and watch the moisture rise 
+and the irrigation decision change; hold a low-confidence leaf to the pole and watch it abstain, 
+not guess, while the expert packet appears. Two things are labelled as simulation on screen, 
+because they need seasons of data: the two-season yield forecast and the village-scale alert map. 
+A demo that labels its simulations is more credible than a demo that hides them.
+14  Roadmap, cost and sustainability
+14.1  Roadmap
+When What is built
+Months 1–2 Bench prototype: one pole, sleep current measured, 
+disease model timed, LoRa link tested.
+Months 2–4 Three-pole plot pilot; valve and flow meter live; 
+BHUMESH — Project Document  •  11 November 2026  •  Page 38
+BHUMESH  •  Har khet, ek dimaag
+control strip farmed as usual.
+Months 4–6 Gateway re-scorer and federated client; voice advisory 
+in Hindi, then Dogri; sticky-trap counting.
+Months 6–9 Ten-pole village cluster; wind alerts live; spray-window 
+and variety modules with KVK review.
+Months 9–18 Season one: twin calibration, water metering, fertiliser 
+split doses, scheme matcher.
+Months 18–24 Season two: twin validation, federated evaluation on a 
+held-out village, full cost and water accounting.
+14.2  Cost and sustainability
+Per pole, the prototype is estimated at about Rs. 6,920, with the gateway shared at Rs. 800 per 
+pole across a ten-pole cluster, giving about Rs. 7,720 per pole installed. At one pole per two to five 
+acres, that is roughly Rs. 1,550–3,860 per acre in the first year. Over three years, adding one set 
+of soil probes, a battery check, and the gateway's running cost, the total is roughly Rs. 9,000–
+10,000 per pole, or about Rs. 1,800–5,000 per acre — against a PM-KISAN income support of Rs. 
+6,000 per year per farmer, which is the scale a smallholder compares any expense against. The 
+model that closes the gap is not a sale to one farmer: it is a Farmer Producer Organisation or a 
+village cluster owning the poles, with one pole watching two to five acres across neighbouring 
+plots, the gateway shared, and the maintenance done by a trained village volunteer. A subsidy 
+route exists in principle — solar pumps under PM-KUSUM show the government will subsidise 
+solar farm equipment at scale — but no subsidy is claimed in this document until it is confirmed 
+for this equipment. The honest statement is that the prototype is above the Rs. 5,000 target, the 
+volume path to Rs. 4,500–5,000 is named in Section 7.6, and the shared-ownership model is what 
+makes the per-acre number work.
+14.3  Team roles — to be filled in
+Role Person Responsibility
+Project lead To be filled in Architecture, pilot plan, 
+competition submission.
+Embedded / hardware To be filled in Carrier board, pole build, power 
+measurement, LoRa field test.
+AI / ML To be filled in Pole model, gateway re-scorer, 
+federated learning, calibration.
+Agronomy To be filled in Twin calibration, STCR fertiliser, 
+KVK liaison, quadrat 
+measurements.
+Software / cloud To be filled in Gateway, cloud, Digital Field 
+Identity, voice advisory.
+Field / farmer liaison To be filled in Pilot plots, farmer consent, Dogri 
+voice testing, spray diary.
+References
+[1]  Allen, R.G. et al. (1998). Crop evapotranspiration — Guidelines for computing crop water requirements. 
+FAO Irrigation and Drainage Paper 56.
+BHUMESH — Project Document  •  11 November 2026  •  Page 39
+BHUMESH  •  Har khet, ek dimaag
+[2]  Xiang, Shi & Zhu (2026). PlantVillage to PlantDoc transfer collapse, 67.7 percentage points. Frontiers in 
+Plant Science, 17:1826962. https://www.frontiersin.org/journals/plant-science/articles/10.3389/
+fpls.2026.1826962/full
+[3]  Nguyen et al. (2026). Frozen DINOv2 linear probe, 51.1% on PlantDoc vs 27.7% EfficientNet-B0. Smart 
+Agricultural Technology, 15, 102531. https://doi.org/10.1016/j.atech.2026.102531
+[4]  Nagel et al. (2019). Data-free quantization of MobileNetV2. ICCV 2019. https://arxiv.org/pdf/1906.04721
+[5]  Dakhia et al. (2025). Federated learning on real MCUs for smart irrigation. Electronics, 14, 4311. 
+https://www.mdpi.com/2079-9292/14/21/4311
+[6]  Kopparapu et al. (2021). TinyFedTL: federated transfer learning on microcontrollers. arXiv:2110.01107. 
+https://arxiv.org/abs/2110.01107
+[7]  FedXCrop (2026). Federated learning for crop disease, MobileNetV2. arXiv:2611.06221. 
+https://arxiv.org/abs/2611.06221
+[8]  Singh, Singh & Dhelim (2026). Multi-objective calibrated selective prediction for crop disease. PLOS ONE, 
+21(3). https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0340807
+[9]  LoRaMESH + Wi-Fi HaLow agricultural trial (2026). Packet delivery above 90% over 1–3 hops. Sensors, 26, 
+2645. https://www.mdpi.com/1424-8220/26/9/2645
+[10]  Lee et al. (2018). LoRa mesh vs star, 19 nodes. IEEE Transactions on Instrumentation and 
+Measurement.
+[11]  Government of India, Department of Telecommunications (2021). G.S.R. 853(E), 10 December 2021 — 
+licence-exempt short-range devices, IN865 865–867 MHz.
+[12]  Steduto, P. et al. (2008). AquaCrop — the FAO crop model. FAO.
+[13]  DSSAT v4.8.6 (2026). Decision Support System for Agrotechnology Transfer.
+[14]  Sekhri et al. (2025). AquaCrop durum wheat validation. Frontiers in Sustainable Food Systems. 
+https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2025.1709629/full
+[15]  IP102 pest dataset (2019). 75,222 images, 102 classes. 
+https://www.mdpi.com/2077-0472/16/18/2001/pdf
+[16]  Paddy Doctor dataset. 16,225 smartphone field images, 13 classes. 
+https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0326893
+[17]  Ministry of Agriculture & Farmers Welfare, Government of India. Soil Health Card scheme; PM-KISAN; 
+PMFBY; Kisan Credit Card. https://www.pib.gov.in
+[18]  Department of Agriculture & Farmers Welfare (2024). Digital Agriculture Mission, Cabinet approval 2 
+September 2024; AgriStack Farmer ID.
+[19]  Bharat-VISTAAR launch, 17 February 2026. Press Information Bureau. 
+https://www.pib.gov.in/PressReleasePage.aspx?PRID=2197709
+[20]  National Pest Surveillance System (2024). ICAR / Ministry of Agriculture.
+[21]  Smart India Hackathon 2026 problem statements SIH26131, SIH26132, SIH26180. 
+https://www.sih.gov.in
+[22]  Sentinel-2, Copernicus Data Space Ecosystem. https://dataspace.copernicus.eu
+[23]  Agmarknet open data, data.gov.in. Resource 9ef84268-d588-465a-a308-a864a43d0070.
+[24]  Bhashini / AI4Bharat Indic language models. https://bhashini.gov.in
+[25]  Grow Indigo / Verra VCS Project 2590; Good Rice Alliance (2026). Carbon programme reporting, 2026.
+Appendix A  Glossary in plain words
+Abstention — The model saying 'I do not know' instead of guessing, and sending the case to a 
+human.
+Calibration error — How far a model's confidence is from its real accuracy. A model that says 
+80% and is right 80% of the time is calibrated.
+BHUMESH — Project Document  •  11 November 2026  •  Page 40
+BHUMESH  •  Har khet, ek dimaag
+Canopy cover — The fraction of the ground covered by green leaves, seen from above. 
+Measured with the Canopeo phone app.
+Digital Field Identity — One plot's memory: its soil test, sowing, water, disease and yield history, 
+kept across seasons.
+Duty cycle — The fraction of time a radio is allowed to transmit. At 1%, a node may transmit 36 
+seconds per hour.
+Economic threshold level (ETL) — The pest count above which spraying pays for itself, and 
+below which it does not.
+ET0 / ETc — Reference evapotranspiration (ET0) is how much water a standard grass field would 
+use. Crop evapotranspiration (ETc) is how much your crop uses: ETc = Kc × ET0.
+Federated learning — Poles training a shared model by exchanging small model updates, never 
+photographs.
+Grad-CAM — A heatmap showing which part of a leaf the model was looking at when it made its 
+decision.
+IN865 — The radio band India allows for this use: 865–867 MHz.
+Kc — Crop coefficient: a number, different for each crop and growth stage, that turns reference 
+water use into crop water use.
+LoRa — Long Range: a low-power radio that sends small packets over kilometres, slowly.
+Management-allowed depletion (MAD) — How dry the root zone is allowed to get before 
+irrigation — about 50% of the available water for most crops.
+MPPT — Maximum Power Point Tracking: a charger that squeezes the most power from a solar 
+panel as light changes.
+NDVI — A greenness index from satellite red and near-infrared light. Greener crop, higher NDVI.
+Out of distribution — A photograph unlike anything the model was trained on — a different 
+crop, a different camera, a thumb over the lens.
+Quantisation — Shrinking a neural network's numbers from 32-bit to 8-bit so it fits on a small 
+chip, with a small accuracy cost if done carefully.
+Selective risk — The error rate among only the cases the model felt confident enough to answer.
+Spreading factor (SF) — A LoRa setting: higher SF reaches further but sends far more slowly. SF7 
+is fast and short; SF12 is slow and long.
+STCR — Soil-test crop-response: ICAR equations that turn a soil test and a target yield into a 
+fertiliser dose.
+Appendix B  Equations
+B.1  FAO-56 Penman-Monteith (reference evapotranspiration)
+ET0 = [0.408 × Δ × (Rn  G) + γ × (900 / (T + 273)) × u2 × (es  ea)] / [Δ + γ × (1 + 0.34 × u2)]− −
+ET0 is in millimetres per day. Δ is the slope of the saturation vapour-pressure curve, Rn the net 
+radiation, G the soil heat flux, γ the psychrometric constant, T the mean air temperature in °C, u2 
+the wind speed at 2 m in metres per second, and (es  ea) the vapour-pressure deficit. All inputs −
+are daily values. The equation is computed in deterministic code; the full FAO-56 procedure, 
+including the radiation and vapour-pressure sub-equations, is followed as published.
+B.2  Hargreaves-Samani (fallback, temperature only)
+ET0 = 0.0023 × (Tmax  Tmin)^0.5 × (Tmean + 17.8) × Ra−
+BHUMESH — Project Document  •  11 November 2026  •  Page 41
+BHUMESH  •  Har khet, ek dimaag
+Ra is the extraterrestrial radiation for the latitude and date. The method is FAO-recommended for 
+data-scarce sites, with an error of roughly 0.5–1.6 mm per day against FAO-56, and it is always 
+labelled as the fallback when it is used.
+B.3  Crop water use and the soil-water balance
+ETc = Kc × ET0.   Stored water today = stored water yesterday + effective rainfall  ETc  − −
+drainage. Irrigation is due when stored water falls below the management-allowed 
+depletion, about 50% of the plant-available water in the root zone.
+B.4  LoRa time on air (one consistent table)
+Time on air is calculated by the Semtech formula at 125 kHz bandwidth, coding rate 4/5, an 8-
+symbol preamble, explicit header and CRC on. The resulting table is Table 8.1 in Section 8.2: at 
+SF12, a 10-byte packet takes 0.99 seconds and a 50-byte packet takes 2.30 seconds. The slot plan 
+is sized from that table.
+B.5  Dynamic crop coefficient from satellite greenness
+For wheat: Kc = 5.204 × NDVI  0.3499 (R² = 0.8409, 2026 study; seasonal ETc 382.98 mm). −
+The coefficient is re-fitted per crop from the pilot's own data; the published equation is the 
+starting point, not a universal constant.
+BHUMESH — Project Document  •  11 November 2026  •  Page 42

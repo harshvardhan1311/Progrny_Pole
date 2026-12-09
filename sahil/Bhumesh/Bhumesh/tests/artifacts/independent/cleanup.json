@@ -1,0 +1,332 @@
+[
+  {
+    "route": "/api/command",
+    "body": {
+      "nodeId": 1,
+      "valve": "close",
+      "siren": false,
+      "water": false
+    },
+    "response": {
+      "ok": true,
+      "accepted": true,
+      "command": {
+        "nodeId": 1,
+        "siren": false,
+        "valve": "close",
+        "water": false,
+        "updatedAt": 1795892278690,
+        "strobe": false,
+        "sirenUntil": null,
+        "strobeUntil": null,
+        "valveUntil": null
+      },
+      "state": {
+        "nodeId": 1,
+        "siren": false,
+        "strobe": false,
+        "until": null,
+        "pattern": null,
+        "mode": "manual",
+        "autoArmed": false,
+        "updatedAt": 1795892278690
+      },
+      "events": [],
+      "run": null,
+      "appliedLitres": 0
+    }
+  },
+  {
+    "route": "/api/deterrence",
+    "body": {
+      "nodeId": 1,
+      "action": "stop"
+    },
+    "response": {
+      "ok": true,
+      "accepted": true,
+      "command": {
+        "nodeId": 1,
+        "siren": false,
+        "valve": "close",
+        "water": false,
+        "updatedAt": 1795892278695,
+        "strobe": false,
+        "sirenUntil": null,
+        "strobeUntil": null,
+        "valveUntil": null
+      },
+      "state": {
+        "nodeId": 1,
+        "siren": false,
+        "strobe": false,
+        "until": null,
+        "pattern": null,
+        "mode": "manual",
+        "autoArmed": false,
+        "updatedAt": 1795892278695
+      },
+      "events": [],
+      "run": null,
+      "appliedLitres": 0,
+      "batteryCostPct": 0
+    }
+  },
+  {
+    "route": "/api/deterrence",
+    "body": {
+      "nodeId": 1,
+      "action": "auto",
+      "autoArmed": false
+    },
+    "response": {
+      "ok": true,
+      "accepted": true,
+      "command": {
+        "nodeId": 1,
+        "siren": false,
+        "valve": "close",
+        "water": false,
+        "updatedAt": 1795892278700,
+        "strobe": false,
+        "sirenUntil": null,
+        "strobeUntil": null,
+        "valveUntil": null
+      },
+      "state": {
+        "nodeId": 1,
+        "siren": false,
+        "strobe": false,
+        "until": null,
+        "pattern": null,
+        "mode": "manual",
+        "autoArmed": false,
+        "updatedAt": 1795892278700
+      },
+      "events": [],
+      "run": null,
+      "appliedLitres": 0,
+      "batteryCostPct": 0
+    }
+  },
+  {
+    "route": "/api/command",
+    "body": {
+      "nodeId": 2,
+      "valve": "close",
+      "siren": false,
+      "water": false
+    },
+    "response": {
+      "ok": true,
+      "accepted": true,
+      "command": {
+        "nodeId": 2,
+        "siren": false,
+        "valve": "close",
+        "water": false,
+        "updatedAt": 1795892278704,
+        "strobe": false,
+        "sirenUntil": null,
+        "strobeUntil": null,
+        "valveUntil": null
+      },
+      "state": {
+        "nodeId": 2,
+        "siren": false,
+        "strobe": false,
+        "until": null,
+        "pattern": null,
+        "mode": "manual",
+        "autoArmed": false,
+        "updatedAt": 1795892278704
+      },
+      "events": [],
+      "run": null,
+      "appliedLitres": 0
+    }
+  },
+  {
+    "route": "/api/deterrence",
+    "body": {
+      "nodeId": 2,
+      "action": "stop"
+    },
+    "response": {
+      "ok": true,
+      "accepted": true,
+      "command": {
+        "nodeId": 2,
+        "siren": false,
+        "valve": "close",
+        "water": false,
+        "updatedAt": 1795892278726,
+        "strobe": false,
+        "sirenUntil": null,
+        "strobeUntil": null,
+        "valveUntil": null
+      },
+      "state": {
+        "nodeId": 2,
+        "siren": false,
+        "strobe": false,
+        "until": null,
+        "pattern": null,
+        "mode": "manual",
+        "autoArmed": false,
+        "updatedAt": 1795892278726
+      },
+      "events": [],
+      "run": null,
+      "appliedLitres": 0,
+      "batteryCostPct": 0
+    }
+  },
+  {
+    "route": "/api/deterrence",
+    "body": {
+      "nodeId": 2,
+      "action": "auto",
+      "autoArmed": false
+    },
+    "response": {
+      "ok": true,
+      "accepted": true,
+      "command": {
+        "nodeId": 2,
+        "siren": false,
+        "valve": "close",
+        "water": false,
+        "updatedAt": 1795892278730,
+        "strobe": false,
+        "sirenUntil": null,
+        "strobeUntil": null,
+        "valveUntil": null
+      },
+      "state": {
+        "nodeId": 2,
+        "siren": false,
+        "strobe": false,
+        "until": null,
+        "pattern": null,
+        "mode": "manual",
+        "autoArmed": false,
+        "updatedAt": 1795892278730
+      },
+      "events": [],
+      "run": null,
+      "appliedLitres": 0,
+      "batteryCostPct": 0
+    }
+  },
+  {
+    "route": "/api/command",
+    "body": {
+      "nodeId": 3,
+      "valve": "close",
+      "siren": false,
+      "water": false
+    },
+    "response": {
+      "ok": true,
+      "accepted": true,
+      "command": {
+        "nodeId": 3,
+        "siren": false,
+        "valve": "close",
+        "water": false,
+        "updatedAt": 1795892278758,
+        "strobe": false,
+        "sirenUntil": null,
+        "strobeUntil": null,
+        "valveUntil": null
+      },
+      "state": {
+        "nodeId": 3,
+        "siren": false,
+        "strobe": false,
+        "until": null,
+        "pattern": null,
+        "mode": "manual",
+        "autoArmed": false,
+        "updatedAt": 1795892278758
+      },
+      "events": [],
+      "run": null,
+      "appliedLitres": 0
+    }
+  },
+  {
+    "route": "/api/deterrence",
+    "body": {
+      "nodeId": 3,
+      "action": "stop"
+    },
+    "response": {
+      "ok": true,
+      "accepted": true,
+      "command": {
+        "nodeId": 3,
+        "siren": false,
+        "valve": "close",
+        "water": false,
+        "updatedAt": 1795892278774,
+        "strobe": false,
+        "sirenUntil": null,
+        "strobeUntil": null,
+        "valveUntil": null
+      },
+      "state": {
+        "nodeId": 3,
+        "siren": false,
+        "strobe": false,
+        "until": null,
+        "pattern": null,
+        "mode": "manual",
+        "autoArmed": false,
+        "updatedAt": 1795892278774
+      },
+      "events": [],
+      "run": null,
+      "appliedLitres": 0,
+      "batteryCostPct": 0
+    }
+  },
+  {
+    "route": "/api/deterrence",
+    "body": {
+      "nodeId": 3,
+      "action": "auto",
+      "autoArmed": false
+    },
+    "response": {
+      "ok": true,
+      "accepted": true,
+      "command": {
+        "nodeId": 3,
+        "siren": false,
+        "valve": "close",
+        "water": false,
+        "updatedAt": 1795892278778,
+        "strobe": false,
+        "sirenUntil": null,
+        "strobeUntil": null,
+        "valveUntil": null
+      },
+      "state": {
+        "nodeId": 3,
+        "siren": false,
+        "strobe": false,
+        "until": null,
+        "pattern": null,
+        "mode": "manual",
+        "autoArmed": false,
+        "updatedAt": 1795892278778
+      },
+      "events": [],
+      "run": null,
+      "appliedLitres": 0,
+      "batteryCostPct": 0
+    }
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "commands": [
+    {"command": "python ml/candidate_test.py", "exitStatus": 0, "testsPassed": 12},
+    {"command": "python -m unittest discover -s ml -p '*test.py'", "exitStatus": 0, "testsPassed": 16},
+    {"command": "npx vitest run src/lib/ml/quality.test.ts", "exitStatus": 0, "testsPassed": 12},
+    {"command": "npm test", "exitStatus": 0, "testFilesPassed": 18, "testsPassed": 224},
+    {"command": "npx tsc --noEmit", "exitStatus": 0},
+    {"command": "python ml/candidate_experiment.py", "exitStatus": 0},
+    {"command": "python ml/candidate_evaluate.py", "exitStatus": 0},
+    {"command": "python ml/candidate_robustness.py", "exitStatus": 0},
+    {"command": "python ml/candidate_experiment.py (second reproducibility run)", "exitStatus": 0},
+    {"command": "protected-file, candidate/evaluation/robustness hash and completeness assertions", "exitStatus": 0}
+  ],
+  "initialRed": {"pythonExitStatus": 1, "missingImplementationFailures": 8, "vitestExitStatus": 1, "reason": "new quality module did not yet exist"},
+  "candidateHeadSha256": "8bb4412a68a4fefd0019869575a8fc4203b723fa2b847c2dcfdce7b7668c15a6",
+  "candidateHeadBytes": 240267,
+  "candidateReproducedByteForByte": true,
+  "protectedFilesUnchanged": {
+    "public/models/head.json": true,
+    "public/models/mobilenetv2-features.onnx": true,
+    "ml/data/features.npz": true,
+    "ml/data/split-manifest.json": true,
+    "ml/report.json": true,
+    "ml/MODEL_CARD.md": true
+  },
+  "robustness": {"status": "complete", "conditions": 7, "nEach": 158, "forwardPasses": 1106, "batchSize": 1, "elapsedSeconds": 46.253226100001484, "cleanFeatureCacheMaxAbsDifference": 0.0},
+  "warning": "Existing Vite CJS Node API deprecation warning; all measured tests/types pass.",
+  "limitations": "Synthetic perturbation ECE worsened for all six conditions. No promotion, no browser UI/inference change, no field-accuracy claim. Quality thresholds are unvalidated heuristics."
+}

@@ -1,0 +1,2748 @@
+{
+  "artifact_dir": "C:\\Users\\sharm\\Downloads\\Bhumesh\\tests\\artifacts\\deadline-diagnosis\\run-1795521418833059300",
+  "environment": {
+    "python": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]",
+    "time_clock": {
+      "implementation": "GetSystemTimePreciseAsFileTime()",
+      "monotonic": false,
+      "adjustable": true,
+      "resolution": 1e-07
+    },
+    "perf_clock": {
+      "implementation": "QueryPerformanceCounter()",
+      "monotonic": true,
+      "adjustable": false,
+      "resolution": 1e-07
+    }
+  },
+  "samples": [
+    {
+      "transport": "urllib",
+      "i": 0,
+      "python_before": 1795521422273,
+      "python_after": 1795521422295,
+      "reported_deadline": 1795535822288,
+      "inferred_server_startedAt": 1795521422288,
+      "server_updatedAt": 1795521422288,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 15,
+      "upper_deviation_ms": -7,
+      "request_monotonic_ms": 22.2411,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521422251,
+        "nodeDate": 1795521422268,
+        "python_after": 1795521422273,
+        "lower_deviation_ms": 17,
+        "upper_deviation_ms": -5
+      },
+      "state_after": {
+        "python_before": 1795521422295,
+        "nodeDate": 1795521422297,
+        "python_after": 1795521422300,
+        "lower_deviation_ms": 2,
+        "upper_deviation_ms": -3
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521422288,
+          "valveUntil": 1795535822288
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "urllib",
+      "i": 1,
+      "python_before": 1795521422318,
+      "python_after": 1795521422336,
+      "reported_deadline": 1795535822330,
+      "inferred_server_startedAt": 1795521422330,
+      "server_updatedAt": 1795521422330,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 12,
+      "upper_deviation_ms": -6,
+      "request_monotonic_ms": 18.087,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521422313,
+        "nodeDate": 1795521422315,
+        "python_after": 1795521422318,
+        "lower_deviation_ms": 2,
+        "upper_deviation_ms": -3
+      },
+      "state_after": {
+        "python_before": 1795521422336,
+        "nodeDate": 1795521422338,
+        "python_after": 1795521422342,
+        "lower_deviation_ms": 2,
+        "upper_deviation_ms": -4
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521422330,
+          "valveUntil": 1795535822330
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "urllib",
+      "i": 2,
+      "python_before": 1795521422372,
+      "python_after": 1795521422379,
+      "reported_deadline": 1795535822373,
+      "inferred_server_startedAt": 1795521422373,
+      "server_updatedAt": 1795521422373,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 1,
+      "upper_deviation_ms": -6,
+      "request_monotonic_ms": 6.7786,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521422367,
+        "nodeDate": 1795521422368,
+        "python_after": 1795521422372,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -4
+      },
+      "state_after": {
+        "python_before": 1795521422379,
+        "nodeDate": 1795521422384,
+        "python_after": 1795521422389,
+        "lower_deviation_ms": 5,
+        "upper_deviation_ms": -5
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521422373,
+          "valveUntil": 1795535822373
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "urllib",
+      "i": 3,
+      "python_before": 1795521422417,
+      "python_after": 1795521422440,
+      "reported_deadline": 1795535822433,
+      "inferred_server_startedAt": 1795521422433,
+      "server_updatedAt": 1795521422433,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 16,
+      "upper_deviation_ms": -7,
+      "request_monotonic_ms": 23.2831,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521422413,
+        "nodeDate": 1795521422414,
+        "python_after": 1795521422417,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -3
+      },
+      "state_after": {
+        "python_before": 1795521422440,
+        "nodeDate": 1795521422440,
+        "python_after": 1795521422443,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -3
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521422433,
+          "valveUntil": 1795535822433
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "urllib",
+      "i": 4,
+      "python_before": 1795521422461,
+      "python_after": 1795521422488,
+      "reported_deadline": 1795535822481,
+      "inferred_server_startedAt": 1795521422481,
+      "server_updatedAt": 1795521422481,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 20,
+      "upper_deviation_ms": -7,
+      "request_monotonic_ms": 26.9926,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521422457,
+        "nodeDate": 1795521422458,
+        "python_after": 1795521422461,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -3
+      },
+      "state_after": {
+        "python_before": 1795521422488,
+        "nodeDate": 1795521422489,
+        "python_after": 1795521422493,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -4
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521422481,
+          "valveUntil": 1795535822481
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "urllib",
+      "i": 5,
+      "python_before": 1795521422524,
+      "python_after": 1795521422531,
+      "reported_deadline": 1795535822524,
+      "inferred_server_startedAt": 1795521422524,
+      "server_updatedAt": 1795521422524,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 0,
+      "upper_deviation_ms": -7,
+      "request_monotonic_ms": 7.0215,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521422505,
+        "nodeDate": 1795521422520,
+        "python_after": 1795521422524,
+        "lower_deviation_ms": 15,
+        "upper_deviation_ms": -4
+      },
+      "state_after": {
+        "python_before": 1795521422531,
+        "nodeDate": 1795521422532,
+        "python_after": 1795521422535,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -3
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521422524,
+          "valveUntil": 1795535822524
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "urllib",
+      "i": 6,
+      "python_before": 1795521422552,
+      "python_after": 1795521422561,
+      "reported_deadline": 1795535822554,
+      "inferred_server_startedAt": 1795521422554,
+      "server_updatedAt": 1795521422554,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 2,
+      "upper_deviation_ms": -7,
+      "request_monotonic_ms": 9.3775,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521422548,
+        "nodeDate": 1795521422548,
+        "python_after": 1795521422552,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -4
+      },
+      "state_after": {
+        "python_before": 1795521422561,
+        "nodeDate": 1795521422562,
+        "python_after": 1795521422566,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -4
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521422554,
+          "valveUntil": 1795535822554
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "urllib",
+      "i": 7,
+      "python_before": 1795521422619,
+      "python_after": 1795521422639,
+      "reported_deadline": 1795535822631,
+      "inferred_server_startedAt": 1795521422631,
+      "server_updatedAt": 1795521422631,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 12,
+      "upper_deviation_ms": -8,
+      "request_monotonic_ms": 20.1958,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521422596,
+        "nodeDate": 1795521422615,
+        "python_after": 1795521422619,
+        "lower_deviation_ms": 19,
+        "upper_deviation_ms": -4
+      },
+      "state_after": {
+        "python_before": 1795521422639,
+        "nodeDate": 1795521422655,
+        "python_after": 1795521422659,
+        "lower_deviation_ms": 16,
+        "upper_deviation_ms": -4
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521422631,
+          "valveUntil": 1795535822631
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "urllib",
+      "i": 8,
+      "python_before": 1795521422690,
+      "python_after": 1795521422711,
+      "reported_deadline": 1795535822703,
+      "inferred_server_startedAt": 1795521422703,
+      "server_updatedAt": 1795521422703,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 13,
+      "upper_deviation_ms": -8,
+      "request_monotonic_ms": 21.0897,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521422684,
+        "nodeDate": 1795521422685,
+        "python_after": 1795521422690,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -5
+      },
+      "state_after": {
+        "python_before": 1795521422711,
+        "nodeDate": 1795521422719,
+        "python_after": 1795521422724,
+        "lower_deviation_ms": 8,
+        "upper_deviation_ms": -5
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521422703,
+          "valveUntil": 1795535822703
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "urllib",
+      "i": 9,
+      "python_before": 1795521422754,
+      "python_after": 1795521422763,
+      "reported_deadline": 1795535822756,
+      "inferred_server_startedAt": 1795521422756,
+      "server_updatedAt": 1795521422756,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 2,
+      "upper_deviation_ms": -7,
+      "request_monotonic_ms": 9.188,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521422748,
+        "nodeDate": 1795521422750,
+        "python_after": 1795521422754,
+        "lower_deviation_ms": 2,
+        "upper_deviation_ms": -4
+      },
+      "state_after": {
+        "python_before": 1795521422763,
+        "nodeDate": 1795521422782,
+        "python_after": 1795521422786,
+        "lower_deviation_ms": 19,
+        "upper_deviation_ms": -4
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521422756,
+          "valveUntil": 1795535822756
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "urllib",
+      "i": 10,
+      "python_before": 1795521422825,
+      "python_after": 1795521422834,
+      "reported_deadline": 1795535822826,
+      "inferred_server_startedAt": 1795521422826,
+      "server_updatedAt": 1795521422826,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 1,
+      "upper_deviation_ms": -8,
+      "request_monotonic_ms": 8.9306,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521422812,
+        "nodeDate": 1795521422820,
+        "python_after": 1795521422825,
+        "lower_deviation_ms": 8,
+        "upper_deviation_ms": -5
+      },
+      "state_after": {
+        "python_before": 1795521422834,
+        "nodeDate": 1795521422835,
+        "python_after": 1795521422839,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -4
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521422826,
+          "valveUntil": 1795535822826
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "urllib",
+      "i": 11,
+      "python_before": 1795521422890,
+      "python_after": 1795521422900,
+      "reported_deadline": 1795535822892,
+      "inferred_server_startedAt": 1795521422892,
+      "server_updatedAt": 1795521422892,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 2,
+      "upper_deviation_ms": -8,
+      "request_monotonic_ms": 10.4536,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521422868,
+        "nodeDate": 1795521422886,
+        "python_after": 1795521422890,
+        "lower_deviation_ms": 18,
+        "upper_deviation_ms": -4
+      },
+      "state_after": {
+        "python_before": 1795521422900,
+        "nodeDate": 1795521422916,
+        "python_after": 1795521422921,
+        "lower_deviation_ms": 16,
+        "upper_deviation_ms": -5
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521422892,
+          "valveUntil": 1795535822892
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "urllib",
+      "i": 12,
+      "python_before": 1795521422945,
+      "python_after": 1795521422955,
+      "reported_deadline": 1795535822946,
+      "inferred_server_startedAt": 1795521422946,
+      "server_updatedAt": 1795521422946,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 1,
+      "upper_deviation_ms": -9,
+      "request_monotonic_ms": 10.6189,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521422938,
+        "nodeDate": 1795521422940,
+        "python_after": 1795521422945,
+        "lower_deviation_ms": 2,
+        "upper_deviation_ms": -5
+      },
+      "state_after": {
+        "python_before": 1795521422955,
+        "nodeDate": 1795521422957,
+        "python_after": 1795521422960,
+        "lower_deviation_ms": 2,
+        "upper_deviation_ms": -3
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521422946,
+          "valveUntil": 1795535822946
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "urllib",
+      "i": 13,
+      "python_before": 1795521422991,
+      "python_after": 1795521423011,
+      "reported_deadline": 1795535823003,
+      "inferred_server_startedAt": 1795521423003,
+      "server_updatedAt": 1795521423003,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 12,
+      "upper_deviation_ms": -8,
+      "request_monotonic_ms": 19.3675,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521422981,
+        "nodeDate": 1795521422987,
+        "python_after": 1795521422991,
+        "lower_deviation_ms": 6,
+        "upper_deviation_ms": -4
+      },
+      "state_after": {
+        "python_before": 1795521423011,
+        "nodeDate": 1795521423013,
+        "python_after": 1795521423018,
+        "lower_deviation_ms": 2,
+        "upper_deviation_ms": -5
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521423003,
+          "valveUntil": 1795535823003
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "urllib",
+      "i": 14,
+      "python_before": 1795521423058,
+      "python_after": 1795521423070,
+      "reported_deadline": 1795535823060,
+      "inferred_server_startedAt": 1795521423060,
+      "server_updatedAt": 1795521423060,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 2,
+      "upper_deviation_ms": -10,
+      "request_monotonic_ms": 11.9675,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521423034,
+        "nodeDate": 1795521423052,
+        "python_after": 1795521423058,
+        "lower_deviation_ms": 18,
+        "upper_deviation_ms": -6
+      },
+      "state_after": {
+        "python_before": 1795521423070,
+        "nodeDate": 1795521423074,
+        "python_after": 1795521423079,
+        "lower_deviation_ms": 4,
+        "upper_deviation_ms": -5
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521423060,
+          "valveUntil": 1795535823060
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "urllib",
+      "i": 15,
+      "python_before": 1795521423145,
+      "python_after": 1795521423182,
+      "reported_deadline": 1795535823172,
+      "inferred_server_startedAt": 1795521423172,
+      "server_updatedAt": 1795521423172,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 27,
+      "upper_deviation_ms": -10,
+      "request_monotonic_ms": 37.2334,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521423114,
+        "nodeDate": 1795521423140,
+        "python_after": 1795521423145,
+        "lower_deviation_ms": 26,
+        "upper_deviation_ms": -5
+      },
+      "state_after": {
+        "python_before": 1795521423182,
+        "nodeDate": 1795521423184,
+        "python_after": 1795521423189,
+        "lower_deviation_ms": 2,
+        "upper_deviation_ms": -5
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521423172,
+          "valveUntil": 1795535823172
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "urllib",
+      "i": 16,
+      "python_before": 1795521423217,
+      "python_after": 1795521423242,
+      "reported_deadline": 1795535823233,
+      "inferred_server_startedAt": 1795521423233,
+      "server_updatedAt": 1795521423233,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 16,
+      "upper_deviation_ms": -9,
+      "request_monotonic_ms": 24.8083,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521423213,
+        "nodeDate": 1795521423214,
+        "python_after": 1795521423217,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -3
+      },
+      "state_after": {
+        "python_before": 1795521423242,
+        "nodeDate": 1795521423242,
+        "python_after": 1795521423245,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -3
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521423233,
+          "valveUntil": 1795535823233
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "urllib",
+      "i": 17,
+      "python_before": 1795521423261,
+      "python_after": 1795521423286,
+      "reported_deadline": 1795535823280,
+      "inferred_server_startedAt": 1795521423280,
+      "server_updatedAt": 1795521423280,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 19,
+      "upper_deviation_ms": -6,
+      "request_monotonic_ms": 24.865,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521423258,
+        "nodeDate": 1795521423258,
+        "python_after": 1795521423261,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -3
+      },
+      "state_after": {
+        "python_before": 1795521423286,
+        "nodeDate": 1795521423288,
+        "python_after": 1795521423292,
+        "lower_deviation_ms": 2,
+        "upper_deviation_ms": -4
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521423280,
+          "valveUntil": 1795535823280
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "urllib",
+      "i": 18,
+      "python_before": 1795521423308,
+      "python_after": 1795521423326,
+      "reported_deadline": 1795535823319,
+      "inferred_server_startedAt": 1795521423319,
+      "server_updatedAt": 1795521423319,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 11,
+      "upper_deviation_ms": -7,
+      "request_monotonic_ms": 17.164,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521423304,
+        "nodeDate": 1795521423305,
+        "python_after": 1795521423308,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -3
+      },
+      "state_after": {
+        "python_before": 1795521423326,
+        "nodeDate": 1795521423325,
+        "python_after": 1795521423329,
+        "lower_deviation_ms": -1,
+        "upper_deviation_ms": -4
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521423319,
+          "valveUntil": 1795535823319
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "urllib",
+      "i": 19,
+      "python_before": 1795521423356,
+      "python_after": 1795521423363,
+      "reported_deadline": 1795535823357,
+      "inferred_server_startedAt": 1795521423357,
+      "server_updatedAt": 1795521423357,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 1,
+      "upper_deviation_ms": -6,
+      "request_monotonic_ms": 6.7397,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521423339,
+        "nodeDate": 1795521423352,
+        "python_after": 1795521423356,
+        "lower_deviation_ms": 13,
+        "upper_deviation_ms": -4
+      },
+      "state_after": {
+        "python_before": 1795521423363,
+        "nodeDate": 1795521423366,
+        "python_after": 1795521423370,
+        "lower_deviation_ms": 3,
+        "upper_deviation_ms": -4
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521423357,
+          "valveUntil": 1795535823357
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "urllib",
+      "i": 20,
+      "python_before": 1795521423387,
+      "python_after": 1795521423406,
+      "reported_deadline": 1795535823398,
+      "inferred_server_startedAt": 1795521423398,
+      "server_updatedAt": 1795521423398,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 11,
+      "upper_deviation_ms": -8,
+      "request_monotonic_ms": 18.7797,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521423381,
+        "nodeDate": 1795521423383,
+        "python_after": 1795521423387,
+        "lower_deviation_ms": 2,
+        "upper_deviation_ms": -4
+      },
+      "state_after": {
+        "python_before": 1795521423406,
+        "nodeDate": 1795521423414,
+        "python_after": 1795521423419,
+        "lower_deviation_ms": 8,
+        "upper_deviation_ms": -5
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521423398,
+          "valveUntil": 1795535823398
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "urllib",
+      "i": 21,
+      "python_before": 1795521423450,
+      "python_after": 1795521423459,
+      "reported_deadline": 1795535823450,
+      "inferred_server_startedAt": 1795521423450,
+      "server_updatedAt": 1795521423450,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 0,
+      "upper_deviation_ms": -9,
+      "request_monotonic_ms": 9.2311,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521423430,
+        "nodeDate": 1795521423446,
+        "python_after": 1795521423450,
+        "lower_deviation_ms": 16,
+        "upper_deviation_ms": -4
+      },
+      "state_after": {
+        "python_before": 1795521423459,
+        "nodeDate": 1795521423460,
+        "python_after": 1795521423463,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -3
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521423450,
+          "valveUntil": 1795535823450
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "urllib",
+      "i": 22,
+      "python_before": 1795521423507,
+      "python_after": 1795521423527,
+      "reported_deadline": 1795535823518,
+      "inferred_server_startedAt": 1795521423518,
+      "server_updatedAt": 1795521423518,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 11,
+      "upper_deviation_ms": -9,
+      "request_monotonic_ms": 19.4157,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521423501,
+        "nodeDate": 1795521423503,
+        "python_after": 1795521423507,
+        "lower_deviation_ms": 2,
+        "upper_deviation_ms": -4
+      },
+      "state_after": {
+        "python_before": 1795521423527,
+        "nodeDate": 1795521423527,
+        "python_after": 1795521423530,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -3
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521423518,
+          "valveUntil": 1795535823518
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "urllib",
+      "i": 23,
+      "python_before": 1795521423547,
+      "python_after": 1795521423555,
+      "reported_deadline": 1795535823547,
+      "inferred_server_startedAt": 1795521423547,
+      "server_updatedAt": 1795521423547,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 0,
+      "upper_deviation_ms": -8,
+      "request_monotonic_ms": 7.8525,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521423544,
+        "nodeDate": 1795521423544,
+        "python_after": 1795521423547,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -3
+      },
+      "state_after": {
+        "python_before": 1795521423555,
+        "nodeDate": 1795521423565,
+        "python_after": 1795521423568,
+        "lower_deviation_ms": 10,
+        "upper_deviation_ms": -3
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521423547,
+          "valveUntil": 1795535823547
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "urllib",
+      "i": 24,
+      "python_before": 1795521423596,
+      "python_after": 1795521423627,
+      "reported_deadline": 1795535823620,
+      "inferred_server_startedAt": 1795521423620,
+      "server_updatedAt": 1795521423620,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 24,
+      "upper_deviation_ms": -7,
+      "request_monotonic_ms": 30.1233,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521423593,
+        "nodeDate": 1795521423593,
+        "python_after": 1795521423596,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -3
+      },
+      "state_after": {
+        "python_before": 1795521423627,
+        "nodeDate": 1795521423627,
+        "python_after": 1795521423630,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -3
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521423620,
+          "valveUntil": 1795535823620
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "urllib",
+      "i": 25,
+      "python_before": 1795521423649,
+      "python_after": 1795521423675,
+      "reported_deadline": 1795535823667,
+      "inferred_server_startedAt": 1795521423667,
+      "server_updatedAt": 1795521423667,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 18,
+      "upper_deviation_ms": -8,
+      "request_monotonic_ms": 26.4867,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521423645,
+        "nodeDate": 1795521423645,
+        "python_after": 1795521423649,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -4
+      },
+      "state_after": {
+        "python_before": 1795521423675,
+        "nodeDate": 1795521423700,
+        "python_after": 1795521423706,
+        "lower_deviation_ms": 25,
+        "upper_deviation_ms": -6
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521423667,
+          "valveUntil": 1795535823667
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "urllib",
+      "i": 26,
+      "python_before": 1795521423726,
+      "python_after": 1795521423757,
+      "reported_deadline": 1795535823747,
+      "inferred_server_startedAt": 1795521423747,
+      "server_updatedAt": 1795521423747,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 21,
+      "upper_deviation_ms": -10,
+      "request_monotonic_ms": 30.7274,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521423721,
+        "nodeDate": 1795521423722,
+        "python_after": 1795521423726,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -4
+      },
+      "state_after": {
+        "python_before": 1795521423757,
+        "nodeDate": 1795521423757,
+        "python_after": 1795521423761,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -4
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521423747,
+          "valveUntil": 1795535823747
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "urllib",
+      "i": 27,
+      "python_before": 1795521423791,
+      "python_after": 1795521423812,
+      "reported_deadline": 1795535823803,
+      "inferred_server_startedAt": 1795521423803,
+      "server_updatedAt": 1795521423803,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 12,
+      "upper_deviation_ms": -9,
+      "request_monotonic_ms": 20.3031,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521423782,
+        "nodeDate": 1795521423787,
+        "python_after": 1795521423791,
+        "lower_deviation_ms": 5,
+        "upper_deviation_ms": -4
+      },
+      "state_after": {
+        "python_before": 1795521423812,
+        "nodeDate": 1795521423820,
+        "python_after": 1795521423823,
+        "lower_deviation_ms": 8,
+        "upper_deviation_ms": -3
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521423803,
+          "valveUntil": 1795535823803
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "urllib",
+      "i": 28,
+      "python_before": 1795521423854,
+      "python_after": 1795521423863,
+      "reported_deadline": 1795535823855,
+      "inferred_server_startedAt": 1795521423855,
+      "server_updatedAt": 1795521423855,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 1,
+      "upper_deviation_ms": -8,
+      "request_monotonic_ms": 8.1583,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521423847,
+        "nodeDate": 1795521423850,
+        "python_after": 1795521423854,
+        "lower_deviation_ms": 3,
+        "upper_deviation_ms": -4
+      },
+      "state_after": {
+        "python_before": 1795521423863,
+        "nodeDate": 1795521423863,
+        "python_after": 1795521423867,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -4
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521423855,
+          "valveUntil": 1795535823855
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "urllib",
+      "i": 29,
+      "python_before": 1795521423900,
+      "python_after": 1795521423922,
+      "reported_deadline": 1795535823914,
+      "inferred_server_startedAt": 1795521423914,
+      "server_updatedAt": 1795521423914,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 14,
+      "upper_deviation_ms": -8,
+      "request_monotonic_ms": 21.7336,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521423896,
+        "nodeDate": 1795521423897,
+        "python_after": 1795521423900,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -3
+      },
+      "state_after": {
+        "python_before": 1795521423922,
+        "nodeDate": 1795521423922,
+        "python_after": 1795521423925,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -3
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521423914,
+          "valveUntil": 1795535823914
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 0,
+      "python_before": 1795521424342,
+      "python_after": 1795521424351,
+      "reported_deadline": 1795535824342,
+      "inferred_server_startedAt": 1795521424342,
+      "server_updatedAt": 1795521424342,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 0,
+      "upper_deviation_ms": -9,
+      "request_monotonic_ms": 8.5864,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521424334,
+        "nodeDate": 1795521424336,
+        "python_after": 1795521424342,
+        "lower_deviation_ms": 2,
+        "upper_deviation_ms": -6
+      },
+      "state_after": {
+        "python_before": 1795521424351,
+        "nodeDate": 1795521424353,
+        "python_after": 1795521424360,
+        "lower_deviation_ms": 2,
+        "upper_deviation_ms": -7
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521424342,
+          "valveUntil": 1795535824342
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 1,
+      "python_before": 1795521424380,
+      "python_after": 1795521424389,
+      "reported_deadline": 1795535824380,
+      "inferred_server_startedAt": 1795521424380,
+      "server_updatedAt": 1795521424380,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 0,
+      "upper_deviation_ms": -9,
+      "request_monotonic_ms": 9.6589,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521424373,
+        "nodeDate": 1795521424374,
+        "python_after": 1795521424380,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -6
+      },
+      "state_after": {
+        "python_before": 1795521424389,
+        "nodeDate": 1795521424390,
+        "python_after": 1795521424396,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -6
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521424380,
+          "valveUntil": 1795535824380
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 2,
+      "python_before": 1795521424420,
+      "python_after": 1795521424429,
+      "reported_deadline": 1795535824421,
+      "inferred_server_startedAt": 1795521424421,
+      "server_updatedAt": 1795521424421,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 1,
+      "upper_deviation_ms": -8,
+      "request_monotonic_ms": 9.2874,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521424413,
+        "nodeDate": 1795521424413,
+        "python_after": 1795521424420,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -7
+      },
+      "state_after": {
+        "python_before": 1795521424429,
+        "nodeDate": 1795521424429,
+        "python_after": 1795521424435,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -6
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521424421,
+          "valveUntil": 1795535824421
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 3,
+      "python_before": 1795521424458,
+      "python_after": 1795521424468,
+      "reported_deadline": 1795535824460,
+      "inferred_server_startedAt": 1795521424460,
+      "server_updatedAt": 1795521424460,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 2,
+      "upper_deviation_ms": -8,
+      "request_monotonic_ms": 10.2194,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521424448,
+        "nodeDate": 1795521424448,
+        "python_after": 1795521424458,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -10
+      },
+      "state_after": {
+        "python_before": 1795521424468,
+        "nodeDate": 1795521424470,
+        "python_after": 1795521424477,
+        "lower_deviation_ms": 2,
+        "upper_deviation_ms": -7
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521424460,
+          "valveUntil": 1795535824460
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 4,
+      "python_before": 1795521424495,
+      "python_after": 1795521424501,
+      "reported_deadline": 1795535824495,
+      "inferred_server_startedAt": 1795521424495,
+      "server_updatedAt": 1795521424495,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 0,
+      "upper_deviation_ms": -6,
+      "request_monotonic_ms": 6.6451,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521424489,
+        "nodeDate": 1795521424489,
+        "python_after": 1795521424495,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -6
+      },
+      "state_after": {
+        "python_before": 1795521424501,
+        "nodeDate": 1795521424502,
+        "python_after": 1795521424508,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -6
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521424495,
+          "valveUntil": 1795535824495
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 5,
+      "python_before": 1795521424527,
+      "python_after": 1795521424535,
+      "reported_deadline": 1795535824527,
+      "inferred_server_startedAt": 1795521424527,
+      "server_updatedAt": 1795521424527,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 0,
+      "upper_deviation_ms": -8,
+      "request_monotonic_ms": 7.6537,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521424521,
+        "nodeDate": 1795521424522,
+        "python_after": 1795521424527,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -5
+      },
+      "state_after": {
+        "python_before": 1795521424535,
+        "nodeDate": 1795521424536,
+        "python_after": 1795521424543,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -7
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521424527,
+          "valveUntil": 1795535824527
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 6,
+      "python_before": 1795521424561,
+      "python_after": 1795521424573,
+      "reported_deadline": 1795535824561,
+      "inferred_server_startedAt": 1795521424561,
+      "server_updatedAt": 1795521424561,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 0,
+      "upper_deviation_ms": -12,
+      "request_monotonic_ms": 12.4169,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521424555,
+        "nodeDate": 1795521424555,
+        "python_after": 1795521424561,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -6
+      },
+      "state_after": {
+        "python_before": 1795521424573,
+        "nodeDate": 1795521424573,
+        "python_after": 1795521424580,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -7
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521424561,
+          "valveUntil": 1795535824561
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 7,
+      "python_before": 1795521424600,
+      "python_after": 1795521424609,
+      "reported_deadline": 1795535824600,
+      "inferred_server_startedAt": 1795521424600,
+      "server_updatedAt": 1795521424600,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 0,
+      "upper_deviation_ms": -9,
+      "request_monotonic_ms": 9.8338,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521424594,
+        "nodeDate": 1795521424594,
+        "python_after": 1795521424600,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -6
+      },
+      "state_after": {
+        "python_before": 1795521424609,
+        "nodeDate": 1795521424609,
+        "python_after": 1795521424616,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -7
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521424600,
+          "valveUntil": 1795535824600
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 8,
+      "python_before": 1795521424634,
+      "python_after": 1795521424643,
+      "reported_deadline": 1795535824634,
+      "inferred_server_startedAt": 1795521424634,
+      "server_updatedAt": 1795521424634,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 0,
+      "upper_deviation_ms": -9,
+      "request_monotonic_ms": 8.8635,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521424629,
+        "nodeDate": 1795521424629,
+        "python_after": 1795521424634,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -5
+      },
+      "state_after": {
+        "python_before": 1795521424643,
+        "nodeDate": 1795521424643,
+        "python_after": 1795521424650,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -7
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521424634,
+          "valveUntil": 1795535824634
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 9,
+      "python_before": 1795521424668,
+      "python_after": 1795521424679,
+      "reported_deadline": 1795535824670,
+      "inferred_server_startedAt": 1795521424670,
+      "server_updatedAt": 1795521424670,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 2,
+      "upper_deviation_ms": -9,
+      "request_monotonic_ms": 10.8593,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521424662,
+        "nodeDate": 1795521424662,
+        "python_after": 1795521424668,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -6
+      },
+      "state_after": {
+        "python_before": 1795521424679,
+        "nodeDate": 1795521424685,
+        "python_after": 1795521424699,
+        "lower_deviation_ms": 6,
+        "upper_deviation_ms": -14
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521424670,
+          "valveUntil": 1795535824670
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 10,
+      "python_before": 1795521424727,
+      "python_after": 1795521424737,
+      "reported_deadline": 1795535824727,
+      "inferred_server_startedAt": 1795521424727,
+      "server_updatedAt": 1795521424727,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 0,
+      "upper_deviation_ms": -10,
+      "request_monotonic_ms": 10.4438,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521424718,
+        "nodeDate": 1795521424719,
+        "python_after": 1795521424727,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -8
+      },
+      "state_after": {
+        "python_before": 1795521424737,
+        "nodeDate": 1795521424738,
+        "python_after": 1795521424749,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -11
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521424727,
+          "valveUntil": 1795535824727
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 11,
+      "python_before": 1795521424772,
+      "python_after": 1795521424781,
+      "reported_deadline": 1795535824773,
+      "inferred_server_startedAt": 1795521424773,
+      "server_updatedAt": 1795521424773,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 1,
+      "upper_deviation_ms": -8,
+      "request_monotonic_ms": 9.2664,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521424764,
+        "nodeDate": 1795521424764,
+        "python_after": 1795521424772,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -8
+      },
+      "state_after": {
+        "python_before": 1795521424781,
+        "nodeDate": 1795521424782,
+        "python_after": 1795521424789,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -7
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521424773,
+          "valveUntil": 1795535824773
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 12,
+      "python_before": 1795521424812,
+      "python_after": 1795521424821,
+      "reported_deadline": 1795535824812,
+      "inferred_server_startedAt": 1795521424812,
+      "server_updatedAt": 1795521424812,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 0,
+      "upper_deviation_ms": -9,
+      "request_monotonic_ms": 8.9369,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521424802,
+        "nodeDate": 1795521424805,
+        "python_after": 1795521424812,
+        "lower_deviation_ms": 3,
+        "upper_deviation_ms": -7
+      },
+      "state_after": {
+        "python_before": 1795521424821,
+        "nodeDate": 1795521424822,
+        "python_after": 1795521424828,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -6
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521424812,
+          "valveUntil": 1795535824812
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 13,
+      "python_before": 1795521424847,
+      "python_after": 1795521424855,
+      "reported_deadline": 1795535824847,
+      "inferred_server_startedAt": 1795521424847,
+      "server_updatedAt": 1795521424847,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 0,
+      "upper_deviation_ms": -8,
+      "request_monotonic_ms": 8.07,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521424841,
+        "nodeDate": 1795521424841,
+        "python_after": 1795521424847,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -6
+      },
+      "state_after": {
+        "python_before": 1795521424855,
+        "nodeDate": 1795521424856,
+        "python_after": 1795521424863,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -7
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521424847,
+          "valveUntil": 1795535824847
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 14,
+      "python_before": 1795521424886,
+      "python_after": 1795521424895,
+      "reported_deadline": 1795535824887,
+      "inferred_server_startedAt": 1795521424887,
+      "server_updatedAt": 1795521424887,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 1,
+      "upper_deviation_ms": -8,
+      "request_monotonic_ms": 8.8345,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521424878,
+        "nodeDate": 1795521424878,
+        "python_after": 1795521424886,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -8
+      },
+      "state_after": {
+        "python_before": 1795521424895,
+        "nodeDate": 1795521424895,
+        "python_after": 1795521424901,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -6
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521424887,
+          "valveUntil": 1795535824887
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 15,
+      "python_before": 1795521424923,
+      "python_after": 1795521424935,
+      "reported_deadline": 1795535824924,
+      "inferred_server_startedAt": 1795521424924,
+      "server_updatedAt": 1795521424924,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 1,
+      "upper_deviation_ms": -11,
+      "request_monotonic_ms": 11.4206,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521424916,
+        "nodeDate": 1795521424916,
+        "python_after": 1795521424923,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -7
+      },
+      "state_after": {
+        "python_before": 1795521424935,
+        "nodeDate": 1795521424935,
+        "python_after": 1795521424943,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -8
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521424924,
+          "valveUntil": 1795535824924
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 16,
+      "python_before": 1795521424964,
+      "python_after": 1795521424973,
+      "reported_deadline": 1795535824964,
+      "inferred_server_startedAt": 1795521424964,
+      "server_updatedAt": 1795521424964,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 0,
+      "upper_deviation_ms": -9,
+      "request_monotonic_ms": 9.7507,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521424957,
+        "nodeDate": 1795521424958,
+        "python_after": 1795521424964,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -6
+      },
+      "state_after": {
+        "python_before": 1795521424973,
+        "nodeDate": 1795521424974,
+        "python_after": 1795521424982,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -8
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521424964,
+          "valveUntil": 1795535824964
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 17,
+      "python_before": 1795521425009,
+      "python_after": 1795521425022,
+      "reported_deadline": 1795535825011,
+      "inferred_server_startedAt": 1795521425011,
+      "server_updatedAt": 1795521425011,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 2,
+      "upper_deviation_ms": -11,
+      "request_monotonic_ms": 13.5871,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521424999,
+        "nodeDate": 1795521425000,
+        "python_after": 1795521425009,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -9
+      },
+      "state_after": {
+        "python_before": 1795521425022,
+        "nodeDate": 1795521425024,
+        "python_after": 1795521425031,
+        "lower_deviation_ms": 2,
+        "upper_deviation_ms": -7
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521425011,
+          "valveUntil": 1795535825011
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 18,
+      "python_before": 1795521425054,
+      "python_after": 1795521425063,
+      "reported_deadline": 1795535825055,
+      "inferred_server_startedAt": 1795521425055,
+      "server_updatedAt": 1795521425055,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 1,
+      "upper_deviation_ms": -8,
+      "request_monotonic_ms": 9.3628,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521425046,
+        "nodeDate": 1795521425046,
+        "python_after": 1795521425054,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -8
+      },
+      "state_after": {
+        "python_before": 1795521425063,
+        "nodeDate": 1795521425064,
+        "python_after": 1795521425071,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -7
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521425055,
+          "valveUntil": 1795535825055
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 19,
+      "python_before": 1795521425095,
+      "python_after": 1795521425107,
+      "reported_deadline": 1795535825097,
+      "inferred_server_startedAt": 1795521425097,
+      "server_updatedAt": 1795521425097,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 2,
+      "upper_deviation_ms": -10,
+      "request_monotonic_ms": 12.0782,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521425083,
+        "nodeDate": 1795521425085,
+        "python_after": 1795521425095,
+        "lower_deviation_ms": 2,
+        "upper_deviation_ms": -10
+      },
+      "state_after": {
+        "python_before": 1795521425107,
+        "nodeDate": 1795521425107,
+        "python_after": 1795521425117,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -10
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521425097,
+          "valveUntil": 1795535825097
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 20,
+      "python_before": 1795521425138,
+      "python_after": 1795521425147,
+      "reported_deadline": 1795535825139,
+      "inferred_server_startedAt": 1795521425139,
+      "server_updatedAt": 1795521425139,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 1,
+      "upper_deviation_ms": -8,
+      "request_monotonic_ms": 9.6268,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521425130,
+        "nodeDate": 1795521425130,
+        "python_after": 1795521425137,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -7
+      },
+      "state_after": {
+        "python_before": 1795521425147,
+        "nodeDate": 1795521425148,
+        "python_after": 1795521425156,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -8
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521425139,
+          "valveUntil": 1795535825139
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 21,
+      "python_before": 1795521425179,
+      "python_after": 1795521425189,
+      "reported_deadline": 1795535825180,
+      "inferred_server_startedAt": 1795521425180,
+      "server_updatedAt": 1795521425180,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 1,
+      "upper_deviation_ms": -9,
+      "request_monotonic_ms": 9.3247,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521425171,
+        "nodeDate": 1795521425173,
+        "python_after": 1795521425179,
+        "lower_deviation_ms": 2,
+        "upper_deviation_ms": -6
+      },
+      "state_after": {
+        "python_before": 1795521425189,
+        "nodeDate": 1795521425189,
+        "python_after": 1795521425197,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -8
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521425180,
+          "valveUntil": 1795535825180
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 22,
+      "python_before": 1795521425216,
+      "python_after": 1795521425236,
+      "reported_deadline": 1795535825216,
+      "inferred_server_startedAt": 1795521425216,
+      "server_updatedAt": 1795521425216,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 0,
+      "upper_deviation_ms": -20,
+      "request_monotonic_ms": 19.3442,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521425210,
+        "nodeDate": 1795521425210,
+        "python_after": 1795521425216,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -6
+      },
+      "state_after": {
+        "python_before": 1795521425236,
+        "nodeDate": 1795521425236,
+        "python_after": 1795521425247,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -11
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521425216,
+          "valveUntil": 1795535825216
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 23,
+      "python_before": 1795521425271,
+      "python_after": 1795521425282,
+      "reported_deadline": 1795535825273,
+      "inferred_server_startedAt": 1795521425273,
+      "server_updatedAt": 1795521425273,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 2,
+      "upper_deviation_ms": -9,
+      "request_monotonic_ms": 11.2149,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521425264,
+        "nodeDate": 1795521425264,
+        "python_after": 1795521425270,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -6
+      },
+      "state_after": {
+        "python_before": 1795521425282,
+        "nodeDate": 1795521425282,
+        "python_after": 1795521425290,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -8
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521425273,
+          "valveUntil": 1795535825273
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 24,
+      "python_before": 1795521425309,
+      "python_after": 1795521425316,
+      "reported_deadline": 1795535825309,
+      "inferred_server_startedAt": 1795521425309,
+      "server_updatedAt": 1795521425309,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 0,
+      "upper_deviation_ms": -7,
+      "request_monotonic_ms": 7.6271,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521425301,
+        "nodeDate": 1795521425302,
+        "python_after": 1795521425309,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -7
+      },
+      "state_after": {
+        "python_before": 1795521425316,
+        "nodeDate": 1795521425317,
+        "python_after": 1795521425327,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -10
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521425309,
+          "valveUntil": 1795535825309
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 25,
+      "python_before": 1795521425348,
+      "python_after": 1795521425362,
+      "reported_deadline": 1795535825350,
+      "inferred_server_startedAt": 1795521425350,
+      "server_updatedAt": 1795521425350,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 2,
+      "upper_deviation_ms": -12,
+      "request_monotonic_ms": 13.5334,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521425339,
+        "nodeDate": 1795521425340,
+        "python_after": 1795521425348,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -8
+      },
+      "state_after": {
+        "python_before": 1795521425362,
+        "nodeDate": 1795521425362,
+        "python_after": 1795521425367,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -5
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521425350,
+          "valveUntil": 1795535825350
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 26,
+      "python_before": 1795521425389,
+      "python_after": 1795521425398,
+      "reported_deadline": 1795535825389,
+      "inferred_server_startedAt": 1795521425389,
+      "server_updatedAt": 1795521425389,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 0,
+      "upper_deviation_ms": -9,
+      "request_monotonic_ms": 9.2405,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521425381,
+        "nodeDate": 1795521425381,
+        "python_after": 1795521425389,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -8
+      },
+      "state_after": {
+        "python_before": 1795521425398,
+        "nodeDate": 1795521425398,
+        "python_after": 1795521425406,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -8
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521425389,
+          "valveUntil": 1795535825389
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 27,
+      "python_before": 1795521425427,
+      "python_after": 1795521425436,
+      "reported_deadline": 1795535825427,
+      "inferred_server_startedAt": 1795521425427,
+      "server_updatedAt": 1795521425427,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 0,
+      "upper_deviation_ms": -9,
+      "request_monotonic_ms": 8.6318,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521425418,
+        "nodeDate": 1795521425420,
+        "python_after": 1795521425427,
+        "lower_deviation_ms": 2,
+        "upper_deviation_ms": -7
+      },
+      "state_after": {
+        "python_before": 1795521425436,
+        "nodeDate": 1795521425437,
+        "python_after": 1795521425445,
+        "lower_deviation_ms": 1,
+        "upper_deviation_ms": -8
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521425427,
+          "valveUntil": 1795535825427
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 28,
+      "python_before": 1795521425465,
+      "python_after": 1795521425474,
+      "reported_deadline": 1795535825465,
+      "inferred_server_startedAt": 1795521425465,
+      "server_updatedAt": 1795521425465,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 0,
+      "upper_deviation_ms": -9,
+      "request_monotonic_ms": 8.9931,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521425458,
+        "nodeDate": 1795521425458,
+        "python_after": 1795521425465,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -7
+      },
+      "state_after": {
+        "python_before": 1795521425474,
+        "nodeDate": 1795521425474,
+        "python_after": 1795521425482,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -8
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521425465,
+          "valveUntil": 1795535825465
+        },
+        "appliedLitres": 6000
+      }
+    },
+    {
+      "transport": "playwright-request",
+      "i": 29,
+      "python_before": 1795521425503,
+      "python_after": 1795521425512,
+      "reported_deadline": 1795535825504,
+      "inferred_server_startedAt": 1795521425504,
+      "server_updatedAt": 1795521425504,
+      "duration_from_updatedAt": 14400000,
+      "lower_deviation_ms": 1,
+      "upper_deviation_ms": -8,
+      "request_monotonic_ms": 8.6615,
+      "strict_python_bracket_ok": true,
+      "server_bracket_ok": true,
+      "state_before": {
+        "python_before": 1795521425496,
+        "nodeDate": 1795521425496,
+        "python_after": 1795521425503,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -7
+      },
+      "state_after": {
+        "python_before": 1795521425512,
+        "nodeDate": 1795521425512,
+        "python_after": 1795521425519,
+        "lower_deviation_ms": 0,
+        "upper_deviation_ms": -7
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "open",
+          "water": false,
+          "updatedAt": 1795521425504,
+          "valveUntil": 1795535825504
+        },
+        "appliedLitres": 6000
+      }
+    }
+  ],
+  "cleanup": [
+    {
+      "route": "/api/command",
+      "body": {
+        "nodeId": 1,
+        "valve": "close",
+        "siren": false,
+        "water": false
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 1,
+          "siren": false,
+          "valve": "close",
+          "water": false,
+          "updatedAt": 1795521425543,
+          "sirenUntil": null,
+          "valveUntil": null
+        },
+        "appliedLitres": 0
+      }
+    },
+    {
+      "route": "/api/deterrence",
+      "body": {
+        "nodeId": 1,
+        "action": "stop"
+      },
+      "response": {
+        "ok": true,
+        "state": {
+          "nodeId": 1,
+          "siren": false,
+          "strobe": false,
+          "until": null,
+          "pattern": null,
+          "mode": "manual",
+          "autoArmed": false,
+          "updatedAt": 1795521425573
+        },
+        "events": [],
+        "batteryCostPct": 0
+      }
+    },
+    {
+      "route": "/api/deterrence",
+      "body": {
+        "nodeId": 1,
+        "action": "auto",
+        "autoArmed": false
+      },
+      "response": {
+        "ok": true,
+        "state": {
+          "nodeId": 1,
+          "siren": false,
+          "strobe": false,
+          "until": null,
+          "pattern": null,
+          "mode": "manual",
+          "autoArmed": false,
+          "updatedAt": 1795521425577
+        },
+        "events": [],
+        "batteryCostPct": 0
+      }
+    },
+    {
+      "route": "/api/command",
+      "body": {
+        "nodeId": 2,
+        "valve": "close",
+        "siren": false,
+        "water": false
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 2,
+          "siren": false,
+          "valve": "close",
+          "water": false,
+          "updatedAt": 1795521425580,
+          "sirenUntil": null,
+          "valveUntil": null
+        },
+        "appliedLitres": 0
+      }
+    },
+    {
+      "route": "/api/deterrence",
+      "body": {
+        "nodeId": 2,
+        "action": "stop"
+      },
+      "response": {
+        "ok": true,
+        "state": {
+          "nodeId": 2,
+          "siren": false,
+          "strobe": false,
+          "until": null,
+          "pattern": null,
+          "mode": "manual",
+          "autoArmed": false,
+          "updatedAt": 1795521425585
+        },
+        "events": [],
+        "batteryCostPct": 0
+      }
+    },
+    {
+      "route": "/api/deterrence",
+      "body": {
+        "nodeId": 2,
+        "action": "auto",
+        "autoArmed": false
+      },
+      "response": {
+        "ok": true,
+        "state": {
+          "nodeId": 2,
+          "siren": false,
+          "strobe": false,
+          "until": null,
+          "pattern": null,
+          "mode": "manual",
+          "autoArmed": false,
+          "updatedAt": 1795521425591
+        },
+        "events": [],
+        "batteryCostPct": 0
+      }
+    },
+    {
+      "route": "/api/command",
+      "body": {
+        "nodeId": 3,
+        "valve": "close",
+        "siren": false,
+        "water": false
+      },
+      "response": {
+        "ok": true,
+        "command": {
+          "nodeId": 3,
+          "siren": false,
+          "valve": "close",
+          "water": false,
+          "updatedAt": 1795521425596,
+          "valveUntil": null,
+          "sirenUntil": null
+        },
+        "appliedLitres": 0
+      }
+    },
+    {
+      "route": "/api/deterrence",
+      "body": {
+        "nodeId": 3,
+        "action": "stop"
+      },
+      "response": {
+        "ok": true,
+        "state": {
+          "nodeId": 3,
+          "siren": false,
+          "strobe": false,
+          "until": null,
+          "pattern": null,
+          "mode": "manual",
+          "autoArmed": false,
+          "updatedAt": 1795521425601
+        },
+        "events": [],
+        "batteryCostPct": 0
+      }
+    },
+    {
+      "route": "/api/deterrence",
+      "body": {
+        "nodeId": 3,
+        "action": "auto",
+        "autoArmed": false
+      },
+      "response": {
+        "ok": true,
+        "state": {
+          "nodeId": 3,
+          "siren": false,
+          "strobe": false,
+          "until": null,
+          "pattern": null,
+          "mode": "manual",
+          "autoArmed": false,
+          "updatedAt": 1795521425617
+        },
+        "events": [],
+        "batteryCostPct": 0
+      }
+    }
+  ],
+  "build_before": "7952f86cb02860a41eb04ce3489faf7daa68ef90bdcbe5ffb2d724a202ea2aae",
+  "own_pid": 6496,
+  "summary": {
+    "total": 60,
+    "strict_bracket_failed": 0,
+    "server_bracket_failed": 0,
+    "duration_from_updatedAt_range": [
+      14400000,
+      14400000
+    ],
+    "lower_deviation_range_ms": [
+      0,
+      27
+    ],
+    "upper_deviation_range_ms": [
+      -20,
+      -6
+    ]
+  },
+  "final_commands": [
+    {
+      "nodeId": 1,
+      "siren": false,
+      "valve": "close",
+      "water": false,
+      "updatedAt": 1795521425543,
+      "sirenUntil": null,
+      "valveUntil": null
+    },
+    {
+      "nodeId": 2,
+      "siren": false,
+      "valve": "close",
+      "water": false,
+      "updatedAt": 1795521425580,
+      "sirenUntil": null,
+      "valveUntil": null
+    },
+    {
+      "nodeId": 3,
+      "siren": false,
+      "valve": "close",
+      "water": false,
+      "updatedAt": 1795521425596,
+      "valveUntil": null,
+      "sirenUntil": null
+    }
+  ],
+  "final_deterrence": null,
+  "outputs_inactive": true,
+  "termination": {
+    "command": [
+      "taskkill",
+      "/PID",
+      "6496",
+      "/T",
+      "/F"
+    ],
+    "exit": 0,
+    "stdout": "SUCCESS: The process with PID 6496 (child process of PID 18796) has been terminated.\n",
+    "stderr": ""
+  },
+  "process_exit": 1,
+  "build_after": "7952f86cb02860a41eb04ce3489faf7daa68ef90bdcbe5ffb2d724a202ea2aae",
+  "port_3002_closed": true
+}

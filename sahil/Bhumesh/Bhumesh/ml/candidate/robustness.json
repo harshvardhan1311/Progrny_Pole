@@ -1,0 +1,321 @@
+{
+  "status": "complete",
+  "identity": {
+    "baselineHeadSha256": "8637ea1dbaa72bdb7738b85fce98b9c9a2493583a2caeeb80b1bb2777e1b8c80",
+    "backboneSha256": "0e8ddb26731e6360489afa3f6c1bb62495ed48fdc21244aad9abb6aeea3879d7",
+    "splitSha256": "9415f2b301f8e25b22dae011d86dc2555b79a5eef9279dc41dfa8751b65a10f3",
+    "splitFileSha256": "23fe15e123f2d4f00d36e0e799fa0e2acee77910199468466c7a8d15fafe21ae",
+    "cacheSignature": "7e91377b413c8de59df23ada1395750c628188220cbe01f75159649a927499a3",
+    "cacheFileSha256": "e38deef77b0c9d96bec5547750330ba5d2ccac262b412404e508afc50bf770a7",
+    "sourceManifestSha256": "6324a23027552d9fd99a553208ce8d3e1f1d5af4a029254aa43d55ccabbc211e",
+    "nUnique": 1057,
+    "splitSeed": 7,
+    "splitSizes": {
+      "train": 741,
+      "val": 158,
+      "test": 158
+    },
+    "protectedFiles": {
+      "public/models/head.json": "8637ea1dbaa72bdb7738b85fce98b9c9a2493583a2caeeb80b1bb2777e1b8c80",
+      "public/models/mobilenetv2-features.onnx": "0e8ddb26731e6360489afa3f6c1bb62495ed48fdc21244aad9abb6aeea3879d7",
+      "ml/data/features.npz": "e38deef77b0c9d96bec5547750330ba5d2ccac262b412404e508afc50bf770a7",
+      "ml/data/split-manifest.json": "23fe15e123f2d4f00d36e0e799fa0e2acee77910199468466c7a8d15fafe21ae",
+      "ml/report.json": "3307e1d0c88979c787afe617309ee8da08ac7aade26c43090ad9d08305d27ed9",
+      "ml/MODEL_CARD.md": "991d63dd8d8cedd866253bb543193d75a0070d5172a0c94cd250d434943b6b26"
+    }
+  },
+  "candidateHeadSha256": "8bb4412a68a4fefd0019869575a8fc4203b723fa2b847c2dcfdce7b7668c15a6",
+  "inputShape": [
+    1,
+    3,
+    224,
+    224
+  ],
+  "batchSize": 1,
+  "threads": 1,
+  "versions": {
+    "numpy": "2.4.6",
+    "onnxruntime": "1.31.0",
+    "Pillow": "12.2.0"
+  },
+  "expectedNPerCondition": 158,
+  "conditions": {
+    "clean": {
+      "complete": true,
+      "heads": {
+        "baseline": {
+          "n": 158,
+          "accuracy": 0.9240506329113924,
+          "macroF1": 0.9287134502923976,
+          "ece": 0.05819067623041853,
+          "nll": 0.21338477730751038,
+          "coverage": 0.7784810126582279,
+          "nAccepted": 123,
+          "acceptedAccuracy": 0.926829268292683,
+          "oodRiceFlagCount": 0,
+          "oodRiceFlagRate": 0.0,
+          "abstentionCountsOverlapping": {
+            "notLeafPrediction": 29,
+            "lowConfidence": 6,
+            "ood": 2
+          }
+        },
+        "candidate": {
+          "n": 158,
+          "accuracy": 0.9240506329113924,
+          "macroF1": 0.9287134502923976,
+          "ece": 0.04402706215653235,
+          "nll": 0.2137342095375061,
+          "coverage": 0.7468354430379747,
+          "nAccepted": 118,
+          "acceptedAccuracy": 0.9322033898305084,
+          "oodRiceFlagCount": 3,
+          "oodRiceFlagRate": 0.023255813953488372,
+          "abstentionCountsOverlapping": {
+            "notLeafPrediction": 29,
+            "lowConfidence": 8,
+            "ood": 32
+          }
+        }
+      },
+      "cacheFeatureMaxAbsDifference": 0.0
+    },
+    "brightness_0.7": {
+      "complete": true,
+      "heads": {
+        "baseline": {
+          "n": 158,
+          "accuracy": 0.9177215189873418,
+          "macroF1": 0.9241120565258495,
+          "ece": 0.044210850815229796,
+          "nll": 0.2490379959344864,
+          "coverage": 0.7088607594936709,
+          "nAccepted": 112,
+          "acceptedAccuracy": 0.9553571428571429,
+          "oodRiceFlagCount": 0,
+          "oodRiceFlagRate": 0.0,
+          "abstentionCountsOverlapping": {
+            "notLeafPrediction": 29,
+            "lowConfidence": 17,
+            "ood": 3
+          }
+        },
+        "candidate": {
+          "n": 158,
+          "accuracy": 0.9177215189873418,
+          "macroF1": 0.9241120565258495,
+          "ece": 0.05112015069285525,
+          "nll": 0.24687296152114868,
+          "coverage": 0.6708860759493671,
+          "nAccepted": 106,
+          "acceptedAccuracy": 0.9622641509433962,
+          "oodRiceFlagCount": 3,
+          "oodRiceFlagRate": 0.023255813953488372,
+          "abstentionCountsOverlapping": {
+            "notLeafPrediction": 29,
+            "lowConfidence": 21,
+            "ood": 32
+          }
+        }
+      }
+    },
+    "brightness_1.3": {
+      "complete": true,
+      "heads": {
+        "baseline": {
+          "n": 158,
+          "accuracy": 0.8860759493670886,
+          "macroF1": 0.8943210691305066,
+          "ece": 0.05880808792536772,
+          "nll": 0.2870343327522278,
+          "coverage": 0.7341772151898734,
+          "nAccepted": 116,
+          "acceptedAccuracy": 0.9137931034482759,
+          "oodRiceFlagCount": 0,
+          "oodRiceFlagRate": 0.0,
+          "abstentionCountsOverlapping": {
+            "notLeafPrediction": 29,
+            "lowConfidence": 13,
+            "ood": 4
+          }
+        },
+        "candidate": {
+          "n": 158,
+          "accuracy": 0.8860759493670886,
+          "macroF1": 0.8943210691305066,
+          "ece": 0.07095930470695982,
+          "nll": 0.2941051721572876,
+          "coverage": 0.7088607594936709,
+          "nAccepted": 112,
+          "acceptedAccuracy": 0.9285714285714286,
+          "oodRiceFlagCount": 3,
+          "oodRiceFlagRate": 0.023255813953488372,
+          "abstentionCountsOverlapping": {
+            "notLeafPrediction": 29,
+            "lowConfidence": 14,
+            "ood": 32
+          }
+        }
+      }
+    },
+    "contrast_0.7": {
+      "complete": true,
+      "heads": {
+        "baseline": {
+          "n": 158,
+          "accuracy": 0.9050632911392406,
+          "macroF1": 0.9126520102990691,
+          "ece": 0.04489925692353068,
+          "nll": 0.24913950264453888,
+          "coverage": 0.7341772151898734,
+          "nAccepted": 116,
+          "acceptedAccuracy": 0.9310344827586207,
+          "oodRiceFlagCount": 0,
+          "oodRiceFlagRate": 0.0,
+          "abstentionCountsOverlapping": {
+            "notLeafPrediction": 29,
+            "lowConfidence": 13,
+            "ood": 3
+          }
+        },
+        "candidate": {
+          "n": 158,
+          "accuracy": 0.9050632911392406,
+          "macroF1": 0.9126520102990691,
+          "ece": 0.053245478038546436,
+          "nll": 0.25001266598701477,
+          "coverage": 0.6835443037974683,
+          "nAccepted": 108,
+          "acceptedAccuracy": 0.9537037037037037,
+          "oodRiceFlagCount": 3,
+          "oodRiceFlagRate": 0.023255813953488372,
+          "abstentionCountsOverlapping": {
+            "notLeafPrediction": 29,
+            "lowConfidence": 18,
+            "ood": 32
+          }
+        }
+      }
+    },
+    "gaussian_blur_1.5": {
+      "complete": true,
+      "heads": {
+        "baseline": {
+          "n": 158,
+          "accuracy": 0.7974683544303798,
+          "macroF1": 0.8084386897108733,
+          "ece": 0.08521521657328063,
+          "nll": 0.5017784237861633,
+          "coverage": 0.7025316455696202,
+          "nAccepted": 111,
+          "acceptedAccuracy": 0.8108108108108109,
+          "oodRiceFlagCount": 0,
+          "oodRiceFlagRate": 0.0,
+          "abstentionCountsOverlapping": {
+            "notLeafPrediction": 28,
+            "lowConfidence": 19,
+            "ood": 5
+          }
+        },
+        "candidate": {
+          "n": 158,
+          "accuracy": 0.7974683544303798,
+          "macroF1": 0.8084386897108733,
+          "ece": 0.08589842010147966,
+          "nll": 0.5177116394042969,
+          "coverage": 0.6582278481012658,
+          "nAccepted": 104,
+          "acceptedAccuracy": 0.8365384615384616,
+          "oodRiceFlagCount": 3,
+          "oodRiceFlagRate": 0.023255813953488372,
+          "abstentionCountsOverlapping": {
+            "notLeafPrediction": 28,
+            "lowConfidence": 23,
+            "ood": 32
+          }
+        }
+      }
+    },
+    "jpeg_quality_40": {
+      "complete": true,
+      "heads": {
+        "baseline": {
+          "n": 158,
+          "accuracy": 0.8670886075949367,
+          "macroF1": 0.8786429304462091,
+          "ece": 0.050360647937919514,
+          "nll": 0.28292885422706604,
+          "coverage": 0.759493670886076,
+          "nAccepted": 120,
+          "acceptedAccuracy": 0.8666666666666667,
+          "oodRiceFlagCount": 0,
+          "oodRiceFlagRate": 0.0,
+          "abstentionCountsOverlapping": {
+            "notLeafPrediction": 29,
+            "lowConfidence": 9,
+            "ood": 1
+          }
+        },
+        "candidate": {
+          "n": 158,
+          "accuracy": 0.8670886075949367,
+          "macroF1": 0.8786429304462091,
+          "ece": 0.054181127231332296,
+          "nll": 0.2892218828201294,
+          "coverage": 0.7278481012658228,
+          "nAccepted": 115,
+          "acceptedAccuracy": 0.8869565217391304,
+          "oodRiceFlagCount": 3,
+          "oodRiceFlagRate": 0.023255813953488372,
+          "abstentionCountsOverlapping": {
+            "notLeafPrediction": 29,
+            "lowConfidence": 11,
+            "ood": 32
+          }
+        }
+      }
+    },
+    "low_light_gamma_1.8": {
+      "complete": true,
+      "heads": {
+        "baseline": {
+          "n": 158,
+          "accuracy": 0.8924050632911392,
+          "macroF1": 0.8989573413425147,
+          "ece": 0.03133757393571394,
+          "nll": 0.2899422347545624,
+          "coverage": 0.7088607594936709,
+          "nAccepted": 112,
+          "acceptedAccuracy": 0.9196428571428571,
+          "oodRiceFlagCount": 0,
+          "oodRiceFlagRate": 0.0,
+          "abstentionCountsOverlapping": {
+            "notLeafPrediction": 29,
+            "lowConfidence": 17,
+            "ood": 3
+          }
+        },
+        "candidate": {
+          "n": 158,
+          "accuracy": 0.8924050632911392,
+          "macroF1": 0.8989573413425147,
+          "ece": 0.03999313863017895,
+          "nll": 0.29512566328048706,
+          "coverage": 0.6962025316455697,
+          "nAccepted": 110,
+          "acceptedAccuracy": 0.9181818181818182,
+          "oodRiceFlagCount": 3,
+          "oodRiceFlagRate": 0.023255813953488372,
+          "abstentionCountsOverlapping": {
+            "notLeafPrediction": 29,
+            "lowConfidence": 18,
+            "ood": 32
+          }
+        }
+      }
+    }
+  },
+  "elapsedSeconds": 46.253226100001484,
+  "transformContract": "RGB full original source image before exact baseline center crop / PIL bilinear 224 / ImageNet normalization; brightness factors .7,1.3; contrast .7; Gaussian radius 1.5 source pixels; JPEG q40 subsampling2; gamma byte LUT round(255*(v/255)^1.8)",
+  "caveat": "Synthetic stress test, not field accuracy. Measurement only; settings frozen before any corruption inference; no test-set tuning."
+}

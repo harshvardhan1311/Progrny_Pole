@@ -1,0 +1,1050 @@
+{
+  "headSha256": "8637ea1dbaa72bdb7738b85fce98b9c9a2493583a2caeeb80b1bb2777e1b8c80",
+  "dedup": {
+    "method": "SHA256 of exact file bytes before split; source files retained",
+    "originalCount": 1103,
+    "uniqueCount": 1057,
+    "removedAliases": 44,
+    "quarantinedFiles": 2,
+    "originalPerCode": {
+      "0": 157,
+      "3": 305,
+      "4": 180,
+      "7": 267,
+      "6": 194
+    },
+    "uniquePerCode": {
+      "6": 194,
+      "0": 154,
+      "3": 270,
+      "4": 179,
+      "7": 260
+    },
+    "duplicateGroups": [
+      {
+        "sha256": "505a2e251771bf6e9733bb3c5d569229b04ee2d9c7d1353653cc33d6c8ae5820",
+        "canonical": "ml/data\\rice\\0\\0080.jpg",
+        "classCode": 0,
+        "aliases": [
+          "ml/data\\rice\\0\\0091.jpg"
+        ]
+      },
+      {
+        "sha256": "01a3a0796b0c1a43323c35ed0d8633f23ef51ba2e125e7e9ff0e3d3ea2ef9f1a",
+        "canonical": "ml/data\\rice\\0\\0088.jpg",
+        "classCode": 0,
+        "aliases": [
+          "ml/data\\rice\\0\\0090.jpg"
+        ]
+      },
+      {
+        "sha256": "723cd943a69ff5694c6cc595b626fbbdae41e0bf43802bd3eaf99d52fd43a358",
+        "canonical": "ml/data\\rice\\0\\0093.jpg",
+        "classCode": 0,
+        "aliases": [
+          "ml/data\\rice\\0\\0094.jpg"
+        ]
+      },
+      {
+        "sha256": "221a4b5cb687b0f3fd85295e540a89721bdc155e26991c1f63765d966a4fc444",
+        "canonical": "ml/data\\rice\\3\\0041.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0042.jpg"
+        ]
+      },
+      {
+        "sha256": "9b3ec7ea474d87d07ae6733f43c20c23919be10427847e07a59996eb0b800504",
+        "canonical": "ml/data\\rice\\3\\0047.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0048.jpg"
+        ]
+      },
+      {
+        "sha256": "c0dd92f91b8f1b7024523156445039fe83eb3b4601434da0433cb9d558572d7c",
+        "canonical": "ml/data\\rice\\3\\0049.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0050.jpg"
+        ]
+      },
+      {
+        "sha256": "5f59a848ac07104a21f74972266a16b3aa276579a2ceb3523b8b2d0bbade6a4f",
+        "canonical": "ml/data\\rice\\3\\0051.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0052.jpg"
+        ]
+      },
+      {
+        "sha256": "3f2eddca09dbb423d12884320a908aafbe61b37c0ea0b4b293212c91381a21ec",
+        "canonical": "ml/data\\rice\\3\\0053.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0054.jpg"
+        ]
+      },
+      {
+        "sha256": "dc8db7a2ac3864d676845804b965ba7f8836a4bedeb1ed32a9b90c76692c9514",
+        "canonical": "ml/data\\rice\\3\\0055.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0057.jpg"
+        ]
+      },
+      {
+        "sha256": "123baaf7d08672f8b4bdd2ad1a86ddde9f2fec033765ce115d530dfbed69c420",
+        "canonical": "ml/data\\rice\\3\\0056.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0067.jpg"
+        ]
+      },
+      {
+        "sha256": "1a742d5b16bcd9510229ce1a0281579ed52360f9c43543c642cb0d90e35d167c",
+        "canonical": "ml/data\\rice\\3\\0058.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0100.jpg"
+        ]
+      },
+      {
+        "sha256": "e0514ca74bed8692d73438906c7270992e7cdd4caf2291424e5f701f0efc88f8",
+        "canonical": "ml/data\\rice\\3\\0059.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0060.jpg"
+        ]
+      },
+      {
+        "sha256": "2d5619081e5a3cb3b59b385965a20df5cd85a348109cebe5929f230b55def1fc",
+        "canonical": "ml/data\\rice\\3\\0061.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0062.jpg"
+        ]
+      },
+      {
+        "sha256": "b3ef6ee54e56496abca2313720a3d3601ce11a7592e6b43bdd60c0266ca5fad1",
+        "canonical": "ml/data\\rice\\3\\0063.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0064.jpg"
+        ]
+      },
+      {
+        "sha256": "64ccf597797cef6d5ec079b83410c91a01a04ae0816d10ab4a93e147563d4853",
+        "canonical": "ml/data\\rice\\3\\0065.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0066.jpg"
+        ]
+      },
+      {
+        "sha256": "4932dbd74c3159ffbddb45f07b83c3a747ae2bc5f2f629af260cea003f43051d",
+        "canonical": "ml/data\\rice\\3\\0068.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0205.jpg"
+        ]
+      },
+      {
+        "sha256": "c175b223652d9ec56019b82b638a2a57afec275d379b4ebbf9254e03e36141ba",
+        "canonical": "ml/data\\rice\\3\\0069.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0070.jpg"
+        ]
+      },
+      {
+        "sha256": "808fe49f89292ca007e6b4fe6bd67a0dbc44f0a94dd955b14d5e70ea3d6ca658",
+        "canonical": "ml/data\\rice\\3\\0071.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0072.jpg"
+        ]
+      },
+      {
+        "sha256": "b47636cef66aa7568fe0f1f3a66ec13d88c8fc5232894cbefedb13b17b2cfcad",
+        "canonical": "ml/data\\rice\\3\\0073.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0074.jpg"
+        ]
+      },
+      {
+        "sha256": "d93a1b885d43bd96cd94e92b63d8666ed8f5012a2b674f18285cbde9fed5d570",
+        "canonical": "ml/data\\rice\\3\\0075.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0076.jpg"
+        ]
+      },
+      {
+        "sha256": "05190530c21ba067bb1bd1d7a4f78f9b5e9264f42c4684ceeed3b8df0807892b",
+        "canonical": "ml/data\\rice\\3\\0077.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0079.jpg"
+        ]
+      },
+      {
+        "sha256": "34894d19cebcbe66e41abe2b75604ddbe46c0893764c574284ffe39cd4cf05e1",
+        "canonical": "ml/data\\rice\\3\\0078.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0089.jpg"
+        ]
+      },
+      {
+        "sha256": "ee34449ce91955ca45f827aed42b47bef06f74d3e7a96964ac6db1bf299e5eb5",
+        "canonical": "ml/data\\rice\\3\\0080.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0081.jpg"
+        ]
+      },
+      {
+        "sha256": "13d589ce55dd6ede36c48134e495797987eebc2e82ed9066f24c04081017c684",
+        "canonical": "ml/data\\rice\\3\\0082.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0083.jpg"
+        ]
+      },
+      {
+        "sha256": "e32a53c7a4393fb6373734cbdf8aec8d4c9aa0a6a95db2fce251d35f4033870e",
+        "canonical": "ml/data\\rice\\3\\0084.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0085.jpg"
+        ]
+      },
+      {
+        "sha256": "3502224296fa4384e5b895416a1369020e702476ecce6467945f67ad1263c129",
+        "canonical": "ml/data\\rice\\3\\0086.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0087.jpg"
+        ]
+      },
+      {
+        "sha256": "cb1a2ee8e737592d74a3ce6d68d18ac23e449a5fbb4b6ec5a1ffe8d2ac1f8712",
+        "canonical": "ml/data\\rice\\3\\0088.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0090.jpg"
+        ]
+      },
+      {
+        "sha256": "a176609d34866e79611c9c0abb6c34ab842fd9ac82135b2bcacdacacfea23842",
+        "canonical": "ml/data\\rice\\3\\0091.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0156.jpg"
+        ]
+      },
+      {
+        "sha256": "85e1aaf1a1ccb986038a69ed5f0b2b3721f2d41b8ab8b76f57d865f36067c974",
+        "canonical": "ml/data\\rice\\3\\0092.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0093.jpg"
+        ]
+      },
+      {
+        "sha256": "2e37c650269556d0441bec501cdaa99ea4791407291ef0aaed87582bac4aa56e",
+        "canonical": "ml/data\\rice\\3\\0112.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0123.jpg"
+        ]
+      },
+      {
+        "sha256": "095b1d0d992b35047bb65499aa8622a3a1c8c0769e3f2584d22ad2b97dd3d2d6",
+        "canonical": "ml/data\\rice\\3\\0134.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0145.jpg"
+        ]
+      },
+      {
+        "sha256": "4fef34fae8f4ae40b158663360aaa2e2171cfcc3c234959992f3dc98c0214b8b",
+        "canonical": "ml/data\\rice\\3\\0199.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0201.jpg"
+        ]
+      },
+      {
+        "sha256": "2621600801faf30fbebe0939b21f52e3e474d1eb95daeb2bea9cf127e05e3a60",
+        "canonical": "ml/data\\rice\\3\\0203.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0204.jpg"
+        ]
+      },
+      {
+        "sha256": "32c8c9ebc29adc115c5a28a3b137dc5aab29a113b56b9f8ae0489339ab6d3262",
+        "canonical": "ml/data\\rice\\3\\0206.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0207.jpg"
+        ]
+      },
+      {
+        "sha256": "348df1a3f901271da17920f706628fc0566521a82e7d318ef021168a2dae7b33",
+        "canonical": "ml/data\\rice\\3\\0208.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0209.jpg"
+        ]
+      },
+      {
+        "sha256": "3787424059607253dca897adb4c066218348c5b427c3e1716d9a8e72d146ea3e",
+        "canonical": "ml/data\\rice\\3\\0210.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\4\\0107.jpg"
+        ]
+      },
+      {
+        "sha256": "a978d8bfccb6b94634bfe050a6cc39ea7e5da31e160e8b446278707608ac1a56",
+        "canonical": "ml/data\\rice\\3\\0212.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0213.jpg"
+        ]
+      },
+      {
+        "sha256": "f6444723d6112279f49015a350727057585e9193ecdb59ecb1b235e12e1e339e",
+        "canonical": "ml/data\\rice\\3\\0214.jpg",
+        "classCode": 3,
+        "aliases": [
+          "ml/data\\rice\\3\\0215.jpg"
+        ]
+      },
+      {
+        "sha256": "260c2147f580d01c6accf02fd5dea70fd05040a512c764c06ea139002ce92044",
+        "canonical": "ml/data\\rice\\7\\0075.jpg",
+        "classCode": 7,
+        "aliases": [
+          "ml/data\\rice\\7\\0154.jpg"
+        ]
+      },
+      {
+        "sha256": "b6c8b5791cc5e71f137ed1a6afbb838e464c27e0b7186111b5bcb753b4d57501",
+        "canonical": "ml/data\\rice\\7\\0076.jpg",
+        "classCode": 7,
+        "aliases": [
+          "ml/data\\rice\\7\\0077.jpg"
+        ]
+      },
+      {
+        "sha256": "5d8c43ca8a751a971a9b7dbc525fc21f15822e119ba2c0afd22b3059a49b12df",
+        "canonical": "ml/data\\rice\\7\\0079.jpg",
+        "classCode": 7,
+        "aliases": [
+          "ml/data\\rice\\7\\0080.jpg"
+        ]
+      },
+      {
+        "sha256": "8cc08dc327f7570eaabb7675f54f9dc3f6cd089fa87977ffb562dd18f76760c4",
+        "canonical": "ml/data\\rice\\7\\0081.jpg",
+        "classCode": 7,
+        "aliases": [
+          "ml/data\\rice\\7\\0082.jpg"
+        ]
+      },
+      {
+        "sha256": "9dd76dc61e8b46de74a2ed4ce74d021786e1f1288cf8ffafda731e1f50467d99",
+        "canonical": "ml/data\\rice\\7\\0083.jpg",
+        "classCode": 7,
+        "aliases": [
+          "ml/data\\rice\\7\\0084.jpg"
+        ]
+      },
+      {
+        "sha256": "ab11ce0be99eea3f7c936d0aebf40bfe0c20ab548dbb957773a1655779e8900c",
+        "canonical": "ml/data\\rice\\7\\0085.jpg",
+        "classCode": 7,
+        "aliases": [
+          "ml/data\\rice\\7\\0086.jpg"
+        ]
+      },
+      {
+        "sha256": "351a2597f4505a7da8957cad158e1fd61d9651331a08c2cfde48fcfff20e8475",
+        "canonical": "ml/data\\rice\\7\\0160.jpg",
+        "classCode": 7,
+        "aliases": [
+          "ml/data\\rice\\7\\0161.jpg"
+        ]
+      }
+    ],
+    "crossLabelConflicts": [
+      {
+        "sha256": "3787424059607253dca897adb4c066218348c5b427c3e1716d9a8e72d146ea3e",
+        "files": [
+          [
+            "ml/data\\rice\\3\\0210.jpg",
+            3
+          ],
+          [
+            "ml/data\\rice\\4\\0107.jpg",
+            4
+          ]
+        ]
+      }
+    ],
+    "conflictPolicy": "Exclude every member of cross-label groups; retain source files",
+    "limitations": "No fuzzy/near-duplicate, parent-photo, photographer, location or field-group audit performed."
+  },
+  "splitManifest": "ml/data/split-manifest.json",
+  "splitSha256": "9415f2b301f8e25b22dae011d86dc2555b79a5eef9279dc41dfa8751b65a10f3",
+  "metricPolicies": {
+    "eceBefore": "validation, uncalibrated",
+    "eceAfter": "validation, calibrated",
+    "macroF1": "test, all classes",
+    "acceptance": "validation confidence-only policy including negative class; not browser policy",
+    "coverage": "test full browser policy (not-leaf OR confidence floor OR OOD); negatives abstain"
+  },
+  "generatedAt": "2026-11-24T11:03:07Z",
+  "backbone": "MobileNetV2-7 (ONNX model zoo, ImageNet weights, frozen)",
+  "featureDim": 1280,
+  "classes": [
+    {
+      "code": 0,
+      "id": "healthy",
+      "label": "Healthy"
+    },
+    {
+      "code": 3,
+      "id": "paddy_blast",
+      "label": "Paddy leaf blast"
+    },
+    {
+      "code": 4,
+      "id": "paddy_bacterial_blight",
+      "label": "Paddy bacterial blight"
+    },
+    {
+      "code": 7,
+      "id": "paddy_brown_spot",
+      "label": "Paddy brown spot"
+    },
+    {
+      "code": 6,
+      "id": "not_a_leaf",
+      "label": "Not a leaf"
+    }
+  ],
+  "counts": {
+    "rice": 863,
+    "negatives": 194
+  },
+  "split": {
+    "headSha256": "8637ea1dbaa72bdb7738b85fce98b9c9a2493583a2caeeb80b1bb2777e1b8c80",
+    "dedup": {
+      "method": "SHA256 of exact file bytes before split; source files retained",
+      "originalCount": 1103,
+      "uniqueCount": 1057,
+      "removedAliases": 44,
+      "quarantinedFiles": 2,
+      "originalPerCode": {
+        "0": 157,
+        "3": 305,
+        "4": 180,
+        "7": 267,
+        "6": 194
+      },
+      "uniquePerCode": {
+        "6": 194,
+        "0": 154,
+        "3": 270,
+        "4": 179,
+        "7": 260
+      },
+      "duplicateGroups": [
+        {
+          "sha256": "505a2e251771bf6e9733bb3c5d569229b04ee2d9c7d1353653cc33d6c8ae5820",
+          "canonical": "ml/data\\rice\\0\\0080.jpg",
+          "classCode": 0,
+          "aliases": [
+            "ml/data\\rice\\0\\0091.jpg"
+          ]
+        },
+        {
+          "sha256": "01a3a0796b0c1a43323c35ed0d8633f23ef51ba2e125e7e9ff0e3d3ea2ef9f1a",
+          "canonical": "ml/data\\rice\\0\\0088.jpg",
+          "classCode": 0,
+          "aliases": [
+            "ml/data\\rice\\0\\0090.jpg"
+          ]
+        },
+        {
+          "sha256": "723cd943a69ff5694c6cc595b626fbbdae41e0bf43802bd3eaf99d52fd43a358",
+          "canonical": "ml/data\\rice\\0\\0093.jpg",
+          "classCode": 0,
+          "aliases": [
+            "ml/data\\rice\\0\\0094.jpg"
+          ]
+        },
+        {
+          "sha256": "221a4b5cb687b0f3fd85295e540a89721bdc155e26991c1f63765d966a4fc444",
+          "canonical": "ml/data\\rice\\3\\0041.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0042.jpg"
+          ]
+        },
+        {
+          "sha256": "9b3ec7ea474d87d07ae6733f43c20c23919be10427847e07a59996eb0b800504",
+          "canonical": "ml/data\\rice\\3\\0047.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0048.jpg"
+          ]
+        },
+        {
+          "sha256": "c0dd92f91b8f1b7024523156445039fe83eb3b4601434da0433cb9d558572d7c",
+          "canonical": "ml/data\\rice\\3\\0049.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0050.jpg"
+          ]
+        },
+        {
+          "sha256": "5f59a848ac07104a21f74972266a16b3aa276579a2ceb3523b8b2d0bbade6a4f",
+          "canonical": "ml/data\\rice\\3\\0051.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0052.jpg"
+          ]
+        },
+        {
+          "sha256": "3f2eddca09dbb423d12884320a908aafbe61b37c0ea0b4b293212c91381a21ec",
+          "canonical": "ml/data\\rice\\3\\0053.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0054.jpg"
+          ]
+        },
+        {
+          "sha256": "dc8db7a2ac3864d676845804b965ba7f8836a4bedeb1ed32a9b90c76692c9514",
+          "canonical": "ml/data\\rice\\3\\0055.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0057.jpg"
+          ]
+        },
+        {
+          "sha256": "123baaf7d08672f8b4bdd2ad1a86ddde9f2fec033765ce115d530dfbed69c420",
+          "canonical": "ml/data\\rice\\3\\0056.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0067.jpg"
+          ]
+        },
+        {
+          "sha256": "1a742d5b16bcd9510229ce1a0281579ed52360f9c43543c642cb0d90e35d167c",
+          "canonical": "ml/data\\rice\\3\\0058.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0100.jpg"
+          ]
+        },
+        {
+          "sha256": "e0514ca74bed8692d73438906c7270992e7cdd4caf2291424e5f701f0efc88f8",
+          "canonical": "ml/data\\rice\\3\\0059.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0060.jpg"
+          ]
+        },
+        {
+          "sha256": "2d5619081e5a3cb3b59b385965a20df5cd85a348109cebe5929f230b55def1fc",
+          "canonical": "ml/data\\rice\\3\\0061.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0062.jpg"
+          ]
+        },
+        {
+          "sha256": "b3ef6ee54e56496abca2313720a3d3601ce11a7592e6b43bdd60c0266ca5fad1",
+          "canonical": "ml/data\\rice\\3\\0063.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0064.jpg"
+          ]
+        },
+        {
+          "sha256": "64ccf597797cef6d5ec079b83410c91a01a04ae0816d10ab4a93e147563d4853",
+          "canonical": "ml/data\\rice\\3\\0065.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0066.jpg"
+          ]
+        },
+        {
+          "sha256": "4932dbd74c3159ffbddb45f07b83c3a747ae2bc5f2f629af260cea003f43051d",
+          "canonical": "ml/data\\rice\\3\\0068.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0205.jpg"
+          ]
+        },
+        {
+          "sha256": "c175b223652d9ec56019b82b638a2a57afec275d379b4ebbf9254e03e36141ba",
+          "canonical": "ml/data\\rice\\3\\0069.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0070.jpg"
+          ]
+        },
+        {
+          "sha256": "808fe49f89292ca007e6b4fe6bd67a0dbc44f0a94dd955b14d5e70ea3d6ca658",
+          "canonical": "ml/data\\rice\\3\\0071.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0072.jpg"
+          ]
+        },
+        {
+          "sha256": "b47636cef66aa7568fe0f1f3a66ec13d88c8fc5232894cbefedb13b17b2cfcad",
+          "canonical": "ml/data\\rice\\3\\0073.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0074.jpg"
+          ]
+        },
+        {
+          "sha256": "d93a1b885d43bd96cd94e92b63d8666ed8f5012a2b674f18285cbde9fed5d570",
+          "canonical": "ml/data\\rice\\3\\0075.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0076.jpg"
+          ]
+        },
+        {
+          "sha256": "05190530c21ba067bb1bd1d7a4f78f9b5e9264f42c4684ceeed3b8df0807892b",
+          "canonical": "ml/data\\rice\\3\\0077.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0079.jpg"
+          ]
+        },
+        {
+          "sha256": "34894d19cebcbe66e41abe2b75604ddbe46c0893764c574284ffe39cd4cf05e1",
+          "canonical": "ml/data\\rice\\3\\0078.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0089.jpg"
+          ]
+        },
+        {
+          "sha256": "ee34449ce91955ca45f827aed42b47bef06f74d3e7a96964ac6db1bf299e5eb5",
+          "canonical": "ml/data\\rice\\3\\0080.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0081.jpg"
+          ]
+        },
+        {
+          "sha256": "13d589ce55dd6ede36c48134e495797987eebc2e82ed9066f24c04081017c684",
+          "canonical": "ml/data\\rice\\3\\0082.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0083.jpg"
+          ]
+        },
+        {
+          "sha256": "e32a53c7a4393fb6373734cbdf8aec8d4c9aa0a6a95db2fce251d35f4033870e",
+          "canonical": "ml/data\\rice\\3\\0084.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0085.jpg"
+          ]
+        },
+        {
+          "sha256": "3502224296fa4384e5b895416a1369020e702476ecce6467945f67ad1263c129",
+          "canonical": "ml/data\\rice\\3\\0086.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0087.jpg"
+          ]
+        },
+        {
+          "sha256": "cb1a2ee8e737592d74a3ce6d68d18ac23e449a5fbb4b6ec5a1ffe8d2ac1f8712",
+          "canonical": "ml/data\\rice\\3\\0088.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0090.jpg"
+          ]
+        },
+        {
+          "sha256": "a176609d34866e79611c9c0abb6c34ab842fd9ac82135b2bcacdacacfea23842",
+          "canonical": "ml/data\\rice\\3\\0091.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0156.jpg"
+          ]
+        },
+        {
+          "sha256": "85e1aaf1a1ccb986038a69ed5f0b2b3721f2d41b8ab8b76f57d865f36067c974",
+          "canonical": "ml/data\\rice\\3\\0092.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0093.jpg"
+          ]
+        },
+        {
+          "sha256": "2e37c650269556d0441bec501cdaa99ea4791407291ef0aaed87582bac4aa56e",
+          "canonical": "ml/data\\rice\\3\\0112.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0123.jpg"
+          ]
+        },
+        {
+          "sha256": "095b1d0d992b35047bb65499aa8622a3a1c8c0769e3f2584d22ad2b97dd3d2d6",
+          "canonical": "ml/data\\rice\\3\\0134.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0145.jpg"
+          ]
+        },
+        {
+          "sha256": "4fef34fae8f4ae40b158663360aaa2e2171cfcc3c234959992f3dc98c0214b8b",
+          "canonical": "ml/data\\rice\\3\\0199.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0201.jpg"
+          ]
+        },
+        {
+          "sha256": "2621600801faf30fbebe0939b21f52e3e474d1eb95daeb2bea9cf127e05e3a60",
+          "canonical": "ml/data\\rice\\3\\0203.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0204.jpg"
+          ]
+        },
+        {
+          "sha256": "32c8c9ebc29adc115c5a28a3b137dc5aab29a113b56b9f8ae0489339ab6d3262",
+          "canonical": "ml/data\\rice\\3\\0206.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0207.jpg"
+          ]
+        },
+        {
+          "sha256": "348df1a3f901271da17920f706628fc0566521a82e7d318ef021168a2dae7b33",
+          "canonical": "ml/data\\rice\\3\\0208.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0209.jpg"
+          ]
+        },
+        {
+          "sha256": "3787424059607253dca897adb4c066218348c5b427c3e1716d9a8e72d146ea3e",
+          "canonical": "ml/data\\rice\\3\\0210.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\4\\0107.jpg"
+          ]
+        },
+        {
+          "sha256": "a978d8bfccb6b94634bfe050a6cc39ea7e5da31e160e8b446278707608ac1a56",
+          "canonical": "ml/data\\rice\\3\\0212.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0213.jpg"
+          ]
+        },
+        {
+          "sha256": "f6444723d6112279f49015a350727057585e9193ecdb59ecb1b235e12e1e339e",
+          "canonical": "ml/data\\rice\\3\\0214.jpg",
+          "classCode": 3,
+          "aliases": [
+            "ml/data\\rice\\3\\0215.jpg"
+          ]
+        },
+        {
+          "sha256": "260c2147f580d01c6accf02fd5dea70fd05040a512c764c06ea139002ce92044",
+          "canonical": "ml/data\\rice\\7\\0075.jpg",
+          "classCode": 7,
+          "aliases": [
+            "ml/data\\rice\\7\\0154.jpg"
+          ]
+        },
+        {
+          "sha256": "b6c8b5791cc5e71f137ed1a6afbb838e464c27e0b7186111b5bcb753b4d57501",
+          "canonical": "ml/data\\rice\\7\\0076.jpg",
+          "classCode": 7,
+          "aliases": [
+            "ml/data\\rice\\7\\0077.jpg"
+          ]
+        },
+        {
+          "sha256": "5d8c43ca8a751a971a9b7dbc525fc21f15822e119ba2c0afd22b3059a49b12df",
+          "canonical": "ml/data\\rice\\7\\0079.jpg",
+          "classCode": 7,
+          "aliases": [
+            "ml/data\\rice\\7\\0080.jpg"
+          ]
+        },
+        {
+          "sha256": "8cc08dc327f7570eaabb7675f54f9dc3f6cd089fa87977ffb562dd18f76760c4",
+          "canonical": "ml/data\\rice\\7\\0081.jpg",
+          "classCode": 7,
+          "aliases": [
+            "ml/data\\rice\\7\\0082.jpg"
+          ]
+        },
+        {
+          "sha256": "9dd76dc61e8b46de74a2ed4ce74d021786e1f1288cf8ffafda731e1f50467d99",
+          "canonical": "ml/data\\rice\\7\\0083.jpg",
+          "classCode": 7,
+          "aliases": [
+            "ml/data\\rice\\7\\0084.jpg"
+          ]
+        },
+        {
+          "sha256": "ab11ce0be99eea3f7c936d0aebf40bfe0c20ab548dbb957773a1655779e8900c",
+          "canonical": "ml/data\\rice\\7\\0085.jpg",
+          "classCode": 7,
+          "aliases": [
+            "ml/data\\rice\\7\\0086.jpg"
+          ]
+        },
+        {
+          "sha256": "351a2597f4505a7da8957cad158e1fd61d9651331a08c2cfde48fcfff20e8475",
+          "canonical": "ml/data\\rice\\7\\0160.jpg",
+          "classCode": 7,
+          "aliases": [
+            "ml/data\\rice\\7\\0161.jpg"
+          ]
+        }
+      ],
+      "crossLabelConflicts": [
+        {
+          "sha256": "3787424059607253dca897adb4c066218348c5b427c3e1716d9a8e72d146ea3e",
+          "files": [
+            [
+              "ml/data\\rice\\3\\0210.jpg",
+              3
+            ],
+            [
+              "ml/data\\rice\\4\\0107.jpg",
+              4
+            ]
+          ]
+        }
+      ],
+      "conflictPolicy": "Exclude every member of cross-label groups; retain source files",
+      "limitations": "No fuzzy/near-duplicate, parent-photo, photographer, location or field-group audit performed."
+    },
+    "splitManifest": "ml/data/split-manifest.json",
+    "splitSha256": "9415f2b301f8e25b22dae011d86dc2555b79a5eef9279dc41dfa8751b65a10f3",
+    "metricPolicies": {
+      "eceBefore": "validation, uncalibrated",
+      "eceAfter": "validation, calibrated",
+      "macroF1": "test, all classes",
+      "acceptance": "validation confidence-only policy including negative class; not browser policy",
+      "coverage": "test full browser policy (not-leaf OR confidence floor OR OOD); negatives abstain"
+    },
+    "train": 741,
+    "val": 158,
+    "test": 158
+  },
+  "metrics": {
+    "valAccuracy": 0.9114,
+    "testAccuracy": 0.9241,
+    "macroF1": 0.9287,
+    "eceBefore": 0.0342,
+    "eceAfter": 0.0483,
+    "nTrain": 741,
+    "nVal": 158,
+    "nTest": 158,
+    "nClasses": 5,
+    "coverage": 0.7785,
+    "abstainRate": 0.2215,
+    "acceptedAccuracy": 0.9268
+  },
+  "temperature": 1.0606,
+  "decision": {
+    "acceptProb": 0.63,
+    "abstainProb": 0.37
+  },
+  "ood": {
+    "method": "cosine-centroid on raw 1280-d features (max over class centroids)",
+    "threshold": 0.3836
+  },
+  "perClass": {
+    "Healthy": {
+      "code": 0,
+      "support": 23,
+      "precision": 1.0,
+      "recall": 0.957,
+      "f1": 0.978
+    },
+    "Paddy leaf blast": {
+      "code": 3,
+      "support": 40,
+      "precision": 0.85,
+      "recall": 0.85,
+      "f1": 0.85
+    },
+    "Paddy bacterial blight": {
+      "code": 4,
+      "support": 27,
+      "precision": 0.8,
+      "recall": 0.889,
+      "f1": 0.842
+    },
+    "Paddy brown spot": {
+      "code": 7,
+      "support": 39,
+      "precision": 1.0,
+      "recall": 0.949,
+      "f1": 0.974
+    },
+    "Not a leaf": {
+      "code": 6,
+      "support": 29,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "confusionMatrix": {
+    "labels": [
+      "Healthy",
+      "Paddy leaf blast",
+      "Paddy bacterial blight",
+      "Paddy brown spot",
+      "Not a leaf"
+    ],
+    "matrix": [
+      [
+        22,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        34,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        24,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        37,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        29
+      ]
+    ]
+  },
+  "acceptance": {
+    "threshold": 0.63,
+    "coverage": 0.918,
+    "acceptedAccuracy": 0.952
+  },
+  "splitSizes": {
+    "train": 741,
+    "val": 158,
+    "test": 158
+  },
+  "fixtures": [
+    {
+      "file": "paddy-blast-1.jpg",
+      "trueClassCode": 3
+    },
+    {
+      "file": "paddy-blast-2.jpg",
+      "trueClassCode": 3
+    },
+    {
+      "file": "paddy-blight-1.jpg",
+      "trueClassCode": 4
+    },
+    {
+      "file": "paddy-blight-2.jpg",
+      "trueClassCode": 4
+    },
+    {
+      "file": "paddy-brown-spot-1.jpg",
+      "trueClassCode": 7
+    },
+    {
+      "file": "paddy-brown-spot-2.jpg",
+      "trueClassCode": 7
+    },
+    {
+      "file": "healthy-rice-1.jpg",
+      "trueClassCode": 0
+    },
+    {
+      "file": "healthy-rice-2.jpg",
+      "trueClassCode": 0
+    },
+    {
+      "file": "low-confidence-rice-1.jpg",
+      "trueClassCode": 3
+    },
+    {
+      "file": "not-a-leaf-soil-1.jpg",
+      "trueClassCode": 6
+    },
+    {
+      "file": "not-a-leaf-wall-1.jpg",
+      "trueClassCode": 6
+    },
+    {
+      "file": "not-a-leaf-hand-1.jpg",
+      "trueClassCode": 6
+    },
+    {
+      "file": "not-a-leaf-sky-1.jpg",
+      "trueClassCode": 6
+    }
+  ],
+  "training": {
+    "lambda": 0.01,
+    "iters": 900
+  },
+  "perCodeCounts": {
+    "0": 154,
+    "3": 270,
+    "4": 179,
+    "7": 260,
+    "6": 194
+  },
+  "limitations": [
+    "Exact-byte SHA256 dedup precedes splitting; no near-duplicate, parent-photo or field-group audit. Prior non-deduplicated metrics are superseded.",
+    "Production RGB resize is tested against PIL bilinear, but native image decoding/orientation and floating-point runtimes may differ. No universal exact parity claim.",
+    "Trained on public rice-leaf photographs, not on Jammu field images. This is a demonstration model.",
+    "Classes are limited to healthy, leaf blast, bacterial blight and brown spot, plus not-a-leaf. Wheat and mustard codes exist in the protocol but are not trained.",
+    "Accuracy is reported on a held-out split of the same datasets, so it is an in-distribution number. It is not a field accuracy and must not be quoted as one.",
+    "The head is a linear probe on frozen MobileNetV2 features: fast and small, but weaker than a fine-tuned network on hard field images."
+  ]
+}

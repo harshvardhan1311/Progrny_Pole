@@ -1,0 +1,17 @@
+{
+  "file": "not-a-leaf-wall-1.jpg",
+  "trueClassCode": 6,
+  "predictedClassCode": 6,
+  "note": "Brick wall \u2014 the model must refuse a diagnosis",
+  "confidence": 0.9997580647468567,
+  "belowAcceptFloor": false,
+  "selection": "Curated from held-out test examples for demonstration only; not a performance sample",
+  "sourcePath": "ml/data/negatives/brick-wall/026.jpg",
+  "sourceSha256": "648aba0d6a94de92862bde82a728fc411c9f81cc129f237def545bc5d7819bf4",
+  "url": "https://commons.wikimedia.org/wiki/File:Barber%C3%ADa_y_Sal%C3%B3n,_San_Antonio_Pajonal.jpg",
+  "title": "File:Barber\u00eda y Sal\u00f3n, San Antonio Pajonal.jpg",
+  "author": "Christopher Arthur Aragon",
+  "license": "CC BY-SA 4.0",
+  "attributionNote": null,
+  "transformation": "RGB conversion and JPEG re-encoding quality 88; browser display/inference centre-crops and resizes"
+}

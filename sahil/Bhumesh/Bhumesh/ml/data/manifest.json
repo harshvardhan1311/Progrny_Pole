@@ -1,0 +1,1565 @@
+{
+  "fetchedAt": "2026-11-23T14:12:14Z",
+  "rice": {
+    "dataset": "Project-AgML/rice_leaf_bacterial_fungal",
+    "config": "raw",
+    "split": "train",
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/Project-AgML/rice_leaf_bacterial_fungal",
+    "counts": {
+      "0": 157,
+      "3": 305,
+      "4": 180,
+      "7": 267
+    },
+    "labelMap": {
+      "Healthy Rice Leaf": 0,
+      "Leaf Blast": 3,
+      "Bacterial Leaf Blight": 4,
+      "Brown Spot": 7
+    }
+  },
+  "negatives": {
+    "source": "Wikimedia Commons",
+    "license": "mixed free licences (see per-file entry)",
+    "count": 192,
+    "files": [
+      {
+        "path": "ml/data\\negatives\\soil\\000.jpg",
+        "title": "File:2013-igcs-vieux-viel-colluviosols-luvisols (2).jpg",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 4.0",
+        "artist": "CWALTER",
+        "source": "https://commons.wikimedia.org/wiki/File:2013-igcs-vieux-viel-colluviosols-luvisols_(2).jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\001.jpg",
+        "title": "File:2013-morbihan-ile-berder-rankosol-granite0109.jpg",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 4.0",
+        "artist": "CWALTER",
+        "source": "https://commons.wikimedia.org/wiki/File:2013-morbihan-ile-berder-rankosol-granite0109.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\002.jpg",
+        "title": "File:2014-07-06 Bodenprofil Postd\u00fcne mit Finowboden Agrarmuseum Wandlitz anagoria.JPG",
+        "term": "Soil profiles",
+        "license": "CC BY 3.0",
+        "artist": "Anagoria",
+        "source": "https://commons.wikimedia.org/wiki/File:2014-07-06_Bodenprofil_Postd%C3%BCne_mit_Finowboden_Agrarmuseum_Wandlitz_anagoria.JPG"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\003.jpg",
+        "title": "File:2014-07-06 Bodenprofil Postluch Agrarmuseum Wandlitz anagoria.JPG",
+        "term": "Soil profiles",
+        "license": "CC BY 3.0",
+        "artist": "Anagoria",
+        "source": "https://commons.wikimedia.org/wiki/File:2014-07-06_Bodenprofil_Postluch_Agrarmuseum_Wandlitz_anagoria.JPG"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\004.jpg",
+        "title": "File:2016-avril-rennes-sols-urbains- (4).jpg",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 4.0",
+        "artist": "CWALTER",
+        "source": "https://commons.wikimedia.org/wiki/File:2016-avril-rennes-sols-urbains-_(4).jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\005.jpg",
+        "title": "File:2017-juillet-luvisol-degrad\u00e9-limonsurgranite-lachapelle-chauss\u00e9e (6).jpg",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 4.0",
+        "artist": "CWALTER",
+        "source": "https://commons.wikimedia.org/wiki/File:2017-juillet-luvisol-degrad%C3%A9-limonsurgranite-lachapelle-chauss%C3%A9e_(6).jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\006.jpg",
+        "title": "File:226quiou-solscalciques-falunsb.jpg",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 4.0",
+        "artist": "CWALTER",
+        "source": "https://commons.wikimedia.org/wiki/File:226quiou-solscalciques-falunsb.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\007.jpg",
+        "title": "File:29-kerbernez-1991-nicolas-G.B2-sur-arene-saine-110cm.jpg",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 4.0",
+        "artist": "CWALTER",
+        "source": "https://commons.wikimedia.org/wiki/File:29-kerbernez-1991-nicolas-G.B2-sur-arene-saine-110cm.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\008.jpg",
+        "title": "File:35-for\u00eat-fougeres-humus-moder (2).jpg",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 4.0",
+        "artist": "CWALTER",
+        "source": "https://commons.wikimedia.org/wiki/File:35-for%C3%AAt-fougeres-humus-moder_(2).jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\009.jpg",
+        "title": "File:35-polderstmichel-thalassosols-oqs-delmas-profil-0-120cm.jpg",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 4.0",
+        "artist": "CWALTER",
+        "source": "https://commons.wikimedia.org/wiki/File:35-polderstmichel-thalassosols-oqs-delmas-profil-0-120cm.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\010.jpg",
+        "title": "File:56-jmr-auray-100000-8-pr8-belle-ile-fersiallitique-lessive-1.jpg",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 4.0",
+        "artist": "JM Rivi\u00e8re, Agrocampus Ouest",
+        "source": "https://commons.wikimedia.org/wiki/File:56-jmr-auray-100000-8-pr8-belle-ile-fersiallitique-lessive-1.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\011.jpg",
+        "title": "File:A soil profile on Kilner Bank - geograph.org.uk - 92677.jpg",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 2.0",
+        "artist": "Chris Yeates",
+        "source": "https://commons.wikimedia.org/wiki/File:A_soil_profile_on_Kilner_Bank_-_geograph.org.uk_-_92677.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\012.jpg",
+        "title": "File:Albeluvisol.JPG",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 3.0",
+        "artist": "Rockwurm",
+        "source": "https://commons.wikimedia.org/wiki/File:Albeluvisol.JPG"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\013.jpg",
+        "title": "File:AlbicHorizon.JPG",
+        "term": "Soil profiles",
+        "license": "Public domain",
+        "artist": "US gov",
+        "source": "https://commons.wikimedia.org/wiki/File:AlbicHorizon.JPG"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\014.jpg",
+        "title": "File:Alluvialnaya bolotnaya pochva.jpg",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 3.0",
+        "artist": "\u0414\u0443\u0431\u0440\u043e\u0432\u0430 \u041c\u0430\u0440\u0438\u044f",
+        "source": "https://commons.wikimedia.org/wiki/File:Alluvialnaya_bolotnaya_pochva.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\015.jpg",
+        "title": "File:Alumi-haplic Alisol.JPG",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 3.0",
+        "artist": "Rockwurm",
+        "source": "https://commons.wikimedia.org/wiki/File:Alumi-haplic_Alisol.JPG"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\016.jpg",
+        "title": "File:Anatomy of a Frost Heave.jpg",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 3.0",
+        "artist": "HopsonRoad",
+        "source": "https://commons.wikimedia.org/wiki/File:Anatomy_of_a_Frost_Heave.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\017.jpg",
+        "title": "File:Andisol profile.jpg",
+        "term": "Soil profiles",
+        "license": "Public domain",
+        "artist": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Andisol_profile.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\018.jpg",
+        "title": "File:Andosol.JPG",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 3.0",
+        "artist": "Rockwurm",
+        "source": "https://commons.wikimedia.org/wiki/File:Andosol.JPG"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\019.jpg",
+        "title": "File:Angahuan, monte 03.jpg",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 4.0",
+        "artist": "LBM1948",
+        "source": "https://commons.wikimedia.org/wiki/File:Angahuan,_monte_03.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\020.jpg",
+        "title": "File:Anthrosol.JPG",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 3.0",
+        "artist": "Rockwurm",
+        "source": "https://commons.wikimedia.org/wiki/File:Anthrosol.JPG"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\021.jpg",
+        "title": "File:Arawak soil profile.jpg",
+        "term": "Soil profiles",
+        "license": "Public domain",
+        "artist": "Henry Mount, USDA-NRCS",
+        "source": "https://commons.wikimedia.org/wiki/File:Arawak_soil_profile.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\022.jpg",
+        "title": "File:Arenosol.JPG",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 3.0",
+        "artist": "Rockwurm",
+        "source": "https://commons.wikimedia.org/wiki/File:Arenosol.JPG"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\023.jpg",
+        "title": "File:ArgillicHorizon1.JPG",
+        "term": "Soil profiles",
+        "license": "Public domain",
+        "artist": "US gov",
+        "source": "https://commons.wikimedia.org/wiki/File:ArgillicHorizon1.JPG"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\024.jpg",
+        "title": "File:Baugrundprofil.jpg",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 4.0",
+        "artist": "Dryhand58",
+        "source": "https://commons.wikimedia.org/wiki/File:Baugrundprofil.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\025.jpg",
+        "title": "File:Bodenaufschluss Coesfelder Heide.JPG",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 3.0",
+        "artist": "G\u00fcnter Seggeb\u00e4ing, Coesfeld",
+        "source": "https://commons.wikimedia.org/wiki/File:Bodenaufschluss_Coesfelder_Heide.JPG"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\026.jpg",
+        "title": "File:Bodenprofil 252.JPG",
+        "term": "Soil profiles",
+        "license": "CC BY 3.0",
+        "artist": "Fdcgoeul",
+        "source": "https://commons.wikimedia.org/wiki/File:Bodenprofil_252.JPG"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\027.jpg",
+        "title": "File:Bodenprofil Grunewald.jpg",
+        "term": "Soil profiles",
+        "license": "CC BY 3.0",
+        "artist": "SupapleX (talk)",
+        "source": "https://commons.wikimedia.org/wiki/File:Bodenprofil_Grunewald.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\028.jpg",
+        "title": "File:Bodenquerschnitt.jpg",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 3.0",
+        "artist": "de:Benutzer:MarkusHagenlocher",
+        "source": "https://commons.wikimedia.org/wiki/File:Bodenquerschnitt.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\029.jpg",
+        "title": "File:Bodenverdichtung Bodenprofil.JPG",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 3.0",
+        "artist": "Blonder1984",
+        "source": "https://commons.wikimedia.org/wiki/File:Bodenverdichtung_Bodenprofil.JPG"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\030.jpg",
+        "title": "File:Braunerde Conv.jpg",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 3.0",
+        "artist": "U. Burkhardt",
+        "source": "https://commons.wikimedia.org/wiki/File:Braunerde_Conv.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\031.jpg",
+        "title": "File:Broeibaksleuf.jpg",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 3.0",
+        "artist": "Rasbak",
+        "source": "https://commons.wikimedia.org/wiki/File:Broeibaksleuf.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\032.jpg",
+        "title": "File:Brunisolic Soil Order.jpg",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 4.0",
+        "artist": "Virtual Soil Science Learning Resources",
+        "source": "https://commons.wikimedia.org/wiki/File:Brunisolic_Soil_Order.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\033.jpg",
+        "title": "File:Calcari-eutric Vertisol.JPG",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 3.0",
+        "artist": "Rockwurm",
+        "source": "https://commons.wikimedia.org/wiki/File:Calcari-eutric_Vertisol.JPG"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\034.jpg",
+        "title": "File:Calcaric Fluvisol.JPG",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 3.0",
+        "artist": "Rockwurm",
+        "source": "https://commons.wikimedia.org/wiki/File:Calcaric_Fluvisol.JPG"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\035.jpg",
+        "title": "File:Calcic Gypsisol.JPG",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 3.0",
+        "artist": "Rockwurm",
+        "source": "https://commons.wikimedia.org/wiki/File:Calcic_Gypsisol.JPG"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\036.jpg",
+        "title": "File:Calcic Kastanozem.JPG",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 3.0",
+        "artist": "Rockwurm",
+        "source": "https://commons.wikimedia.org/wiki/File:Calcic_Kastanozem.JPG"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\037.jpg",
+        "title": "File:CambicHorizon.JPG",
+        "term": "Soil profiles",
+        "license": "Public domain",
+        "artist": "US gov",
+        "source": "https://commons.wikimedia.org/wiki/File:CambicHorizon.JPG"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\038.jpg",
+        "title": "File:Chernozem.JPG",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 3.0",
+        "artist": "Rockwurm",
+        "source": "https://commons.wikimedia.org/wiki/File:Chernozem.JPG"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\039.jpg",
+        "title": "File:Chernozemic Soil Order.jpg",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 4.0",
+        "artist": "Virtual Soil Science Learning Resources",
+        "source": "https://commons.wikimedia.org/wiki/File:Chernozemic_Soil_Order.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\040.jpg",
+        "title": "File:Clarion soil.jpg",
+        "term": "Soil profiles",
+        "license": "Public domain",
+        "artist": "Photo by Erwin Cole, USDA Natural Resources Conservation Service.",
+        "source": "https://commons.wikimedia.org/wiki/File:Clarion_soil.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\041.jpg",
+        "title": "File:CondizioniAquiche.JPG",
+        "term": "Soil profiles",
+        "license": "Public domain",
+        "artist": "",
+        "source": "https://commons.wikimedia.org/wiki/File:CondizioniAquiche.JPG"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\042.jpg",
+        "title": "File:Conower werder bodenprofil.jpg",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 3.0",
+        "artist": "Patrice77",
+        "source": "https://commons.wikimedia.org/wiki/File:Conower_werder_bodenprofil.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\043.jpg",
+        "title": "File:Croton-Berks-PA.JPG",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 4.0",
+        "artist": "Kramdog",
+        "source": "https://commons.wikimedia.org/wiki/File:Croton-Berks-PA.JPG"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\044.jpg",
+        "title": "File:Croton-Berks-PA2.JPG",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 4.0",
+        "artist": "Kramdog",
+        "source": "https://commons.wikimedia.org/wiki/File:Croton-Berks-PA2.JPG"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\045.jpg",
+        "title": "File:CSIRO ScienceImage 712 Soil Profiling India.jpg",
+        "term": "Soil profiles",
+        "license": "CC BY 3.0",
+        "artist": "T.Grove, CSIRO",
+        "source": "https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_712_Soil_Profiling_India.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\046.jpg",
+        "title": "File:Droskyn Point Soil Profile - geograph.org.uk - 1474417.jpg",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 2.0",
+        "artist": "Gary Rogers",
+        "source": "https://commons.wikimedia.org/wiki/File:Droskyn_Point_Soil_Profile_-_geograph.org.uk_-_1474417.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\047.jpg",
+        "title": "File:Dry-farming; (1911) (21084047316).jpg",
+        "term": "Soil profiles",
+        "license": "No restrictions",
+        "artist": "Widtsoe, John Andreas, 1872-1952",
+        "source": "https://commons.wikimedia.org/wiki/File:Dry-farming;_(1911)_(21084047316).jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\048.jpg",
+        "title": "File:Duripan.JPG",
+        "term": "Soil profiles",
+        "license": "Public domain",
+        "artist": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Duripan.JPG"
+      },
+      {
+        "path": "ml/data\\negatives\\soil\\049.jpg",
+        "title": "File:Durisol.JPG",
+        "term": "Soil profiles",
+        "license": "CC BY-SA 3.0",
+        "artist": "Rockwurm",
+        "source": "https://commons.wikimedia.org/wiki/File:Durisol.JPG"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\000.jpg",
+        "title": "File:11-12-1923, le radiographe Soret \u00e0 Lariboisi\u00e8re apr\u00e8s son amputation de la main - btv1b53122849h.jpg",
+        "term": "Hands",
+        "license": "Public domain",
+        "artist": "\nAgence Rol. Agence photographique (commanditaire)",
+        "source": "https://commons.wikimedia.org/wiki/File:11-12-1923,_le_radiographe_Soret_%C3%A0_Lariboisi%C3%A8re_apr%C3%A8s_son_amputation_de_la_main_-_btv1b53122849h.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\001.jpg",
+        "title": "File:2016 366 38 Reach (24255197734).jpg",
+        "term": "Hands",
+        "license": "CC BY 2.0",
+        "artist": "Edna Winti",
+        "source": "https://commons.wikimedia.org/wiki/File:2016_366_38_Reach_(24255197734).jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\002.jpg",
+        "title": "File:20180920-RD-PJK-0482 TONED.jpg",
+        "term": "Hands",
+        "license": "Public domain",
+        "artist": "USDAgov",
+        "source": "https://commons.wikimedia.org/wiki/File:20180920-RD-PJK-0482_TONED.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\003.jpg",
+        "title": "File:2024-06-29 15-13-27 BRF-Belfort.jpg",
+        "term": "Hands",
+        "license": "CC BY 4.0",
+        "artist": "Thomas Bresson",
+        "source": "https://commons.wikimedia.org/wiki/File:2024-06-29_15-13-27_BRF-Belfort.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\004.jpg",
+        "title": "File:3D MEB Marines Tests Rapid Response Capabilities Through Alert Contingency MAGTF Exercise (9068791).jpg",
+        "term": "Hands",
+        "license": "Public domain",
+        "artist": "U.S. Marine Corps photo by Cpl. Diego Garcia",
+        "source": "https://commons.wikimedia.org/wiki/File:3D_MEB_Marines_Tests_Rapid_Response_Capabilities_Through_Alert_Contingency_MAGTF_Exercise_(9068791).jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\005.jpg",
+        "title": "File:77-365\u00b2, D\u00eda de campo - Flickr - anieto2k.jpg",
+        "term": "Hands",
+        "license": "CC BY-SA 2.0",
+        "artist": "Andr\u00e9s Nieto Porras from Palma de Mallorca, Espa\u00f1a",
+        "source": "https://commons.wikimedia.org/wiki/File:77-365%C2%B2,_D%C3%ADa_de_campo_-_Flickr_-_anieto2k.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\006.jpg",
+        "title": "File:8 years old boy with six fingers each.jpg",
+        "term": "Hands",
+        "license": "CC BY-SA 4.0",
+        "artist": "Tunesh247",
+        "source": "https://commons.wikimedia.org/wiki/File:8_years_old_boy_with_six_fingers_each.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\007.jpg",
+        "title": "File:A abashoferi.jpg",
+        "term": "Hands",
+        "license": "CC BY-SA 4.0",
+        "artist": "GATETE Pacifique",
+        "source": "https://commons.wikimedia.org/wiki/File:A_abashoferi.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\008.jpg",
+        "title": "File:A beautiful hand.jpg",
+        "term": "Hands",
+        "license": "CC BY-SA 4.0",
+        "artist": "Sihlesemusa",
+        "source": "https://commons.wikimedia.org/wiki/File:A_beautiful_hand.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\009.jpg",
+        "title": "File:A hand holds a snail on a dirt path surrounded by green trees in the afternoon light.jpg",
+        "term": "Hands",
+        "license": "CC BY 2.0",
+        "artist": "Shixart1985",
+        "source": "https://commons.wikimedia.org/wiki/File:A_hand_holds_a_snail_on_a_dirt_path_surrounded_by_green_trees_in_the_afternoon_light.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\010.jpg",
+        "title": "File:A hand rests on a weathered wooden surface.jpg",
+        "term": "Hands",
+        "license": "CC BY 2.0",
+        "artist": "Shixart1985",
+        "source": "https://commons.wikimedia.org/wiki/File:A_hand_rests_on_a_weathered_wooden_surface.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\011.jpg",
+        "title": "File:A human hand.png",
+        "term": "Hands",
+        "license": "CC0",
+        "artist": "Editor3458654",
+        "source": "https://commons.wikimedia.org/wiki/File:A_human_hand.png"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\012.jpg",
+        "title": "File:A person holds a glass bowl filled with water.jpg",
+        "term": "Hands",
+        "license": "CC BY 2.0",
+        "artist": "Shixart1985",
+        "source": "https://commons.wikimedia.org/wiki/File:A_person_holds_a_glass_bowl_filled_with_water.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\013.jpg",
+        "title": "File:A small child's hand stretches toward a laptop keyboard.jpg",
+        "term": "Hands",
+        "license": "CC BY 2.0",
+        "artist": "Shixart1985",
+        "source": "https://commons.wikimedia.org/wiki/File:A_small_child%27s_hand_stretches_toward_a_laptop_keyboard.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\014.jpg",
+        "title": "File:A young woman sits outside, dressed in a casual outfit, extending her hand in a welcoming gesture.jpg",
+        "term": "Hands",
+        "license": "CC BY 2.0",
+        "artist": "Shixart1985",
+        "source": "https://commons.wikimedia.org/wiki/File:A_young_woman_sits_outside,_dressed_in_a_casual_outfit,_extending_her_hand_in_a_welcoming_gesture.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\015.jpg",
+        "title": "File:Achieving my dreams.jpg",
+        "term": "Hands",
+        "license": "CC0",
+        "artist": "Mhille26",
+        "source": "https://commons.wikimedia.org/wiki/File:Achieving_my_dreams.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\016.jpg",
+        "title": "File:AG1 8346.jpg",
+        "term": "Hands",
+        "license": "CC BY-SA 4.0",
+        "artist": "Maxinick11",
+        "source": "https://commons.wikimedia.org/wiki/File:AG1_8346.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\017.jpg",
+        "title": "File:Air National Guard emergency managers continue training at Global Dragon 150318-Z-SV144-052.jpg",
+        "term": "Hands",
+        "license": "Public domain",
+        "artist": "Staff Sgt. Christopher Muncy",
+        "source": "https://commons.wikimedia.org/wiki/File:Air_National_Guard_emergency_managers_continue_training_at_Global_Dragon_150318-Z-SV144-052.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\018.jpg",
+        "title": "File:Alectryonia.jpg",
+        "term": "Hands",
+        "license": "CC0",
+        "artist": "Shanmathi Moorthi",
+        "source": "https://commons.wikimedia.org/wiki/File:Alectryonia.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\019.jpg",
+        "title": "File:All For One - Flickr - jeff golden.jpg",
+        "term": "Hands",
+        "license": "CC BY-SA 2.0",
+        "artist": "jeff_golden from Raymore, MO, USA",
+        "source": "https://commons.wikimedia.org/wiki/File:All_For_One_-_Flickr_-_jeff_golden.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\020.jpg",
+        "title": "File:An important body organ of a human body 02.jpg",
+        "term": "Hands",
+        "license": "CC BY-SA 4.0",
+        "artist": "A S M Jobaer",
+        "source": "https://commons.wikimedia.org/wiki/File:An_important_body_organ_of_a_human_body_02.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\021.jpg",
+        "title": "File:Animal skin on sale at the Monday Market in Kakuri, Kaduna 02.jpg",
+        "term": "Hands",
+        "license": "CC BY-SA 4.0",
+        "artist": "Kambai Akau",
+        "source": "https://commons.wikimedia.org/wiki/File:Animal_skin_on_sale_at_the_Monday_Market_in_Kakuri,_Kaduna_02.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\022.jpg",
+        "title": "File:Baby holding adult hand.jpg",
+        "term": "Hands",
+        "license": "CC0",
+        "artist": "Arunaj2003",
+        "source": "https://commons.wikimedia.org/wiki/File:Baby_holding_adult_hand.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\023.jpg",
+        "title": "File:Banane frecinette-1.jpg",
+        "term": "Hands",
+        "license": "CC BY-SA 4.0",
+        "artist": "Fran\u00e7ois GOGLINS",
+        "source": "https://commons.wikimedia.org/wiki/File:Banane_frecinette-1.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\024.jpg",
+        "title": "File:Banane frecinette-2.jpg",
+        "term": "Hands",
+        "license": "CC BY-SA 4.0",
+        "artist": "Fran\u00e7ois GOGLINS",
+        "source": "https://commons.wikimedia.org/wiki/File:Banane_frecinette-2.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\025.jpg",
+        "title": "File:Bedford, United Kingdom (Unsplash).jpg",
+        "term": "Hands",
+        "license": "CC0",
+        "artist": "Thomas Curryer tawc20",
+        "source": "https://commons.wikimedia.org/wiki/File:Bedford,_United_Kingdom_(Unsplash).jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\027.jpg",
+        "title": "File:Blisters on the hand and fingers.jpg",
+        "term": "Hands",
+        "license": "CC BY 2.0",
+        "artist": "Shixart1985",
+        "source": "https://commons.wikimedia.org/wiki/File:Blisters_on_the_hand_and_fingers.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\028.jpg",
+        "title": "File:Bridal Mehndi Design.jpg",
+        "term": "Hands",
+        "license": "CC BY 3.0",
+        "artist": "Rakeshkamandal",
+        "source": "https://commons.wikimedia.org/wiki/File:Bridal_Mehndi_Design.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\029.jpg",
+        "title": "File:Bring The Light (3460404871).jpg",
+        "term": "Hands",
+        "license": "CC BY 2.0",
+        "artist": "frankieleon",
+        "source": "https://commons.wikimedia.org/wiki/File:Bring_The_Light_(3460404871).jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\030.jpg",
+        "title": "File:Bruxo Island\u00eas J\u00f3n R\u00f6gnvaldsson.jpg",
+        "term": "Hands",
+        "license": "CC BY-SA 4.0",
+        "artist": "Vangland",
+        "source": "https://commons.wikimedia.org/wiki/File:Bruxo_Island%C3%AAs_J%C3%B3n_R%C3%B6gnvaldsson.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\031.jpg",
+        "title": "File:C Maldonado 0808 (52) (17104311668).jpg",
+        "term": "Hands",
+        "license": "CC BY-SA 2.0",
+        "artist": "Diego Tirira from Quito, Ecuador",
+        "source": "https://commons.wikimedia.org/wiki/File:C_Maldonado_0808_(52)_(17104311668).jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\032.jpg",
+        "title": "File:Canandaigua Lake Squaw Island Water Biscuits.jpg",
+        "term": "Hands",
+        "license": "CC BY-SA 4.0",
+        "artist": "FallbrookCoveCanandaigua",
+        "source": "https://commons.wikimedia.org/wiki/File:Canandaigua_Lake_Squaw_Island_Water_Biscuits.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\033.jpg",
+        "title": "File:Child's hand and the sky in the background.jpg",
+        "term": "Hands",
+        "license": "CC BY 2.0",
+        "artist": "Shixart1985",
+        "source": "https://commons.wikimedia.org/wiki/File:Child%27s_hand_and_the_sky_in_the_background.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\034.jpg",
+        "title": "File:Child's hands under flowing water from a garden faucet on a sunny day in a vibrant backyard.jpg",
+        "term": "Hands",
+        "license": "CC BY 2.0",
+        "artist": "Shixart1985",
+        "source": "https://commons.wikimedia.org/wiki/File:Child%27s_hands_under_flowing_water_from_a_garden_faucet_on_a_sunny_day_in_a_vibrant_backyard.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\035.jpg",
+        "title": "File:Childs hands with colorful nail polish on a brown surface at home.jpg",
+        "term": "Hands",
+        "license": "CC BY 2.0",
+        "artist": "Shixart1985",
+        "source": "https://commons.wikimedia.org/wiki/File:Childs_hands_with_colorful_nail_polish_on_a_brown_surface_at_home.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\036.jpg",
+        "title": "File:Closed fist.jpg",
+        "term": "Hands",
+        "license": "CC BY-SA 4.0",
+        "artist": "Cedar Tree",
+        "source": "https://commons.wikimedia.org/wiki/File:Closed_fist.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\037.jpg",
+        "title": "File:Computer Generated Hand.jpg",
+        "term": "Hands",
+        "license": "CC BY-SA 4.0",
+        "artist": "Cgiking",
+        "source": "https://commons.wikimedia.org/wiki/File:Computer_Generated_Hand.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\038.jpg",
+        "title": "File:Congenital syphilis. du Bois sign.jpg",
+        "term": "Hands",
+        "license": "Public domain",
+        "artist": "CDC - Susan Lindsley",
+        "source": "https://commons.wikimedia.org/wiki/File:Congenital_syphilis._du_Bois_sign.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\039.jpg",
+        "title": "File:Cotrigua\u00e7\u00fa-MT (14473121620).jpg",
+        "term": "Hands",
+        "license": "CC BY-SA 2.0",
+        "artist": "icooke",
+        "source": "https://commons.wikimedia.org/wiki/File:Cotrigua%C3%A7%C3%BA-MT_(14473121620).jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\040.jpg",
+        "title": "File:Cotrigua\u00e7\u00fa-MT (14679663043).jpg",
+        "term": "Hands",
+        "license": "CC BY-SA 2.0",
+        "artist": "icooke",
+        "source": "https://commons.wikimedia.org/wiki/File:Cotrigua%C3%A7%C3%BA-MT_(14679663043).jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\041.jpg",
+        "title": "File:Couple holds hands showing wedding rings in a warm setting during a celebration.jpg",
+        "term": "Hands",
+        "license": "CC BY 2.0",
+        "artist": "Shixart1985",
+        "source": "https://commons.wikimedia.org/wiki/File:Couple_holds_hands_showing_wedding_rings_in_a_warm_setting_during_a_celebration.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\042.jpg",
+        "title": "File:DastANN.jpg",
+        "term": "Hands",
+        "license": "CC BY-SA 4.0",
+        "artist": "Reza3317",
+        "source": "https://commons.wikimedia.org/wiki/File:DastANN.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\043.jpg",
+        "title": "File:ATPL8407-22.jpg",
+        "term": "Hands",
+        "license": "CC BY-SA 4.0",
+        "artist": "Antony Trivet",
+        "source": "https://commons.wikimedia.org/wiki/File:ATPL8407-22.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\hand\\044.jpg",
+        "title": "File:Barisha Dwadash Mandir Shiv Ratri 45.jpg",
+        "term": "Hands",
+        "license": "CC BY-SA 4.0",
+        "artist": "Goutam1962",
+        "source": "https://commons.wikimedia.org/wiki/File:Barisha_Dwadash_Mandir_Shiv_Ratri_45.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\000.jpg",
+        "title": "File:\"Stop Nonsense\" masonry wall.jpg",
+        "term": "Brick walls",
+        "license": "CC BY-SA 4.0",
+        "artist": "Kgotlelelo Mokoana",
+        "source": "https://commons.wikimedia.org/wiki/File:%22Stop_Nonsense%22_masonry_wall.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\001.jpg",
+        "title": "File:- ON (25665544424).jpg",
+        "term": "Brick walls",
+        "license": "CC BY-SA 2.0",
+        "artist": "Michael Coghlan from Adelaide, Australia",
+        "source": "https://commons.wikimedia.org/wiki/File:-_ON_(25665544424).jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\002.jpg",
+        "title": "File:092 Palau del Marqu\u00e8s de Lli\u00f3, c. Montcada (Barcelona), mur i volta de ma\u00f3.jpg",
+        "term": "Brick walls",
+        "license": "CC BY-SA 4.0",
+        "artist": "Enric",
+        "source": "https://commons.wikimedia.org/wiki/File:092_Palau_del_Marqu%C3%A8s_de_Lli%C3%B3,_c._Montcada_(Barcelona),_mur_i_volta_de_ma%C3%B3.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\003.jpg",
+        "title": "File:17th century wall in Hajdudorog.jpg",
+        "term": "Brick walls",
+        "license": "CC BY-SA 3.0",
+        "artist": "Jojojoe",
+        "source": "https://commons.wikimedia.org/wiki/File:17th_century_wall_in_Hajdudorog.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\004.jpg",
+        "title": "File:2015.08 - Amsterdam photo of urban Nature in Summer; flowering vegetation in the heart of the city - geotagged free urban picture, in public domain Commons; ; Dutch photography, Fons Heijnsbroek, The Netherlands (25333168674).jpg",
+        "term": "Brick walls",
+        "license": "CC0",
+        "artist": "Fons Heijnsbroek from Amsterdam, Netherlands",
+        "source": "https://commons.wikimedia.org/wiki/File:2015.08_-_Amsterdam_photo_of_urban_Nature_in_Summer;_flowering_vegetation_in_the_heart_of_the_city_-_geotagged_free_urban_picture,_in_public_domain_Commons;_;_Dutch_photography,_Fons_Heijnsbroek,_The_Netherlands_(25333168674).jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\005.jpg",
+        "title": "File:2019-07-08 - Appareillage de briques et de galets.jpg",
+        "term": "Brick walls",
+        "license": "CC BY-SA 4.0",
+        "artist": "Paul.schrepfer",
+        "source": "https://commons.wikimedia.org/wiki/File:2019-07-08_-_Appareillage_de_briques_et_de_galets.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\006.jpg",
+        "title": "File:2021-06-27 Nonnenwall (Hasel\u00fcnne) 03.jpg",
+        "term": "Brick walls",
+        "license": "CC BY-SA 4.0",
+        "artist": "B\u00e4rbel Miemietz",
+        "source": "https://commons.wikimedia.org/wiki/File:2021-06-27_Nonnenwall_(Hasel%C3%BCnne)_03.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\007.jpg",
+        "title": "File:2024-050 - Study in pink - Flickr - neonluxe.jpg",
+        "term": "Brick walls",
+        "license": "CC BY-SA 2.0",
+        "artist": "neonluxe",
+        "source": "https://commons.wikimedia.org/wiki/File:2024-050_-_Study_in_pink_-_Flickr_-_neonluxe.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\008.jpg",
+        "title": "File:207 366 - Dreiecke Triangles (28089308283).jpg",
+        "term": "Brick walls",
+        "license": "CC BY 2.0",
+        "artist": "Boris Thaser from Augsburg, Germany",
+        "source": "https://commons.wikimedia.org/wiki/File:207_366_-_Dreiecke_Triangles_(28089308283).jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\009.jpg",
+        "title": "File:21 weeks (10433573134).jpg",
+        "term": "Brick walls",
+        "license": "CC BY-SA 2.0",
+        "artist": "Pretty Poo Eater from Los Angeles, USA",
+        "source": "https://commons.wikimedia.org/wiki/File:21_weeks_(10433573134).jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\010.jpg",
+        "title": "File:500px photo (167961693).jpeg",
+        "term": "Brick walls",
+        "license": "CC0",
+        "artist": "\nGyori Fanni",
+        "source": "https://commons.wikimedia.org/wiki/File:500px_photo_(167961693).jpeg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\011.jpg",
+        "title": "File:500px photo (52567914).jpeg",
+        "term": "Brick walls",
+        "license": "CC BY 3.0",
+        "artist": "\nKelvin Sanches",
+        "source": "https://commons.wikimedia.org/wiki/File:500px_photo_(52567914).jpeg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\012.jpg",
+        "title": "File:A cracked wall.jpg",
+        "term": "Brick walls",
+        "license": "CC BY-SA 4.0",
+        "artist": "Kabang Bladina Gideon",
+        "source": "https://commons.wikimedia.org/wiki/File:A_cracked_wall.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\013.jpg",
+        "title": "File:A grass over bricks.jpg",
+        "term": "Brick walls",
+        "license": "CC BY-SA 4.0",
+        "artist": "Balkrishan9801",
+        "source": "https://commons.wikimedia.org/wiki/File:A_grass_over_bricks.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\014.jpg",
+        "title": "File:A rare image by Hippolyte Arnoux .jpg",
+        "term": "Brick walls",
+        "license": "CC BY-SA 4.0",
+        "artist": "Saulsogallery",
+        "source": "https://commons.wikimedia.org/wiki/File:A_rare_image_by_Hippolyte_Arnoux_.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\015.jpg",
+        "title": "File:Abstract Pattern.jpg",
+        "term": "Brick walls",
+        "license": "CC BY-SA 4.0",
+        "artist": "arghyabiswas70",
+        "source": "https://commons.wikimedia.org/wiki/File:Abstract_Pattern.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\016.jpg",
+        "title": "File:Alfa Romeo Spider Meteora.jpg",
+        "term": "Brick walls",
+        "license": "Public domain",
+        "artist": "Gold333 (talk) Myself",
+        "source": "https://commons.wikimedia.org/wiki/File:Alfa_Romeo_Spider_Meteora.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\017.jpg",
+        "title": "File:Ali sabih iraq.jpg",
+        "term": "Brick walls",
+        "license": "CC BY-SA 4.0",
+        "artist": "Alisabih",
+        "source": "https://commons.wikimedia.org/wiki/File:Ali_sabih_iraq.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\018.jpg",
+        "title": "File:Aniceto Lacson House entrance - NHCP.jpg",
+        "term": "Brick walls",
+        "license": "Public domain",
+        "artist": "National Historical Commission of the Philippines\n",
+        "source": "https://commons.wikimedia.org/wiki/File:Aniceto_Lacson_House_entrance_-_NHCP.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\019.jpg",
+        "title": "File:Another Brick In The Wall (93686641).jpeg",
+        "term": "Brick walls",
+        "license": "CC BY 3.0",
+        "artist": "\nDiana Acero",
+        "source": "https://commons.wikimedia.org/wiki/File:Another_Brick_In_The_Wall_(93686641).jpeg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\020.jpg",
+        "title": "File:Appareillage en rouge-barres (d\u00e9tail).png",
+        "term": "Brick walls",
+        "license": "CC BY-SA 3.0",
+        "artist": "Apetitspas",
+        "source": "https://commons.wikimedia.org/wiki/File:Appareillage_en_rouge-barres_(d%C3%A9tail).png"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\021.jpg",
+        "title": "File:Arianit Lidhja e Prizrenit - Gjakove IMG 0007.JPG",
+        "term": "Brick walls",
+        "license": "CC BY-SA 3.0",
+        "artist": "Arianit Dobroshi",
+        "source": "https://commons.wikimedia.org/wiki/File:Arianit_Lidhja_e_Prizrenit_-_Gjakove_IMG_0007.JPG"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\022.jpg",
+        "title": "File:Art-2450.jpg",
+        "term": "Brick walls",
+        "license": "CC0",
+        "artist": "PublicDomainPictures",
+        "source": "https://commons.wikimedia.org/wiki/File:Art-2450.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\023.jpg",
+        "title": "File:Autumn Colour (8109215713).jpg",
+        "term": "Brick walls",
+        "license": "CC BY 2.0",
+        "artist": "Jay from UK",
+        "source": "https://commons.wikimedia.org/wiki/File:Autumn_Colour_(8109215713).jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\024.jpg",
+        "title": "File:Autumn Colour (8109222174).jpg",
+        "term": "Brick walls",
+        "license": "CC BY 2.0",
+        "artist": "Jay from UK",
+        "source": "https://commons.wikimedia.org/wiki/File:Autumn_Colour_(8109222174).jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\025.jpg",
+        "title": "File:Avenida El Para\u00edso, San Antonio Pajonal.jpg",
+        "term": "Brick walls",
+        "license": "CC BY-SA 4.0",
+        "artist": "Christopher Arthur Aragon",
+        "source": "https://commons.wikimedia.org/wiki/File:Avenida_El_Para%C3%ADso,_San_Antonio_Pajonal.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\026.jpg",
+        "title": "File:Barber\u00eda y Sal\u00f3n, San Antonio Pajonal.jpg",
+        "term": "Brick walls",
+        "license": "CC BY-SA 4.0",
+        "artist": "Christopher Arthur Aragon",
+        "source": "https://commons.wikimedia.org/wiki/File:Barber%C3%ADa_y_Sal%C3%B3n,_San_Antonio_Pajonal.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\027.jpg",
+        "title": "File:Beach or country dress with the full dirndl skirt, designed by Dorothy Cox, 1948.jpg",
+        "term": "Brick walls",
+        "license": "No restrictions",
+        "artist": "Internet Archive Book Images",
+        "source": "https://commons.wikimedia.org/wiki/File:Beach_or_country_dress_with_the_full_dirndl_skirt,_designed_by_Dorothy_Cox,_1948.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\029.jpg",
+        "title": "File:Ansamblu Biertan 05.jpg",
+        "term": "Brick walls",
+        "license": "CC BY-SA 4.0",
+        "artist": "Nicubunu",
+        "source": "https://commons.wikimedia.org/wiki/File:Ansamblu_Biertan_05.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\030.jpg",
+        "title": "File:Ansamblu Biertan 06.jpg",
+        "term": "Brick walls",
+        "license": "CC BY-SA 4.0",
+        "artist": "Nicubunu",
+        "source": "https://commons.wikimedia.org/wiki/File:Ansamblu_Biertan_06.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\031.jpg",
+        "title": "File:Biljne vrste u ni\u0161koj tvr\u0111avi, Srbija, Ni\u0161 (92).jpg",
+        "term": "Brick walls",
+        "license": "CC BY-SA 4.0",
+        "artist": "Synezis",
+        "source": "https://commons.wikimedia.org/wiki/File:Biljne_vrste_u_ni%C5%A1koj_tvr%C4%91avi,_Srbija,_Ni%C5%A1_(92).jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\032.jpg",
+        "title": "File:Block laying is easy and quick from poroton or porotherm clay block.jpg",
+        "term": "Brick walls",
+        "license": "CC BY-SA 4.0",
+        "artist": "Clayblock.ie",
+        "source": "https://commons.wikimedia.org/wiki/File:Block_laying_is_easy_and_quick_from_poroton_or_porotherm_clay_block.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\033.jpg",
+        "title": "File:Bottler wall.jpg",
+        "term": "Brick walls",
+        "license": "CC BY 2.0",
+        "artist": "mike krzeszak",
+        "source": "https://commons.wikimedia.org/wiki/File:Bottler_wall.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\034.jpg",
+        "title": "File:Brick wall (-29wiki).jpg",
+        "term": "Brick walls",
+        "license": "CC BY-SA 4.0",
+        "artist": "Park taeho",
+        "source": "https://commons.wikimedia.org/wiki/File:Brick_wall_(-29wiki).jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\035.jpg",
+        "title": "File:Brick wall 1.jpg",
+        "term": "Brick walls",
+        "license": "CC BY-SA 3.0",
+        "artist": "Umang Todi",
+        "source": "https://commons.wikimedia.org/wiki/File:Brick_wall_1.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\036.jpg",
+        "title": "File:Brick wall 4.jpg",
+        "term": "Brick walls",
+        "license": "CC BY-SA 4.0",
+        "artist": "gausanchennai",
+        "source": "https://commons.wikimedia.org/wiki/File:Brick_wall_4.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\037.jpg",
+        "title": "File:Brick Wall Tiles.jpg",
+        "term": "Brick walls",
+        "license": "CC BY-SA 4.0",
+        "artist": "Ameerahraheem",
+        "source": "https://commons.wikimedia.org/wiki/File:Brick_Wall_Tiles.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\038.jpg",
+        "title": "File:Brick walls, King Bela Square, 2016 Szekszard.jpg",
+        "term": "Brick walls",
+        "license": "CC BY-SA 3.0",
+        "artist": "Globetrotter19",
+        "source": "https://commons.wikimedia.org/wiki/File:Brick_walls,_King_Bela_Square,_2016_Szekszard.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\039.jpg",
+        "title": "File:Brick Window (6088102199).jpg",
+        "term": "Brick walls",
+        "license": "CC BY 2.0",
+        "artist": "rumpleteaser from Nagoya, Japan",
+        "source": "https://commons.wikimedia.org/wiki/File:Brick_Window_(6088102199).jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\040.jpg",
+        "title": "File:Brick-terms-1.jpg",
+        "term": "Brick walls",
+        "license": "Public domain",
+        "artist": "Newell_Post (talk \u00b7 uploads)",
+        "source": "https://commons.wikimedia.org/wiki/File:Brick-terms-1.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\041.jpg",
+        "title": "File:BrickMockUpPanel.JPG",
+        "term": "Brick walls",
+        "license": "Public domain",
+        "artist": "J. Nevels",
+        "source": "https://commons.wikimedia.org/wiki/File:BrickMockUpPanel.JPG"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\042.jpg",
+        "title": "File:Bricks, 1 - Flickr - wdj(0).jpg",
+        "term": "Brick walls",
+        "license": "CC BY-SA 2.0",
+        "artist": "David",
+        "source": "https://commons.wikimedia.org/wiki/File:Bricks,_1_-_Flickr_-_wdj(0).jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\043.jpg",
+        "title": "File:Bricks-wall-climbing-plant (23700062953).jpg",
+        "term": "Brick walls",
+        "license": "CC0",
+        "artist": "www.Pixel.la Free Stock Photos",
+        "source": "https://commons.wikimedia.org/wiki/File:Bricks-wall-climbing-plant_(23700062953).jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\044.jpg",
+        "title": "File:Bricks-wall-garden-trees (23697713673).jpg",
+        "term": "Brick walls",
+        "license": "CC0",
+        "artist": "www.Pixel.la Free Stock Photos",
+        "source": "https://commons.wikimedia.org/wiki/File:Bricks-wall-garden-trees_(23697713673).jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\045.jpg",
+        "title": "File:Brickwall German smear.jpg",
+        "term": "Brick walls",
+        "license": "CC BY 2.0",
+        "artist": "Old Photo Profile",
+        "source": "https://commons.wikimedia.org/wiki/File:Brickwall_German_smear.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\046.jpg",
+        "title": "File:Brickwall paint.jpg",
+        "term": "Brick walls",
+        "license": "CC BY-SA 2.0",
+        "artist": "Alexandre Boucher",
+        "source": "https://commons.wikimedia.org/wiki/File:Brickwall_paint.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\047.jpg",
+        "title": "File:BrickWall2026.jpg",
+        "term": "Brick walls",
+        "license": "CC0",
+        "artist": "TheUltimateGrass",
+        "source": "https://commons.wikimedia.org/wiki/File:BrickWall2026.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\brick-wall\\048.jpg",
+        "title": "File:2018 at Shrewsbury station - taxis only.JPG",
+        "term": "Brick walls",
+        "license": "CC BY-SA 4.0",
+        "artist": "Geof Sheppard",
+        "source": "https://commons.wikimedia.org/wiki/File:2018_at_Shrewsbury_station_-_taxis_only.JPG"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\000.jpg",
+        "title": "File:1681407978816e.jpg",
+        "term": "Sky",
+        "license": "CC BY-SA 4.0",
+        "artist": "7175171gmailcom",
+        "source": "https://commons.wikimedia.org/wiki/File:1681407978816e.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\001.jpg",
+        "title": "File:2004 07 31-L75 ubt.jpeg",
+        "term": "Sky",
+        "license": "CC BY-SA 3.0",
+        "artist": "",
+        "source": "https://commons.wikimedia.org/wiki/File:2004_07_31-L75_ubt.jpeg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\002.jpg",
+        "title": "File:2009-365-19- Sky Patterns (3238690784).jpg",
+        "term": "Sky",
+        "license": "CC0",
+        "artist": "cogdogblog",
+        "source": "https://commons.wikimedia.org/wiki/File:2009-365-19-_Sky_Patterns_(3238690784).jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\003.jpg",
+        "title": "File:2011-08-28 20-31-44-anticrepuscular-arch.jpg",
+        "term": "Sky",
+        "license": "CC BY 3.0",
+        "artist": "Thomas Bresson",
+        "source": "https://commons.wikimedia.org/wiki/File:2011-08-28_20-31-44-anticrepuscular-arch.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\004.jpg",
+        "title": "File:2020-02-27 19.45.59 horizon 2.jpg",
+        "term": "Sky",
+        "license": "CC BY 4.0",
+        "artist": "Ferllyprince",
+        "source": "https://commons.wikimedia.org/wiki/File:2020-02-27_19.45.59_horizon_2.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\005.jpg",
+        "title": "File:20240629 124013Heavenly sky.jpg",
+        "term": "Sky",
+        "license": "CC BY-SA 4.0",
+        "artist": "Sneha piyu",
+        "source": "https://commons.wikimedia.org/wiki/File:20240629_124013Heavenly_sky.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\006.jpg",
+        "title": "File:20240719 192919 heavenly sky.jpg",
+        "term": "Sky",
+        "license": "CC BY-SA 4.0",
+        "artist": "Sneha piyu",
+        "source": "https://commons.wikimedia.org/wiki/File:20240719_192919_heavenly_sky.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\007.jpg",
+        "title": "File:2024year airplane in sky(20241528).jpg",
+        "term": "Sky",
+        "license": "CC0",
+        "artist": "\u7dd1\u3055\u3093",
+        "source": "https://commons.wikimedia.org/wiki/File:2024year_airplane_in_sky(20241528).jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\008.jpg",
+        "title": "File:2nd Gate of Yankari Game Reserve 03.jpg",
+        "term": "Sky",
+        "license": "CC BY-SA 4.0",
+        "artist": "Kambai Akau",
+        "source": "https://commons.wikimedia.org/wiki/File:2nd_Gate_of_Yankari_Game_Reserve_03.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\009.jpg",
+        "title": "File:2sky0170629 121151.jpg",
+        "term": "Sky",
+        "license": "CC BY-SA 4.0",
+        "artist": "Ricky Partel",
+        "source": "https://commons.wikimedia.org/wiki/File:2sky0170629_121151.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\010.jpg",
+        "title": "File:3T Ranch 09-25-21 by Kevin Dooley.jpg",
+        "term": "Sky",
+        "license": "CC BY 2.0",
+        "artist": "Kevin Dooley",
+        "source": "https://commons.wikimedia.org/wiki/File:3T_Ranch_09-25-21_by_Kevin_Dooley.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\011.jpg",
+        "title": "File:40 minutes later... - geograph.org.uk - 916820.jpg",
+        "term": "Sky",
+        "license": "CC BY-SA 2.0",
+        "artist": "Robert Lamb",
+        "source": "https://commons.wikimedia.org/wiki/File:40_minutes_later..._-_geograph.org.uk_-_916820.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\012.jpg",
+        "title": "File:458877735f.jpg",
+        "term": "Sky",
+        "license": "CC BY-SA 4.0",
+        "artist": "Splintercell10",
+        "source": "https://commons.wikimedia.org/wiki/File:458877735f.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\013.jpg",
+        "title": "File:500px photo (98381471).jpeg",
+        "term": "Sky",
+        "license": "CC BY-SA 3.0",
+        "artist": "\nMakia Minich",
+        "source": "https://commons.wikimedia.org/wiki/File:500px_photo_(98381471).jpeg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\014.jpg",
+        "title": "File:8th of July.jpg",
+        "term": "Sky",
+        "license": "CC0",
+        "artist": "Mizan khan576",
+        "source": "https://commons.wikimedia.org/wiki/File:8th_of_July.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\015.jpg",
+        "title": "File:A aesthetic blue sky.JPG",
+        "term": "Sky",
+        "license": "CC BY-SA 3.0",
+        "artist": "Thamizhpparithi Maari",
+        "source": "https://commons.wikimedia.org/wiki/File:A_aesthetic_blue_sky.JPG"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\016.jpg",
+        "title": "File:A beautiful scenery of sunset at Dhubri.jpg",
+        "term": "Sky",
+        "license": "CC BY 4.0",
+        "artist": "Naruna Baruah",
+        "source": "https://commons.wikimedia.org/wiki/File:A_beautiful_scenery_of_sunset_at_Dhubri.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\017.jpg",
+        "title": "File:A beautiful view of sky in Hormouz island Bandar-Abas Iran.jpg",
+        "term": "Sky",
+        "license": "CC BY-SA 4.0",
+        "artist": "Mercedesthebluesea",
+        "source": "https://commons.wikimedia.org/wiki/File:A_beautiful_view_of_sky_in_Hormouz_island_Bandar-Abas_Iran.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\018.jpg",
+        "title": "File:A bee in middle of the sky.jpg",
+        "term": "Sky",
+        "license": "CC0",
+        "artist": "Judycool2004",
+        "source": "https://commons.wikimedia.org/wiki/File:A_bee_in_middle_of_the_sky.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\019.jpg",
+        "title": "File:A bright skies.jpg",
+        "term": "Sky",
+        "license": "CC BY-SA 4.0",
+        "artist": "MayorParis",
+        "source": "https://commons.wikimedia.org/wiki/File:A_bright_skies.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\020.jpg",
+        "title": "File:A calm sky at dusk with a silhouetted plant.jpg",
+        "term": "Sky",
+        "license": "CC0",
+        "artist": "Rohitmahali01",
+        "source": "https://commons.wikimedia.org/wiki/File:A_calm_sky_at_dusk_with_a_silhouetted_plant.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\021.jpg",
+        "title": "File:A canopy tree.jpg",
+        "term": "Sky",
+        "license": "CC BY 4.0",
+        "artist": "BorupilePomsy",
+        "source": "https://commons.wikimedia.org/wiki/File:A_canopy_tree.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\022.jpg",
+        "title": "File:A cloudy sky, 14 June 2020.jpg",
+        "term": "Sky",
+        "license": "CC BY-SA 4.0",
+        "artist": "Aafi",
+        "source": "https://commons.wikimedia.org/wiki/File:A_cloudy_sky,_14_June_2020.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\023.jpg",
+        "title": "File:A Cumulonimbus cloud.jpg",
+        "term": "Sky",
+        "license": "CC BY 4.0",
+        "artist": "Minueditor",
+        "source": "https://commons.wikimedia.org/wiki/File:A_Cumulonimbus_cloud.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\024.jpg",
+        "title": "File:A dramatic winter sky on the footpath to Great Brooksend Farm - geograph.org.uk - 631137.jpg",
+        "term": "Sky",
+        "license": "CC BY-SA 2.0",
+        "artist": "pam fray",
+        "source": "https://commons.wikimedia.org/wiki/File:A_dramatic_winter_sky_on_the_footpath_to_Great_Brooksend_Farm_-_geograph.org.uk_-_631137.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\025.jpg",
+        "title": "File:A half tree with cloudy sky.jpg",
+        "term": "Sky",
+        "license": "CC BY-SA 4.0",
+        "artist": "Rashid Jorvee",
+        "source": "https://commons.wikimedia.org/wiki/File:A_half_tree_with_cloudy_sky.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\026.jpg",
+        "title": "File:A lake that is surrounded by green trees in Yedig\u00f6ller National Park.jpg",
+        "term": "Sky",
+        "license": "CC BY-SA 4.0",
+        "artist": "Bthngzky",
+        "source": "https://commons.wikimedia.org/wiki/File:A_lake_that_is_surrounded_by_green_trees_in_Yedig%C3%B6ller_National_Park.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\027.jpg",
+        "title": "File:A little yellow lie (156015038).jpg",
+        "term": "Sky",
+        "license": "CC BY 2.0",
+        "artist": "torbakhopper",
+        "source": "https://commons.wikimedia.org/wiki/File:A_little_yellow_lie_(156015038).jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\028.jpg",
+        "title": "File:A orange sky.jpg",
+        "term": "Sky",
+        "license": "CC0",
+        "artist": "TAZINA SULTANA LAMIYA",
+        "source": "https://commons.wikimedia.org/wiki/File:A_orange_sky.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\029.jpg",
+        "title": "File:A panoramic shot of the Taunus mountian range and the sky.png",
+        "term": "Sky",
+        "license": "CC0",
+        "artist": "Greg200906",
+        "source": "https://commons.wikimedia.org/wiki/File:A_panoramic_shot_of_the_Taunus_mountian_range_and_the_sky.png"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\030.jpg",
+        "title": "File:A peaceful twilight sky meets tall grasses.jpg",
+        "term": "Sky",
+        "license": "CC0",
+        "artist": "Rohitmahali01",
+        "source": "https://commons.wikimedia.org/wiki/File:A_peaceful_twilight_sky_meets_tall_grasses.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\031.jpg",
+        "title": "File:A picture of a twilight view in Unilorin.jpg",
+        "term": "Sky",
+        "license": "CC BY-SA 4.0",
+        "artist": "Cherish IF",
+        "source": "https://commons.wikimedia.org/wiki/File:A_picture_of_a_twilight_view_in_Unilorin.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\032.jpg",
+        "title": "File:A Picture of red Moon.jpg",
+        "term": "Sky",
+        "license": "CC BY-SA 4.0",
+        "artist": "Skynet900287",
+        "source": "https://commons.wikimedia.org/wiki/File:A_Picture_of_red_Moon.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\033.jpg",
+        "title": "File:A pink sky.jpg",
+        "term": "Sky",
+        "license": "CC0",
+        "artist": "Janeeeyyyy",
+        "source": "https://commons.wikimedia.org/wiki/File:A_pink_sky.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\034.jpg",
+        "title": "File:A purple sky and cloud.jpg",
+        "term": "Sky",
+        "license": "CC BY-SA 4.0",
+        "artist": "ST4NELEW",
+        "source": "https://commons.wikimedia.org/wiki/File:A_purple_sky_and_cloud.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\035.jpg",
+        "title": "File:A road side view.jpg",
+        "term": "Sky",
+        "license": "CC BY-SA 4.0",
+        "artist": "Seimawu Sugri Seidu",
+        "source": "https://commons.wikimedia.org/wiki/File:A_road_side_view.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\036.jpg",
+        "title": "File:A rocky prairie and blue skies at Cimarron National Grassland (78a686e87e4449dca9d1e5a5262c4835).JPG",
+        "term": "Sky",
+        "license": "Public domain",
+        "artist": "National Trails Office (US National Park Service)",
+        "source": "https://commons.wikimedia.org/wiki/File:A_rocky_prairie_and_blue_skies_at_Cimarron_National_Grassland_(78a686e87e4449dca9d1e5a5262c4835).JPG"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\037.jpg",
+        "title": "File:A sky look when it\u2019s raining.jpg",
+        "term": "Sky",
+        "license": "CC0",
+        "artist": "Ceph001",
+        "source": "https://commons.wikimedia.org/wiki/File:A_sky_look_when_it%E2%80%99s_raining.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\038.jpg",
+        "title": "File:A sky shot.jpg",
+        "term": "Sky",
+        "license": "CC0",
+        "artist": "Dhegosvyg22",
+        "source": "https://commons.wikimedia.org/wiki/File:A_sky_shot.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\039.jpg",
+        "title": "File:A sky with bunch of beauty.jpg",
+        "term": "Sky",
+        "license": "CC BY-SA 4.0",
+        "artist": "Anuraga arasi",
+        "source": "https://commons.wikimedia.org/wiki/File:A_sky_with_bunch_of_beauty.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\040.jpg",
+        "title": "File:A small island and sky.jpg",
+        "term": "Sky",
+        "license": "CC0",
+        "artist": "Ranjima np",
+        "source": "https://commons.wikimedia.org/wiki/File:A_small_island_and_sky.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\041.jpg",
+        "title": "File:A sunset in Tunceli.jpg",
+        "term": "Sky",
+        "license": "CC BY-SA 4.0",
+        "artist": "GCans",
+        "source": "https://commons.wikimedia.org/wiki/File:A_sunset_in_Tunceli.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\042.jpg",
+        "title": "File:A tree with beautiful sky.jpg",
+        "term": "Sky",
+        "license": "CC0",
+        "artist": "Professorecod",
+        "source": "https://commons.wikimedia.org/wiki/File:A_tree_with_beautiful_sky.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\043.jpg",
+        "title": "File:A view from Terrace.jpg",
+        "term": "Sky",
+        "license": "CC BY-SA 4.0",
+        "artist": "A.Deekshitha",
+        "source": "https://commons.wikimedia.org/wiki/File:A_view_from_Terrace.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\044.jpg",
+        "title": "File:A view from the great Babusar top.jpg",
+        "term": "Sky",
+        "license": "CC BY-SA 4.0",
+        "artist": "Maha nadeem",
+        "source": "https://commons.wikimedia.org/wiki/File:A_view_from_the_great_Babusar_top.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\045.jpg",
+        "title": "File:A view in Clear Water Bay, 10 November 2025.jpg",
+        "term": "Sky",
+        "license": "CC0",
+        "artist": "Pinkychu084084",
+        "source": "https://commons.wikimedia.org/wiki/File:A_view_in_Clear_Water_Bay,_10_November_2025.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\046.jpg",
+        "title": "File:A view of the City of joy Kolkata from Alipore.jpg",
+        "term": "Sky",
+        "license": "CC BY-SA 4.0",
+        "artist": "Billjones94",
+        "source": "https://commons.wikimedia.org/wiki/File:A_view_of_the_City_of_joy_Kolkata_from_Alipore.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\047.jpg",
+        "title": "File:A view up from my house.jpg",
+        "term": "Sky",
+        "license": "CC0",
+        "artist": "Kaushik tw",
+        "source": "https://commons.wikimedia.org/wiki/File:A_view_up_from_my_house.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\048.jpg",
+        "title": "File:A woody tree trunk.jpg",
+        "term": "Sky",
+        "license": "CC BY 4.0",
+        "artist": "BorupilePomsy",
+        "source": "https://commons.wikimedia.org/wiki/File:A_woody_tree_trunk.jpg"
+      },
+      {
+        "path": "ml/data\\negatives\\sky\\049.jpg",
+        "title": "File:Abondant (6819058656).jpg",
+        "term": "Sky",
+        "license": "CC BY 2.0",
+        "artist": "Steve C from aisne, FRANCE",
+        "source": "https://commons.wikimedia.org/wiki/File:Abondant_(6819058656).jpg"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "file": "not-a-leaf-hand-1.jpg",
+  "trueClassCode": 6,
+  "predictedClassCode": 6,
+  "note": "A hand \u2014 the model must refuse a diagnosis",
+  "confidence": 0.9999995231628418,
+  "belowAcceptFloor": false,
+  "selection": "Curated from held-out test examples for demonstration only; not a performance sample",
+  "sourcePath": "ml/data/negatives/hand/043.jpg",
+  "sourceSha256": "17ab1ba2ac3da21136540240e7298d13688d868983e11bc64d4f0a5b6faaf31c",
+  "url": "https://commons.wikimedia.org/wiki/File:ATPL8407-22.jpg",
+  "title": "File:ATPL8407-22.jpg",
+  "author": "Antony Trivet",
+  "license": "CC BY-SA 4.0",
+  "attributionNote": null,
+  "transformation": "RGB conversion and JPEG re-encoding quality 88; browser display/inference centre-crops and resizes"
+}
