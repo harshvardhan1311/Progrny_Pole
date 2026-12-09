@@ -1,5 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react'
-import { tokenStore } from '../lib/api'
+import { api } from '../lib/api'
 
 interface Props {
   children: ReactNode
@@ -37,7 +37,7 @@ export class ErrorBoundary extends Component<Props, State> {
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               <button className="btn-primary" onClick={() => window.location.reload()}>Reload screen</button>
-              <button className="btn-outline" onClick={() => { tokenStore.clear(); window.location.assign('/') }}>
+              <button className="btn-outline" onClick={() => { void api.post('/api/auth/logout').finally(() => window.location.assign('/')) }}>
                 Sign out &amp; reload
               </button>
             </div>

@@ -32,6 +32,11 @@ class Settings(BaseSettings):
     rate_limit_per_minute: int = 300
     rate_limit_exempt_paths: str = "/health,/docs,/redoc,/openapi.json"
     trust_proxy_headers: bool = False
+    session_cookie_name: str = "progeny_session"
+    # Cross-origin deployments (Firebase -> external API) need SameSite=None + Secure.
+    # Leave secure false for local HTTP; it is auto-promoted for HTTPS requests.
+    session_cookie_secure: bool = False
+    session_cookie_samesite: str = "lax"
 
     @field_validator("database_url", mode="before")
     @classmethod

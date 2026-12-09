@@ -7,7 +7,7 @@ import secrets
 import time
 from typing import Annotated
 
-from fastapi import Depends, Header, HTTPException, status
+from fastapi import Depends, HTTPException, Request, status
 from sqlalchemy.orm import Session
 
 from .config import settings
@@ -68,14 +68,23 @@ def decode_token(token: str) -> dict:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid or expired session") from exc
 
 
+def extract_token(request: Request) -> str | None:
+    auth = request.headers.get("authorization", "")
+    if auth.startswith("Bearer "):
+        return auth[7:]
+    cookie = request.cookies.get(settings.session_cookie_name)
+    return cookie or None
+
+
 def require_role(minimum: str = "farmer"):
     def dependency(
-        authorization: Annotated[str, Header()] = "",
+        request: Request,
         db: Session = Depends(get_db),
     ) -> dict:
-        if not authorization.startswith("Bearer "):
+        token = extract_token(request)
+        if not token:
             raise HTTPException(status_code=401, detail="Authentication required")
-        payload = decode_token(authorization[7:])
+        payload = decode_token(token)
         if ROLE_HIERARCHY.get(payload.get("role", ""), -1) < ROLE_HIERARCHY[minimum]:
             raise HTTPException(status_code=403, detail="Insufficient permissions")
         user = db.query(User).filter(User.email == payload["sub"], User.active.is_(True)).first()

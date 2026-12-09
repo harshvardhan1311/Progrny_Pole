@@ -25,7 +25,6 @@ export interface SystemStatus {
 }
 
 export interface LoginResponse {
-  token: string
   user: User
 }
 

@@ -1,12 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { api, tokenStore } from '../lib/api'
+import { api } from '../lib/api'
 import type { LoginResponse, User } from '../lib/types'
 
 interface AuthValue {
   user: User | null
   ready: boolean
   login: (email: string, password: string) => Promise<void>
-  logout: () => void
+  logout: () => Promise<void>
   can: (minimum: 'farmer' | 'technical_operator' | 'administrator') => boolean
 }
 
@@ -18,17 +18,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
-    if (!tokenStore.get()) { setReady(true); return }
-    api.get<User>('/api/auth/me').then(setUser).catch(() => tokenStore.clear()).finally(() => setReady(true))
+    api.get<User>('/api/auth/me').then(setUser).catch(() => setUser(null)).finally(() => setReady(true))
   }, [])
 
   const login = useCallback(async (email: string, password: string) => {
     const result = await api.post<LoginResponse>('/api/auth/login', { email, password })
-    tokenStore.set(result.token)
     setUser(result.user)
   }, [])
 
-  const logout = useCallback(() => { tokenStore.clear(); setUser(null) }, [])
+  const logout = useCallback(async () => {
+    await api.post('/api/auth/logout').catch(() => {})
+    setUser(null)
+  }, [])
 
   const can = useCallback((minimum: keyof typeof ranks) => !!user && ranks[user.role] >= ranks[minimum], [user])
 

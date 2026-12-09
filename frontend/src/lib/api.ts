@@ -17,20 +17,12 @@ export class ApiError extends Error {
   }
 }
 
-export const tokenStore = {
-  get: () => localStorage.getItem('progeny_token'),
-  set: (token: string) => localStorage.setItem('progeny_token', token),
-  clear: () => localStorage.removeItem('progeny_token'),
-}
-
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const token = tokenStore.get()
   const headers = new Headers(init.headers)
-  if (token) headers.set('Authorization', `Bearer ${token}`)
   if (init.body && !(init.body instanceof FormData)) headers.set('Content-Type', 'application/json')
   let response: Response
   try {
-    response = await fetch(`${BASE}${path}`, { ...init, headers })
+    response = await fetch(`${BASE}${path}`, { ...init, headers, credentials: 'include' })
   } catch (error) {
     throw new ApiError(0, `Cannot reach the Progeny API. ${(error as Error).message}`)
   }
@@ -54,8 +46,7 @@ export const api = {
   put: <T = any>(path: string, body: unknown) => request<T>(path, { method: 'PUT', body: JSON.stringify(body) }),
   upload: <T = any>(path: string, form: FormData) => request<T>(path, { method: 'POST', body: form }),
   download: async (path: string, filename: string) => {
-    const token = tokenStore.get()
-    const response = await fetch(`${BASE}${path}`, { headers: { Authorization: `Bearer ${token ?? ''}` } })
+    const response = await fetch(`${BASE}${path}`, { credentials: 'include' })
     if (!response.ok) throw new ApiError(response.status, 'Download failed')
     const blob = await response.blob()
     const url = URL.createObjectURL(blob)
@@ -73,7 +64,7 @@ export const api = {
 export function socketUrl(): string {
   const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:'
   const host = BASE || location.host
-  return `${BASE ? protocol + '//' + host.replace(/^https?:/, '') : ''}/ws?token=${encodeURIComponent(tokenStore.get() ?? '')}`
+  return `${BASE ? protocol + '//' + host.replace(/^https?:\/\//, '') : ''}/ws`
 }
 
 export function mediaUrl(path?: string | null): string {

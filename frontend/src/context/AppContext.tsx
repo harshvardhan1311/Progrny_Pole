@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { api, socketUrl, tokenStore } from '../lib/api'
+import { api, socketUrl } from '../lib/api'
 import type { ApiList, Row, SystemStatus, Toast } from '../lib/types'
 import { useAuth } from './AuthContext'
 
@@ -67,7 +67,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const socketRef = useRef<WebSocket | null>(null)
   const reconnectDelayRef = useRef(1000)
   useEffect(() => {
-    if (!tokenStore.get()) return
+    if (!user) return
     let active = true
     let timer = 0
     reconnectDelayRef.current = 1000

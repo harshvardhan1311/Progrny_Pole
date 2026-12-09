@@ -245,3 +245,35 @@ def test_activity_log_json_and_xlsx_export(client, admin_token):
     assert formula_targets
     assert all(cell.data_type == "s" for cell in formula_targets[0])
 
+
+def test_cookie_session_auth_and_logout(client):
+    response = client.post("/api/auth/login", json={"email": "admin@progeny.local", "password": "DemoPass123!"})
+    assert response.status_code == 200
+    assert response.cookies.get("progeny_session")
+    header = response.headers.get("set-cookie", "").lower()
+    assert "httponly" in header
+    assert "samesite=" in header
+
+    me = client.get("/api/auth/me")
+    assert me.status_code == 200
+    assert me.json()["email"] == "admin@progeny.local"
+
+    out = client.post("/api/auth/logout")
+    assert out.status_code == 200
+    assert client.get("/api/auth/me").status_code == 401
+
+
+def test_websocket_uses_cookie_session_not_query_token(client):
+    login = client.post("/api/auth/login", json={"email": "admin@progeny.local", "password": "DemoPass123!"})
+    token = login.json()["token"]
+    try:
+        with client.websocket_connect(f"/ws?token={token}") as ws:
+            ws.receive_json()
+        raise AssertionError("query token websocket should have been rejected")
+    except Exception:
+        pass
+    with client.websocket_connect("/ws") as ws:
+        msg = ws.receive_json()
+        assert isinstance(msg, dict)
+        assert "type" in msg
+    client.post("/api/auth/logout")

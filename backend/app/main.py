@@ -96,7 +96,7 @@ def health() -> dict:
 
 @app.websocket("/ws")
 async def websocket_feed(socket: WebSocket) -> None:
-    token = socket.query_params.get("token", "")
+    token = socket.cookies.get(settings.session_cookie_name, "")
     try:
         decode_token(token)
     except Exception:  # noqa: BLE001
